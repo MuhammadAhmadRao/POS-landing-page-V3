@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { PRICING_PLANS } from '../data/mockData';
+import AnimatedContent from './AnimatedContent';
 import { Check, ArrowRight, Sparkles, ShieldCheck, CreditCard, Building2, HelpCircle } from 'lucide-react';
 
 export default function PricingSection({ onNavigate }) {
@@ -48,7 +49,14 @@ export default function PricingSection({ onNavigate }) {
         </div>
 
         {/* Pricing Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto items-stretch mb-14">
+        <AnimatedContent
+          distance={42}
+          duration={0.7}
+          stagger={0.1}
+          threshold={0.08}
+          ease="power3.out"
+          className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto items-stretch mb-14"
+        >
           {PRICING_PLANS.map((plan, idx) => {
             const price = billingCycle === 'yearly' ? plan.priceYearly : plan.priceMonthly;
             const periodText = billingCycle === 'yearly' ? plan.periodYearly : plan.periodMonthly;
@@ -127,7 +135,7 @@ export default function PricingSection({ onNavigate }) {
               </div>
             );
           })}
-        </div>
+        </AnimatedContent>
 
         {/* Local Pakistan Payment Methods Banner */}
         <div className="max-w-4xl mx-auto p-6 bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">

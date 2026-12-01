@@ -1,5 +1,8 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import heroDashboardImg from '../assets/PHOTO-2026-11-23-15-37-29.jpg';
+import VariableProximity from './VariableProximity';
+import GradientASCII from './GradientASCII';
+import AnimatedContent from './AnimatedContent';
 import { 
   ArrowRight, 
   Play, 
@@ -15,21 +18,48 @@ import {
 } from 'lucide-react';
 
 export default function Hero({ onNavigate, onOpenDemo }) {
+  const heroHeadingRef = useRef(null);
+
   return (
-    <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-50">
+    <section className="relative isolate pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden bg-white">
       
-      {/* Radiant Background Effects */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[600px] pointer-events-none overflow-hidden -z-10">
-        <div className="absolute -top-40 left-1/4 w-[600px] h-[600px] bg-blue-500/10 rounded-full blur-[120px]" />
-        <div className="absolute top-10 right-1/4 w-[500px] h-[500px] bg-cyan-400/10 rounded-full blur-[100px]" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[300px] bg-indigo-500/5 rounded-full blur-[140px]" />
+      {/* Light-Theme GradientASCII Horizon Background (flows cleanly behind transparent navbar) */}
+      <div className="absolute inset-x-0 top-0 h-[660px] sm:h-[740px] z-0 pointer-events-none">
+        <GradientASCII
+          colors={['#ffffff', '#e0f2fe', '#7dd3fc', '#3b82f6', '#1d4ed8']}
+          shape="horizon"
+          characters=" =+xX0S8#@"
+          cellSize={17}
+          density={0.58}
+          glyphOpacity={0.38}
+          gradientOpacity={0.46}
+          glow={0.1}
+          softness={0.75}
+          scale={1.25}
+          flow={0.4}
+          speed={0.75}
+          grain={0.03}
+          mouseInteraction={true}
+          scrambleRadius={0.11}
+          clickEffect="wave"
+          lightMode={true}
+        />
+        {/* Soft center-light halo behind hero copy + smooth fade into white below */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse 62% 48% at 50% 44%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.34) 55%, rgba(255, 255, 255, 0) 100%)'
+          }}
+        />
+        <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-white via-white/80 to-transparent" />
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Top Announcement Badge */}
         <div className="flex justify-center mb-6">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200/60 shadow-sm hover:border-blue-300 transition-colors cursor-pointer group"
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-sm border border-blue-200/70 shadow-sm hover:border-blue-300 transition-colors cursor-pointer group"
                onClick={() => onNavigate('signup')}>
             <span className="flex h-2 w-2 rounded-full bg-blue-600 animate-pulse" />
             <span className="text-xs font-semibold text-blue-900">
@@ -41,11 +71,38 @@ export default function Hero({ onNavigate, onOpenDemo }) {
 
         {/* Main Hero Typography */}
         <div className="text-center max-w-4xl mx-auto mb-10 md:mb-14">
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-slate-950 tracking-tight leading-[1.08] mb-6">
-            A POS ready for <br className="hidden sm:inline" />
-            <span className="bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-500 bg-clip-text text-transparent">
-              what you've got.
-            </span>
+          <h1
+            ref={heroHeadingRef}
+            className="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-slate-950 tracking-tight leading-[1.08] mb-6"
+          >
+            <VariableProximity
+              label="A POS ready for"
+              fromFontVariationSettings="'wght' 700, 'opsz' 18"
+              toFontVariationSettings="'wght' 950, 'opsz' 48"
+              fromColor="#020617"
+              toColor="#1d4ed8"
+              containerRef={heroHeadingRef}
+              radius={170}
+              falloff="gaussian"
+              smoothing={0.35}
+              scale={1.1}
+              lift={0.04}
+            />
+            <span className="sm:hidden"> </span>
+            <br className="hidden sm:inline" />
+            <VariableProximity
+              label="what you've got."
+              fromFontVariationSettings="'wght' 700, 'opsz' 20"
+              toFontVariationSettings="'wght' 1000, 'opsz' 48"
+              fromColor="#2563eb"
+              toColor="#0891b2"
+              containerRef={heroHeadingRef}
+              radius={170}
+              falloff="gaussian"
+              smoothing={0.35}
+              scale={1.12}
+              lift={0.05}
+            />
           </h1>
           <p className="text-lg sm:text-xl lg:text-2xl text-slate-600 font-normal leading-relaxed max-w-3xl mx-auto">
             The next-generation cloud point of sale that adapts to your industry. 
@@ -89,7 +146,15 @@ export default function Hero({ onNavigate, onOpenDemo }) {
         </div>
 
         {/* Hero Interactive Showcase Mockup */}
-        <div className="relative max-w-5xl mx-auto mt-6">
+        <AnimatedContent
+          trigger="mount"
+          distance={36}
+          duration={0.85}
+          delay={0.12}
+          scale={0.98}
+          ease="power3.out"
+          className="relative max-w-5xl mx-auto mt-6"
+        >
           
           {/* Subtle Frame Glow */}
           <div className="absolute -inset-1.5 bg-gradient-to-r from-blue-600 to-cyan-500 rounded-3xl opacity-20 blur-xl -z-10" />
@@ -153,10 +218,17 @@ export default function Hero({ onNavigate, onOpenDemo }) {
               </div>
             </div>
           </div>
-        </div>
+        </AnimatedContent>
 
         {/* Industry Switcher Strip */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-5xl mx-auto mt-12 sm:mt-16">
+        <AnimatedContent
+          distance={30}
+          duration={0.65}
+          stagger={0.09}
+          threshold={0.05}
+          ease="power3.out"
+          className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-5xl mx-auto mt-12 sm:mt-16"
+        >
           <div 
             onClick={() => {
               const el = document.getElementById('industries');
@@ -213,7 +285,7 @@ export default function Hero({ onNavigate, onOpenDemo }) {
               <div className="text-xs text-slate-500">Table map, KOT tickets & hotel rooms</div>
             </div>
           </div>
-        </div>
+        </AnimatedContent>
 
       </div>
     </section>

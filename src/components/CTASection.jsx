@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowRight, CheckCircle2, ShieldCheck, Zap } from 'lucide-react';
+import AnimatedContent from './AnimatedContent';
 
 export default function CTASection({ onNavigate }) {
   return (
@@ -8,7 +9,14 @@ export default function CTASection({ onNavigate }) {
       {/* Radiant Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[350px] bg-blue-600/15 rounded-full blur-[140px] pointer-events-none" />
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+      <AnimatedContent
+        distance={40}
+        duration={0.75}
+        scale={0.97}
+        threshold={0.1}
+        ease="power3.out"
+        className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center"
+      >
         
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 text-xs font-bold uppercase tracking-wider mb-6">
           <Zap className="w-3.5 h-3.5 text-cyan-400" />
@@ -60,7 +68,7 @@ export default function CTASection({ onNavigate }) {
           </div>
         </div>
 
-      </div>
+      </AnimatedContent>
     </section>
   );
 }

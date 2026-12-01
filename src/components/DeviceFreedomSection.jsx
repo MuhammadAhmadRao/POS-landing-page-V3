@@ -1,4 +1,5 @@
 import React from 'react';
+import AnimatedContent from './AnimatedContent';
 import { 
   Laptop, 
   Smartphone, 
@@ -40,7 +41,14 @@ export default function DeviceFreedomSection({ onNavigate }) {
         </div>
 
         {/* 4 Feature Highlights Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+        <AnimatedContent
+          distance={36}
+          duration={0.65}
+          stagger={0.08}
+          threshold={0.08}
+          ease="power3.out"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16"
+        >
           
           <div className="bg-slate-50 hover:bg-white rounded-3xl p-6 border border-slate-200/80 hover:border-blue-400 hover:shadow-lg transition-all duration-300 group">
             <div className="w-12 h-12 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center mb-5 group-hover:bg-blue-600 group-hover:text-white transition-colors">
@@ -98,10 +106,16 @@ export default function DeviceFreedomSection({ onNavigate }) {
             </div>
           </div>
 
-        </div>
+        </AnimatedContent>
 
         {/* Offline vs Online Live Comparison Banner */}
-        <div className="bg-gradient-to-br from-slate-900 to-slate-950 rounded-3xl p-6 sm:p-10 text-white relative overflow-hidden shadow-2xl border border-slate-800">
+        <AnimatedContent
+          distance={44}
+          duration={0.75}
+          threshold={0.08}
+          ease="power3.out"
+          className="bg-gradient-to-br from-slate-900 to-slate-950 rounded-3xl p-6 sm:p-10 text-white relative overflow-hidden shadow-2xl border border-slate-800"
+        >
           
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
             <div className="lg:col-span-7 space-y-4">
@@ -169,7 +183,7 @@ export default function DeviceFreedomSection({ onNavigate }) {
             </div>
           </div>
 
-        </div>
+        </AnimatedContent>
 
       </div>
     </section>

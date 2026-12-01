@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { INDUSTRY_CATEGORIES } from '../data/mockData';
+import AnimatedContent from './AnimatedContent';
 import { 
   ShoppingBag, 
   Sparkles, 
@@ -98,7 +99,13 @@ export default function IndustryModes({ onNavigate }) {
         </div>
 
         {/* Tab Content Showcase Card */}
-        <div className="bg-slate-50/90 rounded-3xl p-6 sm:p-10 lg:p-12 border border-slate-200/70 shadow-sm relative overflow-hidden">
+        <AnimatedContent
+          distance={44}
+          duration={0.75}
+          ease="power3.out"
+          threshold={0.08}
+          className="bg-slate-50/90 rounded-3xl p-6 sm:p-10 lg:p-12 border border-slate-200/70 shadow-sm relative overflow-hidden"
+        >
           
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             
@@ -427,7 +434,7 @@ export default function IndustryModes({ onNavigate }) {
 
           </div>
 
-        </div>
+        </AnimatedContent>
 
       </div>
     </section>

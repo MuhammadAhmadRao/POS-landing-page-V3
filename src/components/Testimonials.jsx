@@ -1,6 +1,7 @@
 import React from 'react';
 import { TESTIMONIALS } from '../data/mockData';
 import { Star, Quote, CheckCircle2 } from 'lucide-react';
+import AnimatedContent from './AnimatedContent';
 
 export default function Testimonials() {
   return (
@@ -22,7 +23,14 @@ export default function Testimonials() {
         </div>
 
         {/* Testimonials Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <AnimatedContent
+          distance={38}
+          duration={0.7}
+          stagger={0.1}
+          threshold={0.08}
+          ease="power3.out"
+          className="grid grid-cols-1 md:grid-cols-3 gap-8"
+        >
           {TESTIMONIALS.map((t, idx) => (
             <div 
               key={idx}
@@ -69,7 +77,7 @@ export default function Testimonials() {
 
             </div>
           ))}
-        </div>
+        </AnimatedContent>
 
       </div>
     </section>

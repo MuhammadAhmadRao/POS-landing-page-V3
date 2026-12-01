@@ -1,4 +1,5 @@
 import React from 'react';
+import AnimatedContent from './AnimatedContent';
 import { 
   Boxes, 
   WifiOff, 
@@ -32,7 +33,14 @@ export default function FeaturesBento({ onNavigate }) {
         </div>
 
         {/* Bento Grid Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-12 gap-6">
+        <AnimatedContent
+          distance={40}
+          duration={0.7}
+          stagger={0.08}
+          threshold={0.08}
+          ease="power3.out"
+          className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-12 gap-6"
+        >
           
           {/* Card 1: Large Multi-Branch Inventory Card (Span 8) */}
           <div className="md:col-span-3 lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden flex flex-col justify-between">
@@ -160,7 +168,7 @@ export default function FeaturesBento({ onNavigate }) {
             </div>
           </div>
 
-        </div>
+        </AnimatedContent>
 
         {/* Bottom Banner */}
         <div className="mt-12 text-center">

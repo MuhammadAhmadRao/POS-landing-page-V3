@@ -44,11 +44,13 @@ export default function Navbar({ onNavigate, currentPage = 'landing' }) {
     }
   };
 
+  const isTransparentHeroNav = currentPage === 'landing' && !scrolled && !mobileMenuOpen;
+
   return (
     <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-      scrolled 
-        ? 'glass-nav border-b border-slate-200/80 shadow-sm py-3' 
-        : 'bg-white/95 backdrop-blur-md border-b border-slate-100 py-4'
+      isTransparentHeroNav
+        ? 'bg-transparent border-b border-transparent py-4'
+        : 'glass-nav border-b border-slate-200/80 shadow-sm py-3'
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
@@ -69,7 +71,11 @@ export default function Navbar({ onNavigate, currentPage = 'landing' }) {
               <button 
                 onClick={() => setSolutionsDropdownOpen(!solutionsDropdownOpen)}
                 onMouseEnter={() => setSolutionsDropdownOpen(true)}
-                className="flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold text-slate-700 hover:text-blue-600 rounded-lg hover:bg-slate-50 transition-colors"
+                className={`flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold rounded-lg transition-colors ${
+                  isTransparentHeroNav
+                    ? 'text-slate-900 hover:text-blue-700 hover:bg-white/60'
+                    : 'text-slate-700 hover:text-blue-600 hover:bg-slate-50'
+                }`}
               >
                 <span>Modules</span>
                 <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${solutionsDropdownOpen ? 'rotate-180 text-blue-600' : 'text-slate-400'}`} />
@@ -139,7 +145,11 @@ export default function Navbar({ onNavigate, currentPage = 'landing' }) {
             {/* Zero Hardware / Device Freedom Link */}
             <button 
               onClick={() => handleNavClick('devices')}
-              className="flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold text-slate-700 hover:text-blue-600 rounded-lg hover:bg-slate-50 transition-colors"
+              className={`flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold rounded-lg transition-colors ${
+                isTransparentHeroNav
+                  ? 'text-slate-900 hover:text-blue-700 hover:bg-white/60'
+                  : 'text-slate-700 hover:text-blue-600 hover:bg-slate-50'
+              }`}
             >
               <Laptop className="w-4 h-4 text-emerald-600" />
               <span>Zero Hardware / BYOD</span>
@@ -147,28 +157,44 @@ export default function Navbar({ onNavigate, currentPage = 'landing' }) {
 
             <button 
               onClick={() => handleNavClick('features')}
-              className="px-3.5 py-2 text-sm font-semibold text-slate-700 hover:text-blue-600 rounded-lg hover:bg-slate-50 transition-colors"
+              className={`px-3.5 py-2 text-sm font-semibold rounded-lg transition-colors ${
+                isTransparentHeroNav
+                  ? 'text-slate-900 hover:text-blue-700 hover:bg-white/60'
+                  : 'text-slate-700 hover:text-blue-600 hover:bg-slate-50'
+              }`}
             >
               Features
             </button>
 
             <button 
               onClick={() => handleNavClick('pricing')}
-              className="px-3.5 py-2 text-sm font-semibold text-slate-700 hover:text-blue-600 rounded-lg hover:bg-slate-50 transition-colors"
+              className={`px-3.5 py-2 text-sm font-semibold rounded-lg transition-colors ${
+                isTransparentHeroNav
+                  ? 'text-slate-900 hover:text-blue-700 hover:bg-white/60'
+                  : 'text-slate-700 hover:text-blue-600 hover:bg-slate-50'
+              }`}
             >
               Pricing (PKR)
             </button>
 
             <button 
               onClick={() => handleNavClick('contact')}
-              className="px-3.5 py-2 text-sm font-semibold text-slate-700 hover:text-blue-600 rounded-lg hover:bg-slate-50 transition-colors"
+              className={`px-3.5 py-2 text-sm font-semibold rounded-lg transition-colors ${
+                isTransparentHeroNav
+                  ? 'text-slate-900 hover:text-blue-700 hover:bg-white/60'
+                  : 'text-slate-700 hover:text-blue-600 hover:bg-slate-50'
+              }`}
             >
               Contact Us
             </button>
 
             <button 
               onClick={() => handleNavClick('faq')}
-              className="px-3.5 py-2 text-sm font-semibold text-slate-700 hover:text-blue-600 rounded-lg hover:bg-slate-50 transition-colors"
+              className={`px-3.5 py-2 text-sm font-semibold rounded-lg transition-colors ${
+                isTransparentHeroNav
+                  ? 'text-slate-900 hover:text-blue-700 hover:bg-white/60'
+                  : 'text-slate-700 hover:text-blue-600 hover:bg-slate-50'
+              }`}
             >
               FAQ
             </button>
