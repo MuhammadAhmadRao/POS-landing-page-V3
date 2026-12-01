@@ -1,12 +1,15 @@
 import React, { useState } from 'react';
 import { FAQS } from '../data/mockData';
 import { ChevronDown, HelpCircle, MessageSquare } from 'lucide-react';
+import { playToggleSound } from '../utils/soundEffects';
 
 export default function FAQSection({ onNavigate }) {
   const [openIndex, setOpenIndex] = useState(0);
 
   const toggle = (idx) => {
-    setOpenIndex(openIndex === idx ? -1 : idx);
+    const opening = openIndex !== idx;
+    playToggleSound(opening);
+    setOpenIndex(opening ? idx : -1);
   };
 
   return (
@@ -37,6 +40,7 @@ export default function FAQSection({ onNavigate }) {
                 className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden transition-all duration-200"
               >
                 <button
+                  data-no-sound="true"
                   onClick={() => toggle(idx)}
                   className="w-full flex items-center justify-between p-5 sm:p-6 text-left focus:outline-none"
                   aria-expanded={isOpen}

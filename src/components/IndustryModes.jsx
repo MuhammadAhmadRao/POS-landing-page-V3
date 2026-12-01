@@ -1,6 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { INDUSTRY_CATEGORIES } from '../data/mockData';
 import AnimatedContent from './AnimatedContent';
+import SpotlightCard from './SpotlightCard';
+import Magnet from './Magnet';
+import JellyRadio from './JellyRadio';
+import { playHoverSound, playSuccessSound, playToggleSound } from '../utils/soundEffects';
 import { 
   ShoppingBag, 
   Sparkles, 
@@ -31,12 +35,24 @@ export default function IndustryModes({ onNavigate }) {
 
   const currentCategory = INDUSTRY_CATEGORIES.find(c => c.id === activeTab) || INDUSTRY_CATEGORIES[0];
 
+  useEffect(() => {
+    const handleModuleEvent = (e) => {
+      if (e.detail && INDUSTRY_CATEGORIES.some((c) => c.id === e.detail)) {
+        setActiveTab(e.detail);
+      }
+    };
+    window.addEventListener('manageo:select-module', handleModuleEvent);
+    return () => window.removeEventListener('manageo:select-module', handleModuleEvent);
+  }, []);
+
   const handleSimulateScan = () => {
+    playSuccessSound();
     setScannedFeedback(true);
     setTimeout(() => setScannedFeedback(false), 1400);
   };
 
   const handleSendWhatsapp = () => {
+    playSuccessSound();
     setWhatsappSent(true);
     setTimeout(() => setWhatsappSent(false), 2000);
   };
@@ -60,41 +76,35 @@ export default function IndustryModes({ onNavigate }) {
           </p>
         </div>
 
-        {/* 3 Main Module Tabs with Live Status Badges */}
-        <div className="flex justify-center mb-10">
-          <div className="inline-flex p-1.5 bg-slate-100 rounded-2xl border border-slate-200/80 max-w-full overflow-x-auto gap-1">
-            {INDUSTRY_CATEGORIES.map((cat) => {
-              const isActive = activeTab === cat.id;
-              const IconComponent = cat.id === 'retail' ? ShoppingBag : (cat.id === 'beauty' ? Sparkles : UtensilsCrossed);
-              
-              return (
-                <button
-                  key={cat.id}
-                  onClick={() => setActiveTab(cat.id)}
-                  className={`flex items-center gap-2.5 px-4 sm:px-6 py-3 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 whitespace-nowrap relative ${
-                    isActive
-                      ? 'bg-white text-slate-950 shadow-md shadow-slate-200/70 border border-slate-200/60'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
-                  }`}
-                >
-                  <IconComponent className={`w-4 h-4 ${
-                    isActive 
-                      ? (cat.id === 'retail' ? 'text-blue-600' : (cat.id === 'beauty' ? 'text-purple-600' : 'text-amber-500')) 
-                      : 'text-slate-400'
-                  }`} />
-                  <span>{cat.title}</span>
-                  
-                  {/* Status Pill */}
-                  <span className={`text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full ${
-                    cat.status === 'ready' 
-                      ? (cat.id === 'beauty' ? 'bg-purple-100 text-purple-700' : 'bg-emerald-100 text-emerald-700')
-                      : 'bg-amber-100 text-amber-800'
-                  }`}>
-                    {cat.status === 'ready' ? 'Ready to Ship' : 'In Dev (Beta)'}
-                  </span>
-                </button>
-              );
-            })}
+        {/* 3 Main Module Tabs with JellyRadio */}
+        <div className="flex justify-center mb-10 overflow-x-auto" data-no-sound="true">
+          <div className="inline-flex bg-slate-100/90 rounded-2xl border border-slate-200/80 p-1">
+            <JellyRadio
+              value={activeTab}
+              onChange={(val) => {
+                playToggleSound(true);
+                setActiveTab(val);
+              }}
+              items={INDUSTRY_CATEGORIES.map((cat) => {
+                const IconComponent =
+                  cat.id === 'retail' ? ShoppingBag : cat.id === 'beauty' ? Sparkles : UtensilsCrossed;
+                return {
+                  value: cat.id,
+                  label: `${cat.title} (${cat.status === 'ready' ? 'Ready' : 'Beta'})`,
+                  icon: <IconComponent className="w-4 h-4" />
+                };
+              })}
+              chipColor="#ffffff"
+              activeColor="#2563eb"
+              textColor="#475569"
+              activeTextColor="#ffffff"
+              size="lg"
+              gap={10}
+              radius={14}
+              swell={0.12}
+              barge={6}
+              ariaLabel="Business Module Switcher"
+            />
           </div>
         </div>
 
@@ -156,7 +166,16 @@ export default function IndustryModes({ onNavigate }) {
               {/* Feature Highlights Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                 {currentCategory.features.map((feature, idx) => (
-                  <div key={idx} className="bg-white p-3.5 rounded-xl border border-slate-200/60 shadow-xs">
+                  <SpotlightCard
+                    key={idx}
+                    theme="light"
+                    spotlightColor="#2563eb"
+                    intensity={0.18}
+                    borderGlow={0.75}
+                    proximity={60}
+                    onMouseEnter={() => playHoverSound()}
+                    className="bg-white p-3.5 rounded-xl border border-slate-200/60 shadow-xs"
+                  >
                     <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-900 mb-1">
                       <Check className="w-3.5 h-3.5 text-blue-600 shrink-0" />
                       <span>{feature.title}</span>
@@ -164,7 +183,7 @@ export default function IndustryModes({ onNavigate }) {
                     <p className="text-xs text-slate-500 leading-relaxed pl-5">
                       {feature.desc}
                     </p>
-                  </div>
+                  </SpotlightCard>
                 ))}
               </div>
 
@@ -180,17 +199,19 @@ export default function IndustryModes({ onNavigate }) {
 
               {/* CTA Button */}
               <div className="pt-2">
-                <button
-                  onClick={() => onNavigate('signup')}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-md shadow-blue-500/20 transition-all active:scale-[0.98]"
-                >
-                  <span>
-                    {currentCategory.status === 'ready' 
-                      ? `Start 14-Day Free ${currentCategory.title} Trial`
-                      : 'Join Restaurant & Hotel Waitlist'}
-                  </span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
+                <Magnet padding={45} magnetStrength={3.5} scale={1.03}>
+                  <button
+                    onClick={() => onNavigate('signup')}
+                    className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-md shadow-blue-500/20 transition-all active:scale-[0.98]"
+                  >
+                    <span>
+                      {currentCategory.status === 'ready' 
+                        ? `Start 14-Day Free ${currentCategory.title} Trial`
+                        : 'Join Restaurant & Hotel Waitlist'}
+                    </span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </Magnet>
               </div>
 
             </div>

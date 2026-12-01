@@ -2,6 +2,8 @@ import React from 'react';
 import { TESTIMONIALS } from '../data/mockData';
 import { Star, Quote, CheckCircle2 } from 'lucide-react';
 import AnimatedContent from './AnimatedContent';
+import SpotlightCard from './SpotlightCard';
+import { playHoverSound } from '../utils/soundEffects';
 
 export default function Testimonials() {
   return (
@@ -32,8 +34,14 @@ export default function Testimonials() {
           className="grid grid-cols-1 md:grid-cols-3 gap-8"
         >
           {TESTIMONIALS.map((t, idx) => (
-            <div 
+            <SpotlightCard 
               key={idx}
+              theme="light"
+              spotlightColor="#2563eb"
+              intensity={0.16}
+              borderGlow={0.75}
+              proximity={80}
+              onMouseEnter={() => playHoverSound()}
               className="bg-slate-50/80 rounded-3xl p-7 sm:p-8 border border-slate-200/80 shadow-xs flex flex-col justify-between hover:shadow-md transition-shadow relative"
             >
               <div>
@@ -75,7 +83,7 @@ export default function Testimonials() {
                 </div>
               </div>
 
-            </div>
+            </SpotlightCard>
           ))}
         </AnimatedContent>
 

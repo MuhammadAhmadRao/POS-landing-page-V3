@@ -1,6 +1,9 @@
 import React from 'react';
 import { ArrowRight, CheckCircle2, ShieldCheck, Zap } from 'lucide-react';
 import AnimatedContent from './AnimatedContent';
+import Magnet from './Magnet';
+import GlareHover from './GlareHover';
+import { playHoverSound, playSuccessSound } from '../utils/soundEffects';
 
 export default function CTASection({ onNavigate }) {
   return (
@@ -36,20 +39,44 @@ export default function CTASection({ onNavigate }) {
 
         {/* Dual Actions */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <button
-            onClick={() => onNavigate('signup')}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-9 py-4 text-base font-bold text-slate-950 bg-white hover:bg-slate-100 active:scale-[0.98] rounded-xl shadow-xl shadow-white/10 transition-all duration-200"
+          <Magnet
+            padding={60}
+            magnetStrength={2.8}
+            scale={1.04}
+            tilt={3}
+            onActiveChange={(active) => active && playHoverSound()}
+            wrapperClassName="w-full sm:w-auto"
           >
-            <span>Start 14-Day Free Trial</span>
-            <ArrowRight className="w-5 h-5 text-blue-600" />
-          </button>
+            <GlareHover
+              width="100%"
+              height="auto"
+              borderRadius="0.75rem"
+              borderColor="transparent"
+              glareColor="#38bdf8"
+              glareOpacity={0.45}
+            >
+              <button
+                data-no-sound="true"
+                onClick={() => {
+                  playSuccessSound();
+                  onNavigate('signup');
+                }}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-9 py-4 text-base font-bold text-slate-950 bg-white hover:bg-slate-100 active:scale-[0.98] rounded-xl shadow-xl shadow-white/10 transition-all duration-200"
+              >
+                <span>Start 14-Day Free Trial</span>
+                <ArrowRight className="w-5 h-5 text-blue-600" />
+              </button>
+            </GlareHover>
+          </Magnet>
 
-          <button
-            onClick={() => onNavigate('login')}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-bold text-white bg-slate-800/80 hover:bg-slate-800 border border-slate-700 active:scale-[0.98] rounded-xl transition-all duration-200"
-          >
-            <span>Log In to Existing Account</span>
-          </button>
+          <Magnet padding={45} magnetStrength={3.5} scale={1.03} wrapperClassName="w-full sm:w-auto">
+            <button
+              onClick={() => onNavigate('login')}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-bold text-white bg-slate-800/80 hover:bg-slate-800 border border-slate-700 active:scale-[0.98] rounded-xl transition-all duration-200"
+            >
+              <span>Log In to Existing Account</span>
+            </button>
+          </Magnet>
         </div>
 
         {/* Bottom Proof */}

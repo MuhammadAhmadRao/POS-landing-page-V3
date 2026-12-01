@@ -1,5 +1,7 @@
 import React from 'react';
 import AnimatedContent from './AnimatedContent';
+import SpotlightCard from './SpotlightCard';
+import { playHoverSound } from '../utils/soundEffects';
 import { 
   Laptop, 
   Smartphone, 
@@ -50,7 +52,15 @@ export default function DeviceFreedomSection({ onNavigate }) {
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16"
         >
           
-          <div className="bg-slate-50 hover:bg-white rounded-3xl p-6 border border-slate-200/80 hover:border-blue-400 hover:shadow-lg transition-all duration-300 group">
+          <SpotlightCard
+            theme="light"
+            spotlightColor="#2563eb"
+            intensity={0.2}
+            borderGlow={0.8}
+            proximity={75}
+            onMouseEnter={() => playHoverSound()}
+            className="bg-slate-50 hover:bg-white rounded-3xl p-6 border border-slate-200/80 hover:shadow-lg transition-all duration-300 group"
+          >
             <div className="w-12 h-12 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center mb-5 group-hover:bg-blue-600 group-hover:text-white transition-colors">
               <Laptop className="w-6 h-6" />
             </div>
@@ -62,9 +72,17 @@ export default function DeviceFreedomSection({ onNavigate }) {
               <CheckCircle2 className="w-4 h-4 text-emerald-500" />
               <span>Chrome, Edge, Safari ready</span>
             </div>
-          </div>
+          </SpotlightCard>
 
-          <div className="bg-slate-50 hover:bg-white rounded-3xl p-6 border border-slate-200/80 hover:border-purple-400 hover:shadow-lg transition-all duration-300 group">
+          <SpotlightCard
+            theme="light"
+            spotlightColor="#9333ea"
+            intensity={0.2}
+            borderGlow={0.8}
+            proximity={75}
+            onMouseEnter={() => playHoverSound()}
+            className="bg-slate-50 hover:bg-white rounded-3xl p-6 border border-slate-200/80 hover:shadow-lg transition-all duration-300 group"
+          >
             <div className="w-12 h-12 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center mb-5 group-hover:bg-purple-600 group-hover:text-white transition-colors">
               <Tablet className="w-6 h-6" />
             </div>
@@ -76,9 +94,17 @@ export default function DeviceFreedomSection({ onNavigate }) {
               <CheckCircle2 className="w-4 h-4 text-emerald-500" />
               <span>Any standard tablet stand</span>
             </div>
-          </div>
+          </SpotlightCard>
 
-          <div className="bg-slate-50 hover:bg-white rounded-3xl p-6 border border-slate-200/80 hover:border-emerald-400 hover:shadow-lg transition-all duration-300 group">
+          <SpotlightCard
+            theme="light"
+            spotlightColor="#10b981"
+            intensity={0.2}
+            borderGlow={0.8}
+            proximity={75}
+            onMouseEnter={() => playHoverSound()}
+            className="bg-slate-50 hover:bg-white rounded-3xl p-6 border border-slate-200/80 hover:shadow-lg transition-all duration-300 group"
+          >
             <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-5 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
               <WifiOff className="w-6 h-6" />
             </div>
@@ -90,9 +116,17 @@ export default function DeviceFreedomSection({ onNavigate }) {
               <CheckCircle2 className="w-4 h-4 text-emerald-500" />
               <span>Zero downtime guarantee</span>
             </div>
-          </div>
+          </SpotlightCard>
 
-          <div className="bg-slate-50 hover:bg-white rounded-3xl p-6 border border-slate-200/80 hover:border-amber-400 hover:shadow-lg transition-all duration-300 group">
+          <SpotlightCard
+            theme="light"
+            spotlightColor="#d97706"
+            intensity={0.2}
+            borderGlow={0.8}
+            proximity={75}
+            onMouseEnter={() => playHoverSound()}
+            className="bg-slate-50 hover:bg-white rounded-3xl p-6 border border-slate-200/80 hover:shadow-lg transition-all duration-300 group"
+          >
             <div className="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mb-5 group-hover:bg-amber-600 group-hover:text-white transition-colors">
               <Printer className="w-6 h-6" />
             </div>
@@ -104,7 +138,7 @@ export default function DeviceFreedomSection({ onNavigate }) {
               <CheckCircle2 className="w-4 h-4 text-emerald-500" />
               <span>Plug-and-play setup</span>
             </div>
-          </div>
+          </SpotlightCard>
 
         </AnimatedContent>
 

@@ -1,5 +1,8 @@
 import React from 'react';
 import AnimatedContent from './AnimatedContent';
+import SpotlightCard from './SpotlightCard';
+import Magnet from './Magnet';
+import { playHoverSound } from '../utils/soundEffects';
 import { 
   Boxes, 
   WifiOff, 
@@ -43,7 +46,15 @@ export default function FeaturesBento({ onNavigate }) {
         >
           
           {/* Card 1: Large Multi-Branch Inventory Card (Span 8) */}
-          <div className="md:col-span-3 lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden flex flex-col justify-between">
+          <SpotlightCard
+            theme="light"
+            spotlightColor="#2563eb"
+            intensity={0.2}
+            borderGlow={0.85}
+            proximity={90}
+            onMouseEnter={() => playHoverSound()}
+            className="md:col-span-3 lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden flex flex-col justify-between"
+          >
             <div>
               <div className="inline-flex p-3 rounded-2xl bg-blue-50 text-blue-600 border border-blue-100 mb-5">
                 <Boxes className="w-6 h-6" />
@@ -77,10 +88,18 @@ export default function FeaturesBento({ onNavigate }) {
                 <span className="text-[11px] text-blue-600 font-bold">Automated Reorder</span>
               </div>
             </div>
-          </div>
+          </SpotlightCard>
 
           {/* Card 2: Offline First Architecture (Span 4) */}
-          <div className="md:col-span-3 lg:col-span-4 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+          <SpotlightCard
+            theme="light"
+            spotlightColor="#10b981"
+            intensity={0.2}
+            borderGlow={0.85}
+            proximity={90}
+            onMouseEnter={() => playHoverSound()}
+            className="md:col-span-3 lg:col-span-4 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between"
+          >
             <div>
               <div className="inline-flex p-3 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-100 mb-5">
                 <WifiOff className="w-6 h-6" />
@@ -100,10 +119,18 @@ export default function FeaturesBento({ onNavigate }) {
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               <span>Offline queue verified: 0 lost tickets</span>
             </div>
-          </div>
+          </SpotlightCard>
 
           {/* Card 3: Deep Financial Auditing & COGS (Span 4) */}
-          <div className="md:col-span-3 lg:col-span-4 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+          <SpotlightCard
+            theme="light"
+            spotlightColor="#9333ea"
+            intensity={0.2}
+            borderGlow={0.85}
+            proximity={90}
+            onMouseEnter={() => playHoverSound()}
+            className="md:col-span-3 lg:col-span-4 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between"
+          >
             <div>
               <div className="inline-flex p-3 rounded-2xl bg-purple-50 text-purple-600 border border-purple-100 mb-5">
                 <LineChart className="w-6 h-6" />
@@ -126,10 +153,18 @@ export default function FeaturesBento({ onNavigate }) {
                 <span className="font-extrabold text-purple-700">Rs. 383,447.68</span>
               </div>
             </div>
-          </div>
+          </SpotlightCard>
 
           {/* Card 4: Lightning Checkout & Barcodes (Span 4) */}
-          <div className="md:col-span-3 lg:col-span-4 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+          <SpotlightCard
+            theme="light"
+            spotlightColor="#d97706"
+            intensity={0.2}
+            borderGlow={0.85}
+            proximity={90}
+            onMouseEnter={() => playHoverSound()}
+            className="md:col-span-3 lg:col-span-4 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between"
+          >
             <div>
               <div className="inline-flex p-3 rounded-2xl bg-amber-50 text-amber-600 border border-amber-100 mb-5">
                 <Zap className="w-6 h-6" />
@@ -146,10 +181,18 @@ export default function FeaturesBento({ onNavigate }) {
               <Barcode className="w-4 h-4 text-amber-600" />
               <span>Avg scan speed: 0.38 seconds</span>
             </div>
-          </div>
+          </SpotlightCard>
 
           {/* Card 5: Team Roles & Staff Commission (Span 4) */}
-          <div className="md:col-span-3 lg:col-span-4 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+          <SpotlightCard
+            theme="light"
+            spotlightColor="#0891b2"
+            intensity={0.2}
+            borderGlow={0.85}
+            proximity={90}
+            onMouseEnter={() => playHoverSound()}
+            className="md:col-span-3 lg:col-span-4 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between"
+          >
             <div>
               <div className="inline-flex p-3 rounded-2xl bg-cyan-50 text-cyan-600 border border-cyan-100 mb-5">
                 <Users2 className="w-6 h-6" />
@@ -166,19 +209,21 @@ export default function FeaturesBento({ onNavigate }) {
               <span>Audit Log Trail:</span>
               <span className="font-bold text-cyan-800">100% Action Accountability</span>
             </div>
-          </div>
+          </SpotlightCard>
 
         </AnimatedContent>
 
         {/* Bottom Banner */}
         <div className="mt-12 text-center">
-          <button
-            onClick={() => onNavigate('signup')}
-            className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-bold text-blue-600 bg-white hover:bg-blue-50 border border-blue-200 rounded-xl shadow-xs transition-colors"
-          >
-            <span>Explore all 40+ POS modules in free trial</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
+          <Magnet padding={45} magnetStrength={3.5} scale={1.03}>
+            <button
+              onClick={() => onNavigate('signup')}
+              className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-bold text-blue-600 bg-white hover:bg-blue-50 border border-blue-200 rounded-xl shadow-xs transition-colors"
+            >
+              <span>Explore all 40+ POS modules in free trial</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </Magnet>
         </div>
 
       </div>

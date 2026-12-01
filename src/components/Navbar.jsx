@@ -1,5 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Logo from './Logo';
+import Magnet from './Magnet';
+import JellyRadio from './JellyRadio';
+import SpotlightCard from './SpotlightCard';
+import { isSoundEnabled, toggleSound, playHoverSound, playToggleSound } from '../utils/soundEffects';
 import { 
   Menu, 
   X, 
@@ -13,20 +17,82 @@ import {
   ShieldCheck,
   LayoutDashboard,
   MessageSquare,
-  Phone
+  Phone,
+  Volume2,
+  VolumeX
 } from 'lucide-react';
 
 export default function Navbar({ onNavigate, currentPage = 'landing' }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [solutionsDropdownOpen, setSolutionsDropdownOpen] = useState(false);
+  const [activeNavModule, setActiveNavModule] = useState('retail');
   const [scrolled, setScrolled] = useState(false);
+  const [soundOn, setSoundOn] = useState(() => isSoundEnabled());
+  const closeTimerRef = useRef(null);
+
+  const openModulesMenu = () => {
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    setSolutionsDropdownOpen(true);
+  };
+
+  const scheduleCloseModulesMenu = () => {
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    closeTimerRef.current = setTimeout(() => {
+      setSolutionsDropdownOpen(false);
+    }, 120);
+  };
+
+  const handleSelectModule = (moduleId) => {
+    setActiveNavModule(moduleId);
+    setSolutionsDropdownOpen(false);
+    handleNavClick('industries');
+    setTimeout(() => {
+      window.dispatchEvent(new CustomEvent('manageo:select-module', { detail: moduleId }));
+    }, currentPage !== 'landing' ? 140 : 10);
+  };
+
+  const navModules = [
+    {
+      id: 'retail',
+      title: 'Shop & Retail',
+      badge: 'Ready',
+      badgeClass: 'bg-emerald-100 text-emerald-800',
+      iconBg: 'bg-blue-100 text-blue-600 group-hover:bg-blue-600 group-hover:text-white',
+      spotlightColor: '#2563eb',
+      desc: 'Boutiques, jewelry, grocery marts, Khata & barcode billing',
+      Icon: ShoppingBag
+    },
+    {
+      id: 'beauty',
+      title: 'Beauty & Salon',
+      badge: 'Ready',
+      badgeClass: 'bg-purple-100 text-purple-800',
+      iconBg: 'bg-purple-100 text-purple-600 group-hover:bg-purple-600 group-hover:text-white',
+      spotlightColor: '#9333ea',
+      desc: 'Parlors, spas, appointments, stylist commissions & bridal',
+      Icon: Sparkles
+    },
+    {
+      id: 'restaurant',
+      title: 'Restaurant & Hotel',
+      badge: 'Beta',
+      badgeClass: 'bg-amber-100 text-amber-800',
+      iconBg: 'bg-amber-100 text-amber-700 group-hover:bg-amber-600 group-hover:text-white',
+      spotlightColor: '#d97706',
+      desc: 'Table floor plan, KOT kitchen tickets & hotel room billing',
+      Icon: UtensilsCrossed
+    }
+  ];
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
     };
     window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    };
   }, []);
 
   const handleNavClick = (sectionId) => {
@@ -52,7 +118,7 @@ export default function Navbar({ onNavigate, currentPage = 'landing' }) {
         ? 'bg-transparent border-b border-transparent py-4'
         : 'glass-nav border-b border-slate-200/80 shadow-sm py-3'
     }`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="flex items-center justify-between">
           
           {/* Logo */}
@@ -66,11 +132,13 @@ export default function Navbar({ onNavigate, currentPage = 'landing' }) {
           {/* Desktop Nav Links */}
           <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
             
-            {/* Industries Dropdown */}
-            <div className="relative">
+            {/* Industries Dropdown Trigger */}
+            <div
+              onMouseEnter={openModulesMenu}
+              onMouseLeave={scheduleCloseModulesMenu}
+            >
               <button 
-                onClick={() => setSolutionsDropdownOpen(!solutionsDropdownOpen)}
-                onMouseEnter={() => setSolutionsDropdownOpen(true)}
+                onClick={() => setSolutionsDropdownOpen((prev) => !prev)}
                 className={`flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold rounded-lg transition-colors ${
                   isTransparentHeroNav
                     ? 'text-slate-900 hover:text-blue-700 hover:bg-white/60'
@@ -80,66 +148,6 @@ export default function Navbar({ onNavigate, currentPage = 'landing' }) {
                 <span>Modules</span>
                 <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${solutionsDropdownOpen ? 'rotate-180 text-blue-600' : 'text-slate-400'}`} />
               </button>
-
-              {/* Solutions Dropdown Menu */}
-              {solutionsDropdownOpen && (
-                <div 
-                  onMouseLeave={() => setSolutionsDropdownOpen(false)}
-                  className="absolute left-0 mt-2 w-84 bg-white rounded-2xl shadow-2xl border border-slate-100 p-3 animate-fade-in z-50"
-                >
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-3 py-1.5">
-                    3 Specialized Business Modules
-                  </div>
-
-                  <button 
-                    onClick={() => { handleNavClick('industries'); }}
-                    className="w-full flex items-start gap-3 p-2.5 rounded-xl hover:bg-blue-50/80 transition-colors group text-left"
-                  >
-                    <div className="p-2 bg-blue-100 text-blue-600 rounded-lg group-hover:bg-blue-600 group-hover:text-white transition-colors">
-                      <ShoppingBag className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <div className="text-sm font-bold text-slate-800 group-hover:text-blue-600 flex items-center gap-2">
-                        <span>Shop & Retail</span>
-                        <span className="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-1.5 py-0.2 rounded">Ready</span>
-                      </div>
-                      <div className="text-xs text-slate-500">Boutiques, jewelry, grocery marts, Khata & barcode</div>
-                    </div>
-                  </button>
-
-                  <button 
-                    onClick={() => { handleNavClick('industries'); }}
-                    className="w-full flex items-start gap-3 p-2.5 rounded-xl hover:bg-purple-50/80 transition-colors group text-left"
-                  >
-                    <div className="p-2 bg-purple-100 text-purple-600 rounded-lg group-hover:bg-purple-600 group-hover:text-white transition-colors">
-                      <Sparkles className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <div className="text-sm font-bold text-slate-800 group-hover:text-purple-600 flex items-center gap-2">
-                        <span>Beauty & Salon</span>
-                        <span className="text-[10px] bg-purple-100 text-purple-800 font-bold px-1.5 py-0.2 rounded">Ready</span>
-                      </div>
-                      <div className="text-xs text-slate-500">Parlors, spas, appointments, commissions & bridal</div>
-                    </div>
-                  </button>
-
-                  <button 
-                    onClick={() => { handleNavClick('industries'); }}
-                    className="w-full flex items-start gap-3 p-2.5 rounded-xl hover:bg-amber-50/80 transition-colors group text-left"
-                  >
-                    <div className="p-2 bg-amber-100 text-amber-700 rounded-lg group-hover:bg-amber-600 group-hover:text-white transition-colors">
-                      <UtensilsCrossed className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <div className="text-sm font-bold text-slate-800 group-hover:text-amber-600 flex items-center gap-2">
-                        <span>Restaurant & Hotel</span>
-                        <span className="text-[10px] bg-amber-100 text-amber-800 font-bold px-1.5 py-0.2 rounded">Beta</span>
-                      </div>
-                      <div className="text-xs text-slate-500">Table floor plan, KOT tickets & hotel room billing</div>
-                    </div>
-                  </button>
-                </div>
-              )}
             </div>
 
             {/* Zero Hardware / Device Freedom Link */}
@@ -201,7 +209,22 @@ export default function Navbar({ onNavigate, currentPage = 'landing' }) {
           </nav>
 
           {/* Action CTAs */}
-          <div className="hidden sm:flex items-center gap-3">
+          <div className="hidden sm:flex items-center gap-2.5">
+            <button
+              type="button"
+              data-no-sound="true"
+              onClick={() => setSoundOn(toggleSound())}
+              title={soundOn ? 'Mute UI sound effects' : 'Enable UI sound effects'}
+              aria-label={soundOn ? 'Mute UI sound effects' : 'Enable UI sound effects'}
+              className={`p-2 rounded-xl border transition-colors ${
+                isTransparentHeroNav
+                  ? 'bg-white/60 hover:bg-white border-slate-200/70 text-slate-700'
+                  : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-600'
+              }`}
+            >
+              {soundOn ? <Volume2 className="w-4 h-4 text-blue-600" /> : <VolumeX className="w-4 h-4 text-slate-400" />}
+            </button>
+
             <button 
               onClick={() => onNavigate('login')}
               className="px-4 py-2 text-sm font-bold text-slate-700 hover:text-blue-600 transition-colors"
@@ -209,13 +232,15 @@ export default function Navbar({ onNavigate, currentPage = 'landing' }) {
               Log in
             </button>
 
-            <button 
-              onClick={() => onNavigate('signup')}
-              className="group relative inline-flex items-center justify-center px-5 py-2.5 text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 active:scale-[0.98] rounded-xl shadow-sm hover:shadow-md hover:shadow-blue-500/20 transition-all duration-200"
-            >
-              <span>Start Free Trial</span>
-              <ArrowRight className="w-4 h-4 ml-1.5 transition-transform duration-200 group-hover:translate-x-0.5" />
-            </button>
+            <Magnet padding={45} magnetStrength={3.5} scale={1.03}>
+              <button 
+                onClick={() => onNavigate('signup')}
+                className="group relative inline-flex items-center justify-center px-5 py-2.5 text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 active:scale-[0.98] rounded-xl shadow-sm hover:shadow-md hover:shadow-blue-500/20 transition-all duration-200"
+              >
+                <span>Start Free Trial</span>
+                <ArrowRight className="w-4 h-4 ml-1.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+              </button>
+            </Magnet>
           </div>
 
           {/* Mobile Menu Button */}
@@ -236,6 +261,101 @@ export default function Navbar({ onNavigate, currentPage = 'landing' }) {
           </div>
 
         </div>
+
+        {/* Full-Width Hover Mega Menu with JellyRadio */}
+        {solutionsDropdownOpen && (
+          <div
+            onMouseEnter={openModulesMenu}
+            onMouseLeave={scheduleCloseModulesMenu}
+            className="hidden lg:block absolute left-4 right-4 sm:left-6 sm:right-6 lg:left-8 lg:right-8 top-full pt-2.5 z-50 animate-fade-in"
+          >
+            <div className="bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-slate-200/80 p-5">
+              <div className="flex flex-wrap items-center justify-between gap-4 pb-4 mb-4 border-b border-slate-100">
+                <div>
+                  <div className="text-[11px] font-extrabold uppercase tracking-wider text-blue-600">
+                    3 Specialized Business Modules
+                  </div>
+                  <div className="text-xs text-slate-500">
+                    Hover or select a module to explore workflows tailored for Pakistan
+                  </div>
+                </div>
+
+                <div data-no-sound="true">
+                  <JellyRadio
+                    value={activeNavModule}
+                    selectOnHover={true}
+                    onChange={(val) => {
+                      playToggleSound(true);
+                      setActiveNavModule(val);
+                    }}
+                    onSelect={(val) => handleSelectModule(val)}
+                    items={navModules.map((m) => ({
+                      value: m.id,
+                      label: m.title,
+                      icon: <m.Icon className="w-3.5 h-3.5" />
+                    }))}
+                    chipColor="#f1f5f9"
+                    activeColor="#2563eb"
+                    textColor="#334155"
+                    activeTextColor="#ffffff"
+                    size="md"
+                    gap={10}
+                    radius={14}
+                    swell={0.14}
+                    barge={5}
+                    ariaLabel="Select ManageO POS Module"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-3 gap-4">
+                {navModules.map((mod) => {
+                  const isActive = activeNavModule === mod.id;
+                  const IconComp = mod.Icon;
+                  return (
+                    <SpotlightCard
+                      key={mod.id}
+                      theme="light"
+                      spotlightColor={mod.spotlightColor}
+                      intensity={isActive ? 0.24 : 0.14}
+                      borderGlow={isActive ? 0.9 : 0.65}
+                      proximity={80}
+                      onMouseEnter={() => {
+                        if (activeNavModule !== mod.id) {
+                          playHoverSound();
+                          setActiveNavModule(mod.id);
+                        }
+                      }}
+                      onClick={() => handleSelectModule(mod.id)}
+                      className={`p-4 rounded-2xl border transition-all duration-200 cursor-pointer group text-left ${
+                        isActive
+                          ? 'bg-blue-50/40 border-blue-300 shadow-sm'
+                          : 'bg-slate-50/60 border-slate-200/70 hover:bg-white'
+                      }`}
+                    >
+                      <div className="flex items-start gap-3.5">
+                        <div className={`p-2.5 rounded-xl shrink-0 transition-colors ${mod.iconBg}`}>
+                          <IconComp className="w-5 h-5" />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="text-sm font-bold text-slate-900 flex items-center gap-2 mb-1">
+                            <span>{mod.title}</span>
+                            <span className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full ${mod.badgeClass}`}>
+                              {mod.badge}
+                            </span>
+                          </div>
+                          <p className="text-xs text-slate-500 leading-relaxed">
+                            {mod.desc}
+                          </p>
+                        </div>
+                      </div>
+                    </SpotlightCard>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Mobile Slide-out Menu */}
         {mobileMenuOpen && (

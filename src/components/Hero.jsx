@@ -3,6 +3,10 @@ import heroDashboardImg from '../assets/PHOTO-2026-11-23-15-37-29.jpg';
 import VariableProximity from './VariableProximity';
 import GradientASCII from './GradientASCII';
 import AnimatedContent from './AnimatedContent';
+import SpotlightCard from './SpotlightCard';
+import Magnet from './Magnet';
+import GlareHover from './GlareHover';
+import { playHoverSound, playSuccessSound } from '../utils/soundEffects';
 import { 
   ArrowRight, 
   Play, 
@@ -111,21 +115,53 @@ export default function Hero({ onNavigate, onOpenDemo }) {
 
           {/* Action CTAs */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 mt-8 sm:mt-10">
-            <button
-              onClick={() => onNavigate('signup')}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-bold text-white bg-blue-600 hover:bg-blue-700 active:scale-[0.98] rounded-xl shadow-lg shadow-blue-500/25 transition-all duration-200"
+            <Magnet
+              padding={60}
+              magnetStrength={3}
+              scale={1.04}
+              tilt={3}
+              onActiveChange={(active) => active && playHoverSound()}
+              wrapperClassName="w-full sm:w-auto"
             >
-              <span>Get Started Free</span>
-              <ArrowRight className="w-5 h-5" />
-            </button>
+              <GlareHover
+                width="100%"
+                height="auto"
+                borderRadius="0.75rem"
+                borderColor="transparent"
+                glareColor="#ffffff"
+                glareOpacity={0.4}
+                variant="streak"
+              >
+                <button
+                  data-no-sound="true"
+                  onClick={() => {
+                    playSuccessSound();
+                    onNavigate('signup');
+                  }}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-bold text-white bg-blue-600 hover:bg-blue-700 active:scale-[0.98] rounded-xl shadow-lg shadow-blue-500/25 transition-all duration-200"
+                >
+                  <span>Get Started Free</span>
+                  <ArrowRight className="w-5 h-5" />
+                </button>
+              </GlareHover>
+            </Magnet>
 
-            <button
-              onClick={onOpenDemo}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 text-base font-bold text-slate-800 bg-white hover:bg-slate-50 border border-slate-200 active:scale-[0.98] rounded-xl shadow-sm hover:shadow transition-all duration-200"
+            <Magnet
+              padding={55}
+              magnetStrength={3.2}
+              scale={1.03}
+              tilt={3}
+              onActiveChange={(active) => active && playHoverSound()}
+              wrapperClassName="w-full sm:w-auto"
             >
-              <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
-              <span>Interactive Live Demo</span>
-            </button>
+              <button
+                onClick={onOpenDemo}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 text-base font-bold text-slate-800 bg-white hover:bg-slate-50 border border-slate-200 active:scale-[0.98] rounded-xl shadow-sm hover:shadow transition-all duration-200"
+              >
+                <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
+                <span>Interactive Live Demo</span>
+              </button>
+            </Magnet>
           </div>
 
           {/* Trust Guarantees */}
@@ -208,13 +244,15 @@ export default function Hero({ onNavigate, onOpenDemo }) {
                   </div>
                 </div>
 
-                <button
-                  onClick={onOpenDemo}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-bold text-slate-900 bg-white hover:bg-blue-50 rounded-lg transition-colors shadow-sm"
-                >
-                  <span>Launch Live Fullscreen Demo</span>
-                  <ArrowRight className="w-4 h-4 text-blue-600" />
-                </button>
+                <Magnet padding={40} magnetStrength={3.5} scale={1.03} wrapperClassName="w-full sm:w-auto">
+                  <button
+                    onClick={onOpenDemo}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-bold text-slate-900 bg-white hover:bg-blue-50 rounded-lg transition-colors shadow-sm"
+                  >
+                    <span>Launch Live Fullscreen Demo</span>
+                    <ArrowRight className="w-4 h-4 text-blue-600" />
+                  </button>
+                </Magnet>
               </div>
             </div>
           </div>
@@ -229,12 +267,18 @@ export default function Hero({ onNavigate, onOpenDemo }) {
           ease="power3.out"
           className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-5xl mx-auto mt-12 sm:mt-16"
         >
-          <div 
+          <SpotlightCard
+            theme="light"
+            spotlightColor="#2563eb"
+            intensity={0.22}
+            borderGlow={0.85}
+            proximity={70}
+            onMouseEnter={() => playHoverSound()}
             onClick={() => {
               const el = document.getElementById('industries');
               if (el) el.scrollIntoView({ behavior: 'smooth' });
             }}
-            className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md hover:border-blue-400 transition-all cursor-pointer group"
+            className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md transition-all cursor-pointer group"
           >
             <div className="p-3 bg-blue-50 text-blue-600 rounded-xl group-hover:bg-blue-600 group-hover:text-white transition-colors">
               <ShoppingBag className="w-6 h-6" />
@@ -246,14 +290,20 @@ export default function Hero({ onNavigate, onOpenDemo }) {
               </div>
               <div className="text-xs text-slate-500">Clothing, jewelry, grocery marts, Khata</div>
             </div>
-          </div>
+          </SpotlightCard>
 
-          <div 
+          <SpotlightCard
+            theme="light"
+            spotlightColor="#9333ea"
+            intensity={0.22}
+            borderGlow={0.85}
+            proximity={70}
+            onMouseEnter={() => playHoverSound()}
             onClick={() => {
               const el = document.getElementById('industries');
               if (el) el.scrollIntoView({ behavior: 'smooth' });
             }}
-            className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md hover:border-purple-400 transition-all cursor-pointer group"
+            className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md transition-all cursor-pointer group"
           >
             <div className="p-3 bg-purple-50 text-purple-600 rounded-xl group-hover:bg-purple-600 group-hover:text-white transition-colors">
               <Sparkles className="w-6 h-6" />
@@ -265,14 +315,20 @@ export default function Hero({ onNavigate, onOpenDemo }) {
               </div>
               <div className="text-xs text-slate-500">Appointments, stylist commissions & bridal</div>
             </div>
-          </div>
+          </SpotlightCard>
 
-          <div 
+          <SpotlightCard
+            theme="light"
+            spotlightColor="#d97706"
+            intensity={0.22}
+            borderGlow={0.85}
+            proximity={70}
+            onMouseEnter={() => playHoverSound()}
             onClick={() => {
               const el = document.getElementById('industries');
               if (el) el.scrollIntoView({ behavior: 'smooth' });
             }}
-            className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md hover:border-amber-400 transition-all cursor-pointer group"
+            className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md transition-all cursor-pointer group"
           >
             <div className="p-3 bg-amber-50 text-amber-600 rounded-xl group-hover:bg-amber-600 group-hover:text-white transition-colors">
               <UtensilsCrossed className="w-6 h-6" />
@@ -284,7 +340,7 @@ export default function Hero({ onNavigate, onOpenDemo }) {
               </div>
               <div className="text-xs text-slate-500">Table map, KOT tickets & hotel rooms</div>
             </div>
-          </div>
+          </SpotlightCard>
         </AnimatedContent>
 
       </div>
