@@ -1,26 +1,26 @@
 import React, { useState } from 'react';
 import { REAL_DASHBOARD_DATA } from '../data/mockData';
-import { 
-  Wallet, 
-  Truck, 
-  ShoppingCart, 
-  Users, 
-  RotateCcw, 
-  Package, 
-  Boxes, 
-  AlertTriangle, 
-  Ban, 
-  HandCoins, 
-  Percent, 
-  Tag, 
-  TrendingUp, 
-  BarChart3, 
-  CreditCard, 
+import {
+  Wallet,
+  Truck,
+  ShoppingCart,
+  Users,
+  RotateCcw,
+  Package,
+  Boxes,
+  AlertTriangle,
+  Ban,
+  HandCoins,
+  Percent,
+  Tag,
+  TrendingUp,
+  BarChart3,
+  CreditCard,
   Coins,
-  ChevronDown, 
-  RefreshCw, 
-  Search, 
-  Bell, 
+  ChevronDown,
+  RefreshCw,
+  Search,
+  Bell,
   Maximize2,
   Calendar,
   ExternalLink,
@@ -49,8 +49,8 @@ const iconMap = {
 };
 
 export default function LiveDashboardPreview({ onOpenFullDashboard }) {
-  const [selectedBranch, setSelectedBranch] = useState("All Authorized Branches");
-  const [activeTabFilter, setActiveTabFilter] = useState("all");
+  const [selectedBranch, setSelectedBranch] = useState('All Authorized Branches');
+  const [activeTabFilter, setActiveTabFilter] = useState('all');
 
   const filteredMetrics = REAL_DASHBOARD_DATA.metrics.filter(m => {
     if (activeTabFilter === 'all') return true;
@@ -58,36 +58,34 @@ export default function LiveDashboardPreview({ onOpenFullDashboard }) {
   });
 
   return (
-    <section id="dashboard-preview" className="py-20 md:py-28 bg-slate-900 text-white relative overflow-hidden scroll-mt-16">
-      
+    <section id="dashboard-preview" className="py-20 md:py-28 bg-[#070b14] text-white relative overflow-hidden scroll-mt-16">
       {/* Background Radial Glows */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] bg-blue-600/10 rounded-full blur-[160px] pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-[400px] h-[400px] bg-cyan-500/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] bg-blue-600/12 rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute bottom-10 right-10 w-[400px] h-[400px] bg-cyan-500/12 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-bold uppercase tracking-wider mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 text-xs font-bold uppercase tracking-wider mb-3">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
               Live Interactive Interface Preview
             </div>
             <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
               Real-time control. <br />
               <span className="bg-gradient-to-r from-blue-400 via-cyan-400 to-teal-300 bg-clip-text text-transparent">
-                Every rupee & unit accounted for.
+                Every rupee &amp; unit accounted for.
               </span>
             </h2>
             <p className="mt-4 text-base sm:text-lg text-slate-300 max-w-2xl">
-              Experience the actual ManageO dashboard. Switch branches, monitor gross & net profit, track Rs. 6.4M in stock value, and review active sales streams.
+              Experience the actual ManageO dashboard. Switch branches, monitor gross &amp; net profit, track Rs. 6.4M in stock value, and review active sales streams.
             </p>
           </div>
 
           <div className="flex items-center gap-3">
             <button
               onClick={onOpenFullDashboard}
-              className="inline-flex items-center gap-2 px-5 py-3 text-sm font-bold text-slate-900 bg-white hover:bg-blue-50 rounded-xl shadow-lg transition-all transform hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 px-5 py-3 text-sm font-bold text-slate-950 bg-white hover:bg-cyan-50 rounded-xl shadow-lg transition-all transform hover:-translate-y-0.5"
             >
               <Maximize2 className="w-4 h-4 text-blue-600" />
               <span>Full Dashboard Demo App</span>
@@ -96,97 +94,98 @@ export default function LiveDashboardPreview({ onOpenFullDashboard }) {
           </div>
         </div>
 
-        {/* The Dashboard Application Window */}
-        <div className="bg-white rounded-2xl sm:rounded-3xl shadow-2xl border border-slate-700/60 overflow-hidden text-slate-900">
-          
+        {/* The Dark Dashboard Application Window */}
+        <div className="bg-[#0d1424] rounded-2xl sm:rounded-3xl shadow-2xl border border-slate-800 overflow-hidden text-slate-100">
           {/* Top Bar of the POS System */}
-          <div className="bg-white px-4 sm:px-6 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-4">
-            
+          <div className="bg-slate-900/95 px-4 sm:px-6 py-3.5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-4">
             {/* Left: Organization & Branch Select */}
             <div className="flex items-center gap-3">
-              <div className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 rounded-lg text-xs font-bold text-slate-700 border border-slate-200">
-                <Store className="w-3.5 h-3.5 text-blue-600" />
+              <div className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-800 rounded-lg text-xs font-bold text-slate-200 border border-slate-700">
+                <Store className="w-3.5 h-3.5 text-cyan-400" />
                 <span>{REAL_DASHBOARD_DATA.storeName}</span>
               </div>
 
               <div className="relative">
-                <select 
+                <select
                   value={selectedBranch}
                   onChange={(e) => setSelectedBranch(e.target.value)}
-                  className="appearance-none bg-slate-50 hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-semibold rounded-lg px-3 py-1.5 pr-7 cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="appearance-none bg-slate-950 hover:bg-slate-900 border border-slate-700 text-slate-200 text-xs font-semibold rounded-lg px-3 py-1.5 pr-7 cursor-pointer focus:outline-none focus:ring-2 focus:ring-cyan-500"
                 >
                   {REAL_DASHBOARD_DATA.branches.map((b, i) => (
-                    <option key={i} value={b}>{b}</option>
+                    <option key={i} value={b}>
+                      {b}
+                    </option>
                   ))}
                 </select>
-                <ChevronDown className="w-3.5 h-3.5 text-slate-500 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <ChevronDown className="w-3.5 h-3.5 text-slate-400 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
               </div>
             </div>
 
             {/* Middle: Quick Search */}
             <div className="hidden md:flex items-center flex-1 max-w-sm mx-4">
               <div className="relative w-full">
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                <input 
-                  type="text" 
-                  readOnly 
+                <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  readOnly
                   placeholder="Search anything (SKUs, invoices, customers)..."
-                  className="w-full pl-8 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-600 focus:outline-none"
+                  className="w-full pl-8 pr-3 py-1.5 text-xs bg-slate-950 border border-slate-800 rounded-lg text-slate-300 placeholder:text-slate-500 focus:outline-none"
                 />
               </div>
             </div>
 
             {/* Right: Notifications & Profile */}
             <div className="flex items-center gap-3">
-              <button className="p-2 text-slate-500 hover:text-slate-700 bg-slate-100 rounded-lg relative">
+              <button className="p-2 text-slate-400 hover:text-white bg-slate-800 rounded-lg relative">
                 <Bell className="w-4 h-4" />
-                <span className="w-2 h-2 bg-blue-600 rounded-full absolute top-1.5 right-1.5" />
+                <span className="w-2 h-2 bg-cyan-400 rounded-full absolute top-1.5 right-1.5" />
               </button>
 
-              <div className="flex items-center gap-2 pl-2 border-l border-slate-200">
-                <div className="w-8 h-8 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center">
+              <div className="flex items-center gap-2 pl-2 border-l border-slate-800">
+                <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-cyan-400 text-white font-bold text-xs flex items-center justify-center">
                   DU
                 </div>
                 <div className="hidden sm:block text-left">
-                  <div className="text-xs font-bold text-slate-900 leading-tight">{REAL_DASHBOARD_DATA.ownerName}</div>
-                  <div className="text-[10px] font-bold text-blue-600 uppercase">{REAL_DASHBOARD_DATA.role}</div>
+                  <div className="text-xs font-bold text-white leading-tight">{REAL_DASHBOARD_DATA.ownerName}</div>
+                  <div className="text-[10px] font-bold text-cyan-400 uppercase">{REAL_DASHBOARD_DATA.role}</div>
                 </div>
               </div>
             </div>
-
           </div>
 
           {/* Subheader Toolbar */}
-          <div className="bg-slate-50/90 px-4 sm:px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-4">
+          <div className="bg-slate-900/60 px-4 sm:px-6 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-xl sm:text-2xl font-black text-slate-900">Dashboard</h3>
-                <span className="px-2 py-0.5 text-[11px] font-bold bg-blue-100 text-blue-700 rounded-md">Retail Mode</span>
+                <h3 className="text-xl sm:text-2xl font-black text-white">Dashboard</h3>
+                <span className="px-2 py-0.5 text-[11px] font-bold bg-blue-500/20 text-cyan-300 border border-blue-500/30 rounded-md">
+                  Retail Mode
+                </span>
               </div>
-              <p className="text-xs text-slate-500 mt-0.5">
-                Welcome back, {REAL_DASHBOARD_DATA.ownerName}! Here's what's happening with your business today.
+              <p className="text-xs text-slate-400 mt-0.5">
+                Welcome back, {REAL_DASHBOARD_DATA.ownerName}! Here&apos;s what&apos;s happening with your business today.
               </p>
             </div>
 
             {/* Filter Pills */}
             <div className="flex items-center gap-2 text-xs flex-wrap">
-              <div className="flex items-center gap-1.5 bg-white border border-slate-300 px-3 py-1.5 rounded-lg text-slate-700 font-medium">
+              <div className="flex items-center gap-1.5 bg-slate-950 border border-slate-700 px-3 py-1.5 rounded-lg text-slate-300 font-medium">
                 <Calendar className="w-3.5 h-3.5 text-slate-400" />
                 <span>01/11/2026 to 22/11/2026</span>
               </div>
 
-              <button className="px-4 py-1.5 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 transition-colors shadow-xs">
+              <button className="px-4 py-1.5 bg-gradient-to-r from-blue-500 to-cyan-400 text-white font-bold rounded-lg hover:from-blue-600 hover:to-cyan-500 transition-colors shadow-xs">
                 Apply
               </button>
-              <button className="p-1.5 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 text-slate-600">
+              <button className="p-1.5 bg-slate-950 border border-slate-700 rounded-lg hover:bg-slate-800 text-slate-300">
                 <RefreshCw className="w-4 h-4" />
               </button>
             </div>
           </div>
 
           {/* Metric Category Tabs */}
-          <div className="px-4 sm:px-6 pt-4 pb-2 bg-slate-50 flex items-center gap-2 overflow-x-auto text-xs">
-            <span className="text-slate-400 font-semibold uppercase tracking-wider text-[11px] mr-1">Views:</span>
+          <div className="px-4 sm:px-6 pt-4 pb-2 bg-[#0a101d] flex items-center gap-2 overflow-x-auto text-xs">
+            <span className="text-slate-500 font-semibold uppercase tracking-wider text-[11px] mr-1">Views:</span>
             {[
               { id: 'all', label: 'All 17 Metrics' },
               { id: 'sales', label: 'Sales & Returns' },
@@ -198,8 +197,8 @@ export default function LiveDashboardPreview({ onOpenFullDashboard }) {
                 onClick={() => setActiveTabFilter(tab.id)}
                 className={`px-3 py-1.5 rounded-lg font-bold transition-colors whitespace-nowrap ${
                   activeTabFilter === tab.id
-                    ? 'bg-blue-600 text-white shadow-xs'
-                    : 'bg-white text-slate-600 hover:bg-slate-200/70 border border-slate-200'
+                    ? 'bg-gradient-to-r from-blue-500 to-cyan-400 text-white shadow-xs'
+                    : 'bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800'
                 }`}
               >
                 {tab.label}
@@ -208,49 +207,48 @@ export default function LiveDashboardPreview({ onOpenFullDashboard }) {
           </div>
 
           {/* 17 Metric Cards Grid */}
-          <div className="p-4 sm:p-6 bg-slate-50 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5">
+          <div className="p-4 sm:p-6 bg-[#0a101d] grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5">
             {filteredMetrics.map((metric) => {
               const Icon = iconMap[metric.icon] || Wallet;
 
-              // Color styles matching the dashboard screenshot
               const colorStyles = {
-                blue: 'bg-blue-50 text-blue-600 border-blue-100',
-                orange: 'bg-orange-50 text-orange-600 border-orange-100',
-                emerald: 'bg-emerald-50 text-emerald-600 border-emerald-100',
-                green: 'bg-green-50 text-green-600 border-green-100',
-                purple: 'bg-purple-50 text-purple-600 border-purple-100',
-                rose: 'bg-rose-50 text-rose-600 border-rose-100',
-                amber: 'bg-amber-50 text-amber-600 border-amber-100',
-                cyan: 'bg-cyan-50 text-cyan-600 border-cyan-100',
-                yellow: 'bg-yellow-50 text-yellow-700 border-yellow-200',
-                red: 'bg-red-50 text-red-600 border-red-200',
-                sky: 'bg-sky-50 text-sky-600 border-sky-100',
-                pink: 'bg-pink-50 text-pink-600 border-pink-100',
-                indigo: 'bg-indigo-50 text-indigo-600 border-indigo-100',
-                teal: 'bg-teal-50 text-teal-600 border-teal-100',
-              }[metric.color] || 'bg-slate-50 text-slate-600 border-slate-100';
+                blue: 'bg-blue-500/15 text-blue-400 border-blue-500/25',
+                orange: 'bg-orange-500/15 text-orange-400 border-orange-500/25',
+                emerald: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/25',
+                green: 'bg-green-500/15 text-green-400 border-green-500/25',
+                purple: 'bg-purple-500/15 text-purple-400 border-purple-500/25',
+                rose: 'bg-rose-500/15 text-rose-400 border-rose-500/25',
+                amber: 'bg-amber-500/15 text-amber-400 border-amber-500/25',
+                cyan: 'bg-cyan-500/15 text-cyan-400 border-cyan-500/25',
+                yellow: 'bg-yellow-500/15 text-yellow-400 border-yellow-500/25',
+                red: 'bg-red-500/15 text-red-400 border-red-500/25',
+                sky: 'bg-sky-500/15 text-sky-400 border-sky-500/25',
+                pink: 'bg-pink-500/15 text-pink-400 border-pink-500/25',
+                indigo: 'bg-indigo-500/15 text-indigo-400 border-indigo-500/25',
+                teal: 'bg-teal-500/15 text-teal-400 border-teal-500/25'
+              }[metric.color] || 'bg-slate-800 text-slate-300 border-slate-700';
 
               return (
-                <div 
+                <div
                   key={metric.id}
-                  className="bg-white p-4 rounded-xl border border-slate-200/90 shadow-xs hover:shadow-md transition-shadow flex items-start gap-3.5"
+                  className="bg-slate-900/90 p-4 rounded-xl border border-slate-800 hover:border-slate-700 transition-colors flex items-start gap-3.5"
                 >
                   <div className={`p-3 rounded-xl shrink-0 border ${colorStyles}`}>
                     <Icon className="w-5 h-5" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-semibold text-slate-500 truncate">{metric.title}</span>
+                      <span className="text-xs font-semibold text-slate-400 truncate">{metric.title}</span>
                       {metric.alert && (
-                        <span className="px-1.5 py-0.2 text-[9px] font-extrabold uppercase bg-amber-100 text-amber-800 rounded">
+                        <span className="px-1.5 py-0.2 text-[9px] font-extrabold uppercase bg-amber-500/20 text-amber-300 border border-amber-500/30 rounded">
                           Alert
                         </span>
                       )}
                     </div>
-                    <div className="text-lg sm:text-xl font-black text-slate-900 tracking-tight mt-0.5 truncate">
+                    <div className="text-lg sm:text-xl font-black text-white tracking-tight mt-0.5 truncate">
                       {metric.value}
                     </div>
-                    <p className="text-[11px] text-slate-400 mt-1 leading-tight line-clamp-1">
+                    <p className="text-[11px] text-slate-500 mt-1 leading-tight line-clamp-1">
                       {metric.description}
                     </p>
                   </div>
@@ -260,20 +258,21 @@ export default function LiveDashboardPreview({ onOpenFullDashboard }) {
           </div>
 
           {/* Visual Insights Section (Sales Trends, Payment Methods Donut, Categories) */}
-          <div className="p-4 sm:p-6 bg-slate-100/70 border-t border-slate-200 grid grid-cols-1 lg:grid-cols-12 gap-6">
-            
+          <div className="p-4 sm:p-6 bg-[#070b14] border-t border-slate-800 grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* Sales Trend Chart Preview */}
-            <div className="lg:col-span-6 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+            <div className="lg:col-span-6 bg-slate-900/90 p-5 rounded-2xl border border-slate-800">
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <h4 className="text-sm font-bold text-slate-900">Sales Trend & Order Volume</h4>
+                  <h4 className="text-sm font-bold text-white">Sales Trend &amp; Order Volume</h4>
                   <p className="text-xs text-slate-400">Net sales and paid order count for selected period</p>
                 </div>
-                <span className="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded">Daily View</span>
+                <span className="text-xs font-bold text-cyan-300 bg-cyan-500/15 border border-cyan-500/25 px-2 py-0.5 rounded">
+                  Daily View
+                </span>
               </div>
 
               {/* Trend Chart Graphic Simulation */}
-              <div className="h-44 flex items-end justify-between gap-2 pt-6 px-2 border-b border-slate-100">
+              <div className="h-44 flex items-end justify-between gap-2 pt-6 px-2 border-b border-slate-800">
                 {[
                   { date: '01 Nov', height: '15%', orders: 2 },
                   { date: '05 Nov', height: '22%', orders: 3 },
@@ -287,38 +286,38 @@ export default function LiveDashboardPreview({ onOpenFullDashboard }) {
                     <span className="text-[10px] font-mono text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity">
                       {bar.orders} ord
                     </span>
-                    <div 
+                    <div
                       className={`w-full max-w-[28px] rounded-t-md transition-all duration-300 ${
-                        bar.peak ? 'bg-gradient-to-t from-blue-600 to-cyan-400' : 'bg-slate-200 group-hover:bg-blue-400'
+                        bar.peak ? 'bg-gradient-to-t from-blue-500 to-cyan-400' : 'bg-slate-700 group-hover:bg-blue-500'
                       }`}
                       style={{ height: bar.height }}
                     />
-                    <span className="text-[10px] text-slate-500 font-medium whitespace-nowrap">{bar.date}</span>
+                    <span className="text-[10px] text-slate-400 font-medium whitespace-nowrap">{bar.date}</span>
                   </div>
                 ))}
               </div>
-              <div className="flex items-center justify-between text-xs text-slate-500 pt-3">
+              <div className="flex items-center justify-between text-xs text-slate-400 pt-3">
                 <span className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-blue-600" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-cyan-400" />
                   Peak day sales: Rs. 1,480,200.00
                 </span>
-                <span className="font-semibold text-emerald-600">+22.4% vs prev period</span>
+                <span className="font-semibold text-emerald-400">+22.4% vs prev period</span>
               </div>
             </div>
 
             {/* Payment Methods Donut */}
-            <div className="lg:col-span-3 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+            <div className="lg:col-span-3 bg-slate-900/90 p-5 rounded-2xl border border-slate-800">
               <div className="mb-3">
-                <h4 className="text-sm font-bold text-slate-900">Payment Methods</h4>
+                <h4 className="text-sm font-bold text-white">Payment Methods</h4>
                 <p className="text-xs text-slate-400">Total Rs. 3,337,864.68</p>
               </div>
 
               {/* Donut Simulation */}
               <div className="flex flex-col items-center my-2">
-                <div className="relative w-28 h-28 rounded-full border-8 border-blue-600 flex items-center justify-center">
+                <div className="relative w-28 h-28 rounded-full border-8 border-cyan-400 flex items-center justify-center">
                   <div className="text-center">
                     <div className="text-[10px] text-slate-400 font-bold uppercase">Cash</div>
-                    <div className="text-xs font-black text-slate-900">99.8%</div>
+                    <div className="text-xs font-black text-white">99.8%</div>
                   </div>
                 </div>
               </div>
@@ -326,34 +325,31 @@ export default function LiveDashboardPreview({ onOpenFullDashboard }) {
               <div className="space-y-1.5 pt-2 text-xs">
                 {REAL_DASHBOARD_DATA.paymentBreakdown.slice(0, 3).map((pm, i) => (
                   <div key={i} className="flex items-center justify-between">
-                    <span className="flex items-center gap-1.5 text-slate-600 font-medium">
+                    <span className="flex items-center gap-1.5 text-slate-300 font-medium">
                       <span className="w-2 h-2 rounded-full" style={{ backgroundColor: pm.color }} />
                       {pm.method}
                     </span>
-                    <span className="font-bold text-slate-900">{pm.amount}</span>
+                    <span className="font-bold text-white">{pm.amount}</span>
                   </div>
                 ))}
               </div>
             </div>
 
             {/* Sales by Category & Stock Gauge */}
-            <div className="lg:col-span-3 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between">
+            <div className="lg:col-span-3 bg-slate-900/90 p-5 rounded-2xl border border-slate-800 flex flex-col justify-between">
               <div>
-                <h4 className="text-sm font-bold text-slate-900">Sales by Category</h4>
+                <h4 className="text-sm font-bold text-white">Sales by Category</h4>
                 <p className="text-xs text-slate-400 mb-4">Net revenue contribution</p>
 
                 <div className="space-y-3">
                   {REAL_DASHBOARD_DATA.categoryBreakdown.map((cat, i) => (
                     <div key={i} className="space-y-1">
-                      <div className="flex justify-between text-xs font-bold text-slate-800">
+                      <div className="flex justify-between text-xs font-bold text-slate-200">
                         <span>{cat.name}</span>
                         <span>{cat.share}</span>
                       </div>
-                      <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-                        <div 
-                          className={`h-full ${cat.color} rounded-full`}
-                          style={{ width: cat.share }}
-                        />
+                      <div className="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                        <div className={`h-full ${cat.color} rounded-full`} style={{ width: cat.share }} />
                       </div>
                       <div className="text-[11px] text-slate-400">{cat.amount}</div>
                     </div>
@@ -361,25 +357,26 @@ export default function LiveDashboardPreview({ onOpenFullDashboard }) {
                 </div>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                <span className="text-slate-500 font-medium">Stock Fulfillment Rate:</span>
-                <span className="text-xs font-extrabold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">
+              <div className="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs">
+                <span className="text-slate-400 font-medium">Stock Fulfillment Rate:</span>
+                <span className="text-xs font-extrabold text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 rounded">
                   94.2% In Stock
                 </span>
               </div>
             </div>
-
           </div>
 
           {/* Live Interactive Footer Callout */}
-          <div className="bg-slate-900 text-white p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="bg-slate-900 text-white p-4 sm:p-5 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-3 text-center sm:text-left">
-              <div className="p-2 bg-blue-600 rounded-lg text-white">
+              <div className="p-2 bg-gradient-to-br from-blue-500 to-cyan-400 rounded-lg text-white">
                 <Layers className="w-5 h-5" />
               </div>
               <div>
                 <div className="text-sm font-bold text-white">Ready to test-drive all 17 modules?</div>
-                <div className="text-xs text-slate-400">Launch the full interactive dashboard with sample catalog, invoices & branches.</div>
+                <div className="text-xs text-slate-400">
+                  Launch the full interactive dashboard with sample catalog, invoices &amp; branches.
+                </div>
               </div>
             </div>
 
@@ -391,11 +388,8 @@ export default function LiveDashboardPreview({ onOpenFullDashboard }) {
               <ExternalLink className="w-4 h-4" />
             </button>
           </div>
-
         </div>
-
       </div>
     </section>
   );
 }
-

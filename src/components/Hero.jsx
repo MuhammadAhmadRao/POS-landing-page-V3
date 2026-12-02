@@ -7,16 +7,12 @@ import SpotlightCard from './SpotlightCard';
 import Magnet from './Magnet';
 import GlareHover from './GlareHover';
 import { playHoverSound, playSuccessSound } from '../utils/soundEffects';
-import { 
-  ArrowRight, 
-  Play, 
-  CheckCircle2, 
-  TrendingUp, 
-  ShieldCheck, 
-  Sparkles, 
-  Layers, 
-  ShoppingBag, 
-  Store, 
+import {
+  ArrowRight,
+  CheckCircle2,
+  TrendingUp,
+  Sparkles,
+  ShoppingBag,
   ChevronRight,
   UtensilsCrossed
 } from 'lucide-react';
@@ -25,20 +21,19 @@ export default function Hero({ onNavigate, onOpenDemo }) {
   const heroHeadingRef = useRef(null);
 
   return (
-    <section className="relative isolate pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden bg-white">
-      
-      {/* Light-Theme GradientASCII Horizon Background (flows cleanly behind transparent navbar) */}
-      <div className="absolute inset-x-0 top-0 h-[660px] sm:h-[740px] z-0 pointer-events-none">
+    <section className="relative isolate pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden bg-[#070b14]">
+      {/* Dark-Theme GradientASCII Horizon Background */}
+      <div className="absolute inset-x-0 top-0 h-[660px] sm:h-[760px] z-0 pointer-events-none">
         <GradientASCII
-          colors={['#ffffff', '#e0f2fe', '#7dd3fc', '#3b82f6', '#1d4ed8']}
+          colors={['#070b14', '#1e1b4b', '#1d4ed8', '#38bdf8', '#22d3ee']}
           shape="horizon"
           characters=" =+xX0S8#@"
           cellSize={17}
           density={0.58}
-          glyphOpacity={0.38}
-          gradientOpacity={0.46}
-          glow={0.1}
-          softness={0.75}
+          glyphOpacity={0.36}
+          gradientOpacity={0.54}
+          glow={0.14}
+          softness={0.78}
           scale={1.25}
           flow={0.4}
           speed={0.75}
@@ -46,30 +41,31 @@ export default function Hero({ onNavigate, onOpenDemo }) {
           mouseInteraction={true}
           scrambleRadius={0.11}
           clickEffect="wave"
-          lightMode={true}
+          lightMode={false}
         />
-        {/* Soft center-light halo behind hero copy + smooth fade into white below */}
+        {/* Soft dark center vignette behind copy + smooth fade into #070b14 below */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 62% 48% at 50% 44%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.34) 55%, rgba(255, 255, 255, 0) 100%)'
+              'radial-gradient(ellipse 62% 48% at 50% 44%, rgba(7, 11, 20, 0.62) 0%, rgba(7, 11, 20, 0.25) 55%, rgba(7, 11, 20, 0) 100%)'
           }}
         />
-        <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-white via-white/80 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#070b14] via-[#070b14]/85 to-transparent" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
         {/* Top Announcement Badge */}
         <div className="flex justify-center mb-6">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-sm border border-blue-200/70 shadow-sm hover:border-blue-300 transition-colors cursor-pointer group"
-               onClick={() => onNavigate('signup')}>
-            <span className="flex h-2 w-2 rounded-full bg-blue-600 animate-pulse" />
-            <span className="text-xs font-semibold text-blue-900">
-              ManageO 3.0 is live — Built for Pakistan Retail, Beauty & Dining
+          <div
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/80 backdrop-blur-md border border-slate-700/80 shadow-lg hover:border-cyan-500/50 transition-colors cursor-pointer group"
+            onClick={() => onNavigate('signup')}
+          >
+            <span className="flex h-2 w-2 rounded-full bg-cyan-400 animate-pulse" />
+            <span className="text-xs font-semibold text-slate-200">
+              ManageO 3.0 is live — Built for Pakistan Retail, Beauty &amp; Dining
             </span>
-            <ChevronRight className="w-3.5 h-3.5 text-blue-600 transition-transform group-hover:translate-x-0.5" />
+            <ChevronRight className="w-3.5 h-3.5 text-cyan-400 transition-transform group-hover:translate-x-0.5" />
           </div>
         </div>
 
@@ -77,14 +73,14 @@ export default function Hero({ onNavigate, onOpenDemo }) {
         <div className="text-center max-w-4xl mx-auto mb-10 md:mb-14">
           <h1
             ref={heroHeadingRef}
-            className="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-slate-950 tracking-tight leading-[1.08] mb-6"
+            className="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-[1.08] mb-6"
           >
             <VariableProximity
               label="A POS ready for"
               fromFontVariationSettings="'wght' 700, 'opsz' 18"
               toFontVariationSettings="'wght' 950, 'opsz' 48"
-              fromColor="#020617"
-              toColor="#1d4ed8"
+              fromColor="#ffffff"
+              toColor="#93c5fd"
               containerRef={heroHeadingRef}
               radius={170}
               falloff="gaussian"
@@ -98,8 +94,8 @@ export default function Hero({ onNavigate, onOpenDemo }) {
               label="what you've got."
               fromFontVariationSettings="'wght' 700, 'opsz' 20"
               toFontVariationSettings="'wght' 1000, 'opsz' 48"
-              fromColor="#2563eb"
-              toColor="#0891b2"
+              fromColor="#22d3ee"
+              toColor="#67e8f9"
               containerRef={heroHeadingRef}
               radius={170}
               falloff="gaussian"
@@ -108,8 +104,8 @@ export default function Hero({ onNavigate, onOpenDemo }) {
               lift={0.05}
             />
           </h1>
-          <p className="text-lg sm:text-xl lg:text-2xl text-slate-600 font-normal leading-relaxed max-w-3xl mx-auto">
-            The next-generation cloud point of sale that adapts to your industry. 
+          <p className="text-lg sm:text-xl lg:text-2xl text-slate-300 font-normal leading-relaxed max-w-3xl mx-auto">
+            The next-generation cloud point of sale that adapts to your industry.
             Ring up sales at lightning speed, audit multi-branch inventory in real time, and maximize profit margins.
           </p>
 
@@ -129,7 +125,7 @@ export default function Hero({ onNavigate, onOpenDemo }) {
                 borderRadius="0.75rem"
                 borderColor="transparent"
                 glareColor="#ffffff"
-                glareOpacity={0.4}
+                glareOpacity={0.42}
                 variant="streak"
               >
                 <button
@@ -138,7 +134,7 @@ export default function Hero({ onNavigate, onOpenDemo }) {
                     playSuccessSound();
                     onNavigate('signup');
                   }}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-bold text-white bg-blue-600 hover:bg-blue-700 active:scale-[0.98] rounded-xl shadow-lg shadow-blue-500/25 transition-all duration-200"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-bold text-white bg-gradient-to-r from-blue-500 to-cyan-400 hover:from-blue-600 hover:to-cyan-500 active:scale-[0.98] rounded-xl shadow-lg shadow-cyan-500/25 transition-all duration-200"
                 >
                   <span>Get Started Free</span>
                   <ArrowRight className="w-5 h-5" />
@@ -156,27 +152,27 @@ export default function Hero({ onNavigate, onOpenDemo }) {
             >
               <button
                 onClick={onOpenDemo}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 text-base font-bold text-slate-800 bg-white hover:bg-slate-50 border border-slate-200 active:scale-[0.98] rounded-xl shadow-sm hover:shadow transition-all duration-200"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 text-base font-bold text-slate-100 bg-slate-900/85 hover:bg-slate-800 border border-slate-700/80 active:scale-[0.98] rounded-xl shadow-lg shadow-black/25 transition-all duration-200"
               >
-                <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
+                <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
                 <span>Interactive Live Demo</span>
               </button>
             </Magnet>
           </div>
 
           {/* Trust Guarantees */}
-          <div className="flex flex-wrap items-center justify-center gap-y-2 gap-x-6 mt-8 text-xs sm:text-sm text-slate-500 font-medium">
+          <div className="flex flex-wrap items-center justify-center gap-y-2 gap-x-6 mt-8 text-xs sm:text-sm text-slate-400 font-medium">
             <div className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-blue-600" />
+              <CheckCircle2 className="w-4 h-4 text-cyan-400" />
               <span>14-day free trial</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-blue-600" />
+              <CheckCircle2 className="w-4 h-4 text-cyan-400" />
               <span>No credit card required</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-blue-600" />
-              <span>Instant approval & setup</span>
+              <CheckCircle2 className="w-4 h-4 text-cyan-400" />
+              <span>Instant approval &amp; setup</span>
             </div>
           </div>
         </div>
@@ -191,13 +187,11 @@ export default function Hero({ onNavigate, onOpenDemo }) {
           ease="power3.out"
           className="relative max-w-5xl mx-auto mt-6"
         >
-          
-          {/* Subtle Frame Glow */}
-          <div className="absolute -inset-1.5 bg-gradient-to-r from-blue-600 to-cyan-500 rounded-3xl opacity-20 blur-xl -z-10" />
+          {/* Indigo-to-Cyan Frame Glow matching reference */}
+          <div className="absolute -inset-2 bg-gradient-to-r from-indigo-600/35 via-blue-600/25 to-cyan-400/35 rounded-3xl blur-2xl -z-10" />
 
           {/* Device Showcase Container */}
-          <div className="relative bg-slate-900 rounded-2xl sm:rounded-3xl p-2 sm:p-4 shadow-2xl border border-slate-800 overflow-hidden">
-            
+          <div className="relative bg-slate-900/95 rounded-2xl sm:rounded-3xl p-2 sm:p-4 shadow-2xl border border-slate-800 overflow-hidden">
             {/* Top Device Bar */}
             <div className="flex items-center justify-between px-3 py-2 border-b border-slate-800 text-xs text-slate-400 mb-2">
               <div className="flex items-center gap-2">
@@ -206,7 +200,9 @@ export default function Hero({ onNavigate, onOpenDemo }) {
                   <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
                   <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
                 </div>
-                <span className="font-mono text-[11px] text-slate-400 hidden sm:inline ml-2">app.manageo-pos.com/retail/dashboard</span>
+                <span className="font-mono text-[11px] text-slate-400 hidden sm:inline ml-2">
+                  app.manageo-pos.com/retail/dashboard
+                </span>
               </div>
               <div className="flex items-center gap-3">
                 <span className="flex items-center gap-1 text-[11px] text-emerald-400 bg-emerald-950/60 border border-emerald-800 px-2 py-0.5 rounded-full font-mono">
@@ -218,26 +214,26 @@ export default function Hero({ onNavigate, onOpenDemo }) {
 
             {/* Dashboard Screenshot Preview with Interactive Overlay */}
             <div className="relative rounded-xl sm:rounded-2xl overflow-hidden bg-slate-950 group">
-              <img 
+              <img
                 src={heroDashboardImg}
-                alt="ManageO Point of Sale Dashboard" 
+                alt="ManageO Point of Sale Dashboard"
                 className="w-full h-auto object-cover rounded-xl sm:rounded-2xl transition-transform duration-500 group-hover:scale-[1.01]"
               />
 
               {/* Subtle Gradient Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/45 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/50 via-transparent to-transparent pointer-events-none" />
 
               {/* Floating Pill Highlights */}
               <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-slate-900/90 backdrop-blur-md p-3 sm:p-4 rounded-xl border border-slate-700/80 text-white shadow-xl">
                 <div className="flex items-center gap-3">
-                  <div className="p-2.5 bg-blue-600 text-white rounded-xl shadow-md">
+                  <div className="p-2.5 bg-gradient-to-br from-blue-500 to-cyan-400 text-white rounded-xl shadow-md">
                     <TrendingUp className="w-5 h-5" />
                   </div>
                   <div>
                     <div className="text-xs text-slate-400 font-medium">Real-Time Store Performance</div>
-                    <div className="text-sm sm:text-base font-bold text-white flex items-center gap-2">
-                      <span>Multi-Branch Cloud & Offline POS</span>
-                      <span className="text-xs text-emerald-400 font-semibold bg-emerald-900/50 px-2 py-0.5 rounded-md">
+                    <div className="text-sm sm:text-base font-bold text-white flex flex-wrap items-center gap-2">
+                      <span>Multi-Branch Cloud &amp; Offline POS</span>
+                      <span className="text-xs text-emerald-400 font-semibold bg-emerald-900/50 border border-emerald-700/40 px-2 py-0.5 rounded-md">
                         +25.27% Gross Margin
                       </span>
                     </div>
@@ -247,7 +243,7 @@ export default function Hero({ onNavigate, onOpenDemo }) {
                 <Magnet padding={40} magnetStrength={3.5} scale={1.03} wrapperClassName="w-full sm:w-auto">
                   <button
                     onClick={onOpenDemo}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-bold text-slate-900 bg-white hover:bg-blue-50 rounded-lg transition-colors shadow-sm"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-bold text-slate-950 bg-white hover:bg-cyan-50 rounded-lg transition-colors shadow-sm"
                   >
                     <span>Launch Live Fullscreen Demo</span>
                     <ArrowRight className="w-4 h-4 text-blue-600" />
@@ -268,8 +264,8 @@ export default function Hero({ onNavigate, onOpenDemo }) {
           className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-5xl mx-auto mt-12 sm:mt-16"
         >
           <SpotlightCard
-            theme="light"
-            spotlightColor="#2563eb"
+            theme="dark"
+            spotlightColor="#38bdf8"
             intensity={0.22}
             borderGlow={0.85}
             proximity={70}
@@ -278,23 +274,25 @@ export default function Hero({ onNavigate, onOpenDemo }) {
               const el = document.getElementById('industries');
               if (el) el.scrollIntoView({ behavior: 'smooth' });
             }}
-            className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md transition-all cursor-pointer group"
+            className="flex items-center gap-4 p-4 rounded-2xl bg-slate-900/85 border border-slate-800 hover:border-slate-700 shadow-lg transition-all cursor-pointer group"
           >
-            <div className="p-3 bg-blue-50 text-blue-600 rounded-xl group-hover:bg-blue-600 group-hover:text-white transition-colors">
+            <div className="p-3 bg-blue-500/15 text-blue-400 rounded-xl group-hover:bg-blue-600 group-hover:text-white transition-colors">
               <ShoppingBag className="w-6 h-6" />
             </div>
             <div>
-              <div className="text-sm font-bold text-slate-900 group-hover:text-blue-600 flex items-center gap-2">
-                <span>Shop & Retail</span>
-                <span className="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-1.5 py-0.2 rounded">Ready</span>
+              <div className="text-sm font-bold text-white group-hover:text-cyan-300 flex items-center gap-2">
+                <span>Shop &amp; Retail</span>
+                <span className="text-[10px] bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold px-1.5 py-0.2 rounded">
+                  Ready
+                </span>
               </div>
-              <div className="text-xs text-slate-500">Clothing, jewelry, grocery marts, Khata</div>
+              <div className="text-xs text-slate-400">Clothing, jewelry, grocery marts, Khata</div>
             </div>
           </SpotlightCard>
 
           <SpotlightCard
-            theme="light"
-            spotlightColor="#9333ea"
+            theme="dark"
+            spotlightColor="#c084fc"
             intensity={0.22}
             borderGlow={0.85}
             proximity={70}
@@ -303,23 +301,25 @@ export default function Hero({ onNavigate, onOpenDemo }) {
               const el = document.getElementById('industries');
               if (el) el.scrollIntoView({ behavior: 'smooth' });
             }}
-            className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md transition-all cursor-pointer group"
+            className="flex items-center gap-4 p-4 rounded-2xl bg-slate-900/85 border border-slate-800 hover:border-slate-700 shadow-lg transition-all cursor-pointer group"
           >
-            <div className="p-3 bg-purple-50 text-purple-600 rounded-xl group-hover:bg-purple-600 group-hover:text-white transition-colors">
+            <div className="p-3 bg-purple-500/15 text-purple-400 rounded-xl group-hover:bg-purple-600 group-hover:text-white transition-colors">
               <Sparkles className="w-6 h-6" />
             </div>
             <div>
-              <div className="text-sm font-bold text-slate-900 group-hover:text-purple-600 flex items-center gap-2">
-                <span>Beauty & Salon</span>
-                <span className="text-[10px] bg-purple-100 text-purple-800 font-bold px-1.5 py-0.2 rounded">Ready</span>
+              <div className="text-sm font-bold text-white group-hover:text-purple-300 flex items-center gap-2">
+                <span>Beauty &amp; Salon</span>
+                <span className="text-[10px] bg-purple-500/15 text-purple-300 border border-purple-500/30 font-bold px-1.5 py-0.2 rounded">
+                  Ready
+                </span>
               </div>
-              <div className="text-xs text-slate-500">Appointments, stylist commissions & bridal</div>
+              <div className="text-xs text-slate-400">Appointments, stylist commissions &amp; bridal</div>
             </div>
           </SpotlightCard>
 
           <SpotlightCard
-            theme="light"
-            spotlightColor="#d97706"
+            theme="dark"
+            spotlightColor="#fbbf24"
             intensity={0.22}
             borderGlow={0.85}
             proximity={70}
@@ -328,23 +328,23 @@ export default function Hero({ onNavigate, onOpenDemo }) {
               const el = document.getElementById('industries');
               if (el) el.scrollIntoView({ behavior: 'smooth' });
             }}
-            className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md transition-all cursor-pointer group"
+            className="flex items-center gap-4 p-4 rounded-2xl bg-slate-900/85 border border-slate-800 hover:border-slate-700 shadow-lg transition-all cursor-pointer group"
           >
-            <div className="p-3 bg-amber-50 text-amber-600 rounded-xl group-hover:bg-amber-600 group-hover:text-white transition-colors">
+            <div className="p-3 bg-amber-500/15 text-amber-400 rounded-xl group-hover:bg-amber-600 group-hover:text-white transition-colors">
               <UtensilsCrossed className="w-6 h-6" />
             </div>
             <div>
-              <div className="text-sm font-bold text-slate-900 group-hover:text-amber-600 flex items-center gap-2">
-                <span>Restaurant & Hotel</span>
-                <span className="text-[10px] bg-amber-100 text-amber-800 font-bold px-1.5 py-0.2 rounded">Beta</span>
+              <div className="text-sm font-bold text-white group-hover:text-amber-300 flex items-center gap-2">
+                <span>Restaurant &amp; Hotel</span>
+                <span className="text-[10px] bg-amber-500/15 text-amber-300 border border-amber-500/30 font-bold px-1.5 py-0.2 rounded">
+                  Beta
+                </span>
               </div>
-              <div className="text-xs text-slate-500">Table map, KOT tickets & hotel rooms</div>
+              <div className="text-xs text-slate-400">Table map, KOT tickets &amp; hotel rooms</div>
             </div>
           </SpotlightCard>
         </AnimatedContent>
-
       </div>
     </section>
   );
 }
-

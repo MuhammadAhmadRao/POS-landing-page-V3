@@ -63,7 +63,7 @@ function renderInlineFormatting(line) {
       (token.startsWith('__') && token.endsWith('__'))
     ) {
       return (
-        <strong key={idx} className="font-semibold text-slate-950">
+        <strong key={idx} className="font-semibold text-white">
           {token.slice(2, -2)}
         </strong>
       );
@@ -95,7 +95,7 @@ function renderFormattedMessage(text) {
         if (bulletMatch) {
           return (
             <div key={idx} className="flex items-start gap-2 pl-0.5">
-              <span className="text-blue-600 font-bold leading-relaxed shrink-0">•</span>
+              <span className="text-cyan-400 font-bold leading-relaxed shrink-0">•</span>
               <span className="flex-1">{renderInlineFormatting(bulletMatch[1])}</span>
             </div>
           );
@@ -105,7 +105,7 @@ function renderFormattedMessage(text) {
         if (numberedMatch) {
           return (
             <div key={idx} className="flex items-start gap-2 pl-0.5">
-              <span className="font-semibold text-slate-900 shrink-0">{numberedMatch[1]}</span>
+              <span className="font-semibold text-cyan-300 shrink-0">{numberedMatch[1]}</span>
               <span className="flex-1">{renderInlineFormatting(numberedMatch[2])}</span>
             </div>
           );
@@ -235,7 +235,7 @@ export default function FloatingChatWidget() {
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="group relative flex items-center gap-2.5 px-4 py-3 bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-700 hover:to-indigo-800 text-white rounded-full shadow-2xl hover:shadow-blue-500/30 transition-all duration-300 transform hover:scale-105"
+          className="group relative flex items-center gap-2.5 px-4 py-3 bg-gradient-to-r from-blue-500 via-blue-600 to-cyan-500 hover:from-blue-600 hover:to-cyan-400 text-white rounded-full shadow-2xl shadow-cyan-500/20 transition-all duration-300 transform hover:scale-105"
           aria-label="Open Live Chat"
         >
           <span className="relative flex h-3 w-3">
@@ -250,15 +250,15 @@ export default function FloatingChatWidget() {
           </span>
 
           {/* Floating Tooltip Bubble */}
-          <div className="absolute -top-10 right-0 bg-slate-900 text-white text-[11px] font-semibold py-1 px-3 rounded-xl whitespace-nowrap shadow-lg hidden group-hover:block animate-fade-in">
+          <div className="absolute -top-10 right-0 bg-slate-900 border border-slate-700 text-white text-[11px] font-semibold py-1 px-3 rounded-xl whitespace-nowrap shadow-lg hidden group-hover:block animate-fade-in">
             Gemini AI + WhatsApp Agent Online
           </div>
         </button>
       )}
 
-      {/* Expanded Chat Window */}
+      {/* Expanded Dark Chat Window */}
       {isOpen && (
-        <div className="w-[360px] sm:w-[410px] h-[570px] bg-white rounded-3xl shadow-2xl border border-slate-200/90 flex flex-col overflow-hidden animate-fade-in relative">
+        <div className="w-[360px] sm:w-[410px] h-[570px] bg-[#0b1120] rounded-3xl shadow-2xl border border-slate-800 flex flex-col overflow-hidden animate-fade-in relative">
           
           {/* Header */}
           <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white p-4 flex items-center justify-between border-b border-slate-800">
@@ -374,16 +374,16 @@ export default function FloatingChatWidget() {
           )}
 
           {/* Toggle Tab Bar: AI Assistant vs Real Person */}
-          <div className="flex border-b border-slate-200 bg-slate-50 text-xs font-bold">
+          <div className="flex border-b border-slate-800 bg-slate-900 text-xs font-bold">
             <button
               onClick={() => setActiveTab('ai')}
               className={`flex-1 py-2.5 flex items-center justify-center gap-1.5 transition-colors ${
                 activeTab === 'ai'
-                  ? 'bg-white text-blue-600 border-b-2 border-blue-600 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-[#0b1120] text-cyan-400 border-b-2 border-cyan-400'
+                  : 'text-slate-400 hover:text-slate-200'
               }`}
             >
-              <Bot className="w-4 h-4 text-blue-600" />
+              <Bot className="w-4 h-4 text-cyan-400" />
               <span>Chat with AI</span>
             </button>
 
@@ -391,30 +391,30 @@ export default function FloatingChatWidget() {
               onClick={() => setActiveTab('agent')}
               className={`flex-1 py-2.5 flex items-center justify-center gap-1.5 transition-colors ${
                 activeTab === 'agent'
-                  ? 'bg-white text-emerald-600 border-b-2 border-emerald-600 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-[#0b1120] text-emerald-400 border-b-2 border-emerald-400'
+                  : 'text-slate-400 hover:text-slate-200'
               }`}
             >
-              <User className="w-4 h-4 text-emerald-600" />
+              <User className="w-4 h-4 text-emerald-400" />
               <span>Real Person (WhatsApp)</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
             </button>
           </div>
 
           {/* TAB 1: AI ASSISTANT CHAT */}
           {activeTab === 'ai' && (
-            <div className="flex-1 flex flex-col overflow-hidden bg-slate-50/50">
+            <div className="flex-1 flex flex-col overflow-hidden bg-[#070b14]">
               
               {/* API Status Notice when key error occurs */}
               {lastApiError && !showSettings && (
-                <div className="mx-3 mt-2.5 p-2.5 bg-amber-50/90 border border-amber-200/90 rounded-xl text-[11px] text-amber-900 flex items-start justify-between gap-2 shadow-xs">
+                <div className="mx-3 mt-2.5 p-2.5 bg-amber-950/60 border border-amber-500/30 rounded-xl text-[11px] text-amber-200 flex items-start justify-between gap-2 shadow-xs">
                   <div className="flex items-start gap-1.5 flex-1">
-                    <AlertCircle className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
+                    <AlertCircle className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
                     <span className="leading-snug">{lastApiError}</span>
                   </div>
                   <button
                     onClick={() => setShowSettings(true)}
-                    className="text-[10px] font-bold text-blue-600 underline shrink-0 hover:text-blue-700 pt-0.5"
+                    className="text-[10px] font-bold text-cyan-400 underline shrink-0 hover:text-cyan-300 pt-0.5"
                   >
                     API Key Details
                   </button>
@@ -431,17 +431,17 @@ export default function FloatingChatWidget() {
                     <div
                       className={`max-w-[85%] rounded-2xl p-3 leading-relaxed shadow-xs ${
                         m.sender === 'user'
-                          ? 'bg-blue-600 text-white rounded-br-sm whitespace-pre-line'
-                          : 'bg-white text-slate-800 border border-slate-200/80 rounded-bl-sm'
+                          ? 'bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-br-sm whitespace-pre-line'
+                          : 'bg-slate-900 text-slate-200 border border-slate-800 rounded-bl-sm'
                       }`}
                     >
                       {m.sender === 'user' ? m.text : renderFormattedMessage(m.text)}
                     </div>
 
                     <div className="flex items-center gap-2 mt-1 px-1">
-                      <span className="text-[10px] text-slate-400">{m.time}</span>
+                      <span className="text-[10px] text-slate-500">{m.time}</span>
                       {m.sender === 'ai' && (
-                        <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-slate-100 text-slate-500">
+                        <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-slate-900 border border-slate-800 text-slate-400">
                           {m.source === 'gemini-live' ? '⚡ Gemini' : '🛡️ ManageO Guard'}
                         </span>
                       )}
@@ -450,10 +450,10 @@ export default function FloatingChatWidget() {
                 ))}
 
                 {isTyping && (
-                  <div className="flex items-center gap-1.5 text-slate-400 p-2.5 bg-white rounded-2xl border border-slate-200 w-24">
-                    <span className="w-2 h-2 rounded-full bg-blue-600 animate-bounce" />
-                    <span className="w-2 h-2 rounded-full bg-blue-600 animate-bounce [animation-delay:0.2s]" />
-                    <span className="w-2 h-2 rounded-full bg-blue-600 animate-bounce [animation-delay:0.4s]" />
+                  <div className="flex items-center gap-1.5 text-slate-400 p-2.5 bg-slate-900 rounded-2xl border border-slate-800 w-24">
+                    <span className="w-2 h-2 rounded-full bg-cyan-400 animate-bounce" />
+                    <span className="w-2 h-2 rounded-full bg-cyan-400 animate-bounce [animation-delay:0.2s]" />
+                    <span className="w-2 h-2 rounded-full bg-cyan-400 animate-bounce [animation-delay:0.4s]" />
                   </div>
                 )}
                 
@@ -461,7 +461,7 @@ export default function FloatingChatWidget() {
               </div>
 
               {/* Quick Questions Chips */}
-              <div className="p-2.5 bg-white border-t border-slate-200/80">
+              <div className="p-2.5 bg-[#0b1120] border-t border-slate-800">
                 <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5 px-1">
                   💡 Common Questions:
                 </div>
@@ -470,7 +470,7 @@ export default function FloatingChatWidget() {
                     <button
                       key={i}
                       onClick={() => handleSendMessage(qp.query)}
-                      className="px-2.5 py-1 bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 rounded-lg text-[11px] font-semibold whitespace-nowrap border border-slate-200 transition-colors"
+                      className="px-2.5 py-1 bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-cyan-300 rounded-lg text-[11px] font-semibold whitespace-nowrap border border-slate-800 transition-colors"
                     >
                       {qp.label}
                     </button>
@@ -479,19 +479,19 @@ export default function FloatingChatWidget() {
               </div>
 
               {/* Input Bar */}
-              <div className="p-3 bg-white border-t border-slate-200 flex items-center gap-2">
+              <div className="p-3 bg-[#0b1120] border-t border-slate-800 flex items-center gap-2">
                 <input
                   type="text"
                   value={inputValue}
                   onChange={(e) => setInputValue(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && handleSendMessage()}
                   placeholder="Ask any question about ManageO POS..."
-                  className="flex-1 px-3.5 py-2 bg-slate-100 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white"
+                  className="flex-1 px-3.5 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500"
                 />
                 <button
                   onClick={() => handleSendMessage()}
                   disabled={!inputValue.trim() || isTyping}
-                  className="p-2 bg-blue-600 hover:bg-blue-700 disabled:opacity-40 text-white rounded-xl transition-colors shrink-0"
+                  className="p-2 bg-gradient-to-r from-blue-500 to-cyan-400 hover:from-blue-600 hover:to-cyan-500 disabled:opacity-40 text-white rounded-xl transition-colors shrink-0"
                 >
                   <Send className="w-4 h-4" />
                 </button>
@@ -502,21 +502,21 @@ export default function FloatingChatWidget() {
 
           {/* TAB 2: REAL PERSON (WHATSAPP AGENT) */}
           {activeTab === 'agent' && (
-            <div className="flex-1 p-5 overflow-y-auto bg-slate-50 flex flex-col justify-between">
+            <div className="flex-1 p-5 overflow-y-auto bg-[#070b14] flex flex-col justify-between">
               
               <div className="space-y-4">
-                <div className="bg-white p-4 rounded-2xl border border-slate-200 text-center space-y-2 shadow-xs">
-                  <div className="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto">
+                <div className="bg-slate-900 p-4 rounded-2xl border border-slate-800 text-center space-y-2 shadow-xs">
+                  <div className="w-14 h-14 bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 rounded-full flex items-center justify-center mx-auto">
                     <User className="w-7 h-7" />
                   </div>
-                  <h4 className="text-base font-bold text-slate-900">
+                  <h4 className="text-base font-bold text-white">
                     Connect Directly with a Real Human Agent
                   </h4>
-                  <p className="text-xs text-slate-500 leading-relaxed">
+                  <p className="text-xs text-slate-400 leading-relaxed">
                     Our dedicated Pakistani technical advisors are on standby to answer your questions, demonstrate features, or help you migrate products.
                   </p>
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 text-emerald-800 text-[11px] font-bold rounded-full">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-bold rounded-full">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                     <span>Average Response: Under 3 Minutes</span>
                   </div>
                 </div>
@@ -526,7 +526,7 @@ export default function FloatingChatWidget() {
                   href={COMPANY_CONTACT.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow-md shadow-emerald-500/20 transition-all active:scale-98"
+                  className="w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow-md shadow-emerald-500/20 transition-all active:scale-98"
                 >
                   <MessageSquare className="w-4 h-4" />
                   <span>Open WhatsApp Direct Chat</span>
@@ -536,21 +536,21 @@ export default function FloatingChatWidget() {
                 {/* Direct Action 2: Phone */}
                 <a
                   href={`tel:${COMPANY_CONTACT.phone}`}
-                  className="w-full py-3 px-4 bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-colors"
+                  className="w-full py-3 px-4 bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-colors"
                 >
-                  <Phone className="w-4 h-4 text-blue-600" />
+                  <Phone className="w-4 h-4 text-cyan-400" />
                   <span>Call Helpline: {COMPANY_CONTACT.phone}</span>
                 </a>
 
-                <div className="p-3 bg-slate-100 rounded-xl text-[11px] text-slate-500 space-y-1">
-                  <div className="font-bold text-slate-700">Office Timings:</div>
+                <div className="p-3 bg-slate-900 border border-slate-800 rounded-xl text-[11px] text-slate-400 space-y-1">
+                  <div className="font-bold text-slate-200">Office Timings:</div>
                   <div>Monday to Saturday: 9:00 AM – 9:00 PM (PKT)</div>
                   <div>Urgent support: 24/7 on WhatsApp for paid subscribers</div>
                 </div>
               </div>
 
-              <div className="text-[11px] text-center text-slate-400 pt-3 border-t border-slate-200">
-                ManageO Technologies Pakistan • Islamabad, Lahore & Karachi
+              <div className="text-[11px] text-center text-slate-500 pt-3 border-t border-slate-800">
+                ManageO Technologies Pakistan • Islamabad, Lahore &amp; Karachi
               </div>
 
             </div>

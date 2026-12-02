@@ -7,10 +7,10 @@ import { playHoverSound, playSuccessSound } from '../utils/soundEffects';
 
 export default function CTASection({ onNavigate }) {
   return (
-    <section className="py-20 md:py-24 bg-slate-950 text-white relative overflow-hidden">
+    <section className="py-20 md:py-24 bg-[#070b14] text-white relative overflow-hidden">
       
       {/* Radiant Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[350px] bg-blue-600/15 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[350px] bg-cyan-500/15 rounded-full blur-[140px] pointer-events-none" />
 
       <AnimatedContent
         distance={40}

@@ -65,19 +65,19 @@ export default function DashboardDemoPage({ onNavigate }) {
   const [activeModule, setActiveModule] = useState('Dashboard');
 
   return (
-    <div className="min-h-screen bg-slate-100 flex flex-col font-sans">
+    <div className="min-h-screen bg-[#070b14] text-slate-100 flex flex-col font-sans">
       
       {/* Top Utility Nav to Return to Landing */}
-      <div className="bg-slate-950 text-white px-4 py-2 flex items-center justify-between text-xs border-b border-slate-800">
+      <div className="bg-[#050810] text-white px-4 py-2 flex items-center justify-between text-xs border-b border-slate-800">
         <div className="flex items-center gap-3">
           <button
             onClick={() => onNavigate('landing')}
-            className="flex items-center gap-1.5 px-3 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg font-bold transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 rounded-lg font-bold transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Return to Landing Page</span>
           </button>
-          <span className="text-slate-400 hidden sm:inline">|</span>
+          <span className="text-slate-600 hidden sm:inline">|</span>
           <span className="text-emerald-400 font-medium hidden sm:inline flex items-center gap-1">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             Interactive POS Sandbox Mode (Live Data Match)
@@ -87,7 +87,7 @@ export default function DashboardDemoPage({ onNavigate }) {
         <div className="flex items-center gap-2">
           <button
             onClick={() => onNavigate('signup')}
-            className="px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold transition-colors"
+            className="px-3 py-1 bg-gradient-to-r from-blue-500 to-cyan-400 hover:from-blue-600 hover:to-cyan-500 text-white rounded-lg font-bold transition-colors"
           >
             Create My Store Account Free
           </button>
@@ -96,8 +96,8 @@ export default function DashboardDemoPage({ onNavigate }) {
 
       <div className="flex-1 flex overflow-hidden">
         
-        {/* Left Dark Sidebar (Exact structure from dashboard screenshot) */}
-        <aside className={`${sidebarCollapsed ? 'w-16' : 'w-64'} bg-[#0f172a] text-slate-300 flex flex-col transition-all duration-300 shrink-0 select-none`}>
+        {/* Left Dark Sidebar */}
+        <aside className={`${sidebarCollapsed ? 'w-16' : 'w-64'} bg-[#0b1120] border-r border-slate-800/80 text-slate-300 flex flex-col transition-all duration-300 shrink-0 select-none`}>
           
           {/* Logo & Toggle Header */}
           <div className="h-16 px-4 flex items-center justify-between border-b border-slate-800/80">
@@ -253,15 +253,15 @@ export default function DashboardDemoPage({ onNavigate }) {
         </aside>
 
         {/* Right Application Body */}
-        <div className="flex-1 flex flex-col overflow-y-auto">
+        <div className="flex-1 flex flex-col overflow-y-auto bg-[#070b14]">
           
           {/* Main Top Header */}
-          <header className="bg-white border-b border-slate-200 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+          <header className="bg-[#0b1120] border-b border-slate-800 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
             
             {/* Left Header Controls */}
             <div className="flex items-center gap-3">
-              <div className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-50 rounded-lg text-xs font-bold text-slate-800 border border-slate-200">
-                <Building className="w-3.5 h-3.5 text-blue-600" />
+              <div className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-900 rounded-lg text-xs font-bold text-slate-100 border border-slate-800">
+                <Building className="w-3.5 h-3.5 text-cyan-400" />
                 <span>{REAL_DASHBOARD_DATA.storeName}</span>
                 <ChevronDown className="w-3 h-3 text-slate-400" />
               </div>
@@ -270,7 +270,7 @@ export default function DashboardDemoPage({ onNavigate }) {
                 <select 
                   value={selectedBranch}
                   onChange={(e) => setSelectedBranch(e.target.value)}
-                  className="appearance-none bg-slate-50 hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-semibold rounded-lg px-3 py-1.5 pr-7 cursor-pointer focus:outline-none"
+                  className="appearance-none bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-100 text-xs font-semibold rounded-lg px-3 py-1.5 pr-7 cursor-pointer focus:outline-none focus:ring-2 focus:ring-cyan-500"
                 >
                   {REAL_DASHBOARD_DATA.branches.map((b, i) => (
                     <option key={i} value={b}>{b}</option>
@@ -283,29 +283,29 @@ export default function DashboardDemoPage({ onNavigate }) {
             {/* Search */}
             <div className="flex-1 max-w-md mx-4 hidden md:block">
               <div className="relative">
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input 
                   type="text" 
                   placeholder="Search anything..." 
-                  className="w-full pl-8 pr-4 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none"
+                  className="w-full pl-8 pr-4 py-1.5 text-xs bg-slate-900 border border-slate-800 rounded-lg text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-cyan-500"
                 />
               </div>
             </div>
 
             {/* Notifications & User */}
             <div className="flex items-center gap-3">
-              <button className="p-2 text-slate-500 hover:text-slate-800 bg-slate-100 rounded-lg relative">
+              <button className="p-2 text-slate-400 hover:text-white bg-slate-900 border border-slate-800 rounded-lg relative">
                 <Bell className="w-4 h-4" />
-                <span className="w-2 h-2 bg-blue-600 rounded-full absolute top-1.5 right-1.5" />
+                <span className="w-2 h-2 bg-cyan-400 rounded-full absolute top-1.5 right-1.5" />
               </button>
 
-              <div className="flex items-center gap-2 pl-2 border-l border-slate-200">
-                <div className="w-8 h-8 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center">
+              <div className="flex items-center gap-2 pl-2 border-l border-slate-800">
+                <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-cyan-400 text-white font-bold text-xs flex items-center justify-center">
                   DU
                 </div>
                 <div className="text-left leading-tight hidden sm:block">
-                  <div className="text-xs font-bold text-slate-900">{REAL_DASHBOARD_DATA.ownerName}</div>
-                  <div className="text-[10px] font-bold text-blue-600 uppercase">{REAL_DASHBOARD_DATA.role}</div>
+                  <div className="text-xs font-bold text-white">{REAL_DASHBOARD_DATA.ownerName}</div>
+                  <div className="text-[10px] font-bold text-cyan-400 uppercase">{REAL_DASHBOARD_DATA.role}</div>
                 </div>
               </div>
             </div>
@@ -313,78 +313,78 @@ export default function DashboardDemoPage({ onNavigate }) {
           </header>
 
           {/* Subheader & Date Controls */}
-          <div className="bg-white px-4 sm:px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-4">
+          <div className="bg-[#0b1120]/60 px-4 sm:px-6 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h1 className="text-2xl font-black text-slate-950">Dashboard</h1>
-              <p className="text-xs text-slate-500 mt-0.5">
-                Welcome back, {REAL_DASHBOARD_DATA.ownerName}! Here's what's happening with your business today.
+              <h1 className="text-2xl font-black text-white">Dashboard</h1>
+              <p className="text-xs text-slate-400 mt-0.5">
+                Welcome back, {REAL_DASHBOARD_DATA.ownerName}! Here&apos;s what&apos;s happening with your business today.
               </p>
             </div>
 
             <div className="flex items-center gap-2 text-xs flex-wrap">
-              <div className="flex items-center gap-1.5 bg-slate-50 border border-slate-300 px-3 py-1.5 rounded-lg text-slate-700 font-medium">
+              <div className="flex items-center gap-1.5 bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-lg text-slate-300 font-medium">
                 <Calendar className="w-3.5 h-3.5 text-slate-400" />
                 <span>Dashboard period: 01/11/2026 to 22/11/2026</span>
               </div>
 
-              <div className="bg-slate-50 border border-slate-300 px-3 py-1.5 rounded-lg text-slate-700 font-medium">
+              <div className="bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-lg text-slate-300 font-medium">
                 {selectedBranch}
               </div>
 
-              <button className="px-4 py-1.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg shadow-xs transition-colors">
+              <button className="px-4 py-1.5 bg-gradient-to-r from-blue-500 to-cyan-400 hover:from-blue-600 hover:to-cyan-500 text-white font-bold rounded-lg shadow-xs transition-colors">
                 Apply
               </button>
-              <button className="px-3 py-1.5 bg-white border border-slate-300 hover:bg-slate-50 text-slate-600 font-semibold rounded-lg flex items-center gap-1">
+              <button className="px-3 py-1.5 bg-slate-900 border border-slate-700 hover:bg-slate-800 text-slate-200 font-semibold rounded-lg flex items-center gap-1">
                 <RefreshCw className="w-3.5 h-3.5" />
                 <span>Refresh</span>
               </button>
             </div>
           </div>
 
-          {/* Metric Cards Grid (17 cards matching screenshot) */}
+          {/* Metric Cards Grid */}
           <main className="p-4 sm:p-6 space-y-6">
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5">
               {REAL_DASHBOARD_DATA.metrics.map((metric) => {
                 const Icon = iconMap[metric.icon] || Wallet;
 
                 const colorStyles = {
-                  blue: 'bg-blue-50 text-blue-600 border-blue-100',
-                  orange: 'bg-orange-50 text-orange-600 border-orange-100',
-                  emerald: 'bg-emerald-50 text-emerald-600 border-emerald-100',
-                  green: 'bg-green-50 text-green-600 border-green-100',
-                  purple: 'bg-purple-50 text-purple-600 border-purple-100',
-                  rose: 'bg-rose-50 text-rose-600 border-rose-100',
-                  amber: 'bg-amber-50 text-amber-600 border-amber-100',
-                  cyan: 'bg-cyan-50 text-cyan-600 border-cyan-100',
-                  yellow: 'bg-yellow-50 text-yellow-700 border-yellow-200',
-                  red: 'bg-red-50 text-red-600 border-red-200',
-                  sky: 'bg-sky-50 text-sky-600 border-sky-100',
-                  pink: 'bg-pink-50 text-pink-600 border-pink-100',
-                  indigo: 'bg-indigo-50 text-indigo-600 border-indigo-100',
-                  teal: 'bg-teal-50 text-teal-600 border-teal-100',
-                }[metric.color] || 'bg-slate-50 text-slate-600 border-slate-100';
+                  blue: 'bg-blue-500/15 text-blue-400 border-blue-500/25',
+                  orange: 'bg-orange-500/15 text-orange-400 border-orange-500/25',
+                  emerald: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/25',
+                  green: 'bg-green-500/15 text-green-400 border-green-500/25',
+                  purple: 'bg-purple-500/15 text-purple-400 border-purple-500/25',
+                  rose: 'bg-rose-500/15 text-rose-400 border-rose-500/25',
+                  amber: 'bg-amber-500/15 text-amber-400 border-amber-500/25',
+                  cyan: 'bg-cyan-500/15 text-cyan-400 border-cyan-500/25',
+                  yellow: 'bg-yellow-500/15 text-yellow-400 border-yellow-500/25',
+                  red: 'bg-red-500/15 text-red-400 border-red-500/25',
+                  sky: 'bg-sky-500/15 text-sky-400 border-sky-500/25',
+                  pink: 'bg-pink-500/15 text-pink-400 border-pink-500/25',
+                  indigo: 'bg-indigo-500/15 text-indigo-400 border-indigo-500/25',
+                  teal: 'bg-teal-500/15 text-teal-400 border-teal-500/25',
+                }[metric.color] || 'bg-slate-800 text-slate-300 border-slate-700';
 
                 return (
                   <div 
                     key={metric.id}
-                    className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs hover:shadow-md transition-shadow flex items-start gap-3.5"
+                    className="bg-slate-900/90 p-4 rounded-xl border border-slate-800 shadow-xs hover:border-slate-700 transition-colors flex items-start gap-3.5"
                   >
                     <div className={`p-3 rounded-xl shrink-0 border ${colorStyles}`}>
                       <Icon className="w-5 h-5" />
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-semibold text-slate-500 truncate">{metric.title}</span>
+                        <span className="text-xs font-semibold text-slate-400 truncate">{metric.title}</span>
                         {metric.alert && (
-                          <span className="px-1.5 py-0.2 text-[9px] font-extrabold uppercase bg-amber-100 text-amber-800 rounded">
+                          <span className="px-1.5 py-0.2 text-[9px] font-extrabold uppercase bg-amber-500/20 text-amber-300 border border-amber-500/30 rounded">
                             Alert
                           </span>
                         )}
                       </div>
-                      <div className="text-lg sm:text-xl font-black text-slate-900 tracking-tight mt-0.5 truncate">
+                      <div className="text-lg sm:text-xl font-black text-white tracking-tight mt-0.5 truncate">
                         {metric.value}
                       </div>
-                      <p className="text-[11px] text-slate-400 mt-1 leading-tight line-clamp-1">
+                      <p className="text-[11px] text-slate-500 mt-1 leading-tight line-clamp-1">
                         {metric.description}
                       </p>
                     </div>
@@ -397,17 +397,17 @@ export default function DashboardDemoPage({ onNavigate }) {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
               
               {/* Sales Trend */}
-              <div className="lg:col-span-6 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+              <div className="lg:col-span-6 bg-slate-900/90 p-5 rounded-2xl border border-slate-800 shadow-xs">
                 <div className="flex items-center justify-between mb-4">
                   <div>
-                    <h3 className="text-sm font-bold text-slate-900">Sales Trend</h3>
+                    <h3 className="text-sm font-bold text-white">Sales Trend</h3>
                     <p className="text-xs text-slate-400">Net sales and paid order count for the selected period</p>
                   </div>
-                  <span className="text-xs font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded">Daily</span>
+                  <span className="text-xs font-bold text-cyan-300 bg-cyan-500/15 border border-cyan-500/25 px-2 py-0.5 rounded">Daily</span>
                 </div>
 
                 {/* SVG Line & Bar Combined Chart */}
-                <div className="h-48 pt-6 border-b border-slate-100 flex items-end justify-between gap-3 px-2">
+                <div className="h-48 pt-6 border-b border-slate-800 flex items-end justify-between gap-3 px-2">
                   {[
                     { label: '01 Nov', val: 20, orders: 2 },
                     { label: '05 Nov', val: 30, orders: 3 },
@@ -417,36 +417,36 @@ export default function DashboardDemoPage({ onNavigate }) {
                     { label: '21 Nov', val: 95, orders: 11, peak: true },
                   ].map((pt, i) => (
                     <div key={i} className="flex-1 flex flex-col items-center justify-end h-full gap-2 group">
-                      <span className="text-[10px] font-mono text-blue-600 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <span className="text-[10px] font-mono text-cyan-400 opacity-0 group-hover:opacity-100 transition-opacity">
                         {pt.orders} orders
                       </span>
                       <div 
                         className={`w-full max-w-[32px] rounded-t-md transition-all ${
-                          pt.peak ? 'bg-blue-600' : 'bg-slate-200 group-hover:bg-blue-400'
+                          pt.peak ? 'bg-gradient-to-t from-blue-500 to-cyan-400' : 'bg-slate-700 group-hover:bg-blue-500'
                         }`}
                         style={{ height: `${pt.val}%` }}
                       />
-                      <span className="text-[10px] text-slate-500 font-medium">{pt.label}</span>
+                      <span className="text-[10px] text-slate-400 font-medium">{pt.label}</span>
                     </div>
                   ))}
                 </div>
-                <div className="flex items-center justify-between text-xs text-slate-500 pt-3">
+                <div className="flex items-center justify-between text-xs text-slate-400 pt-3">
                   <span>Hover or focus a sales bar to inspect its values.</span>
-                  <span className="font-bold text-slate-900">Total Net: Rs. 3,337,864.68</span>
+                  <span className="font-bold text-white">Total Net: Rs. 3,337,864.68</span>
                 </div>
               </div>
 
               {/* Payment Methods */}
-              <div className="lg:col-span-3 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between">
+              <div className="lg:col-span-3 bg-slate-900/90 p-5 rounded-2xl border border-slate-800 shadow-xs flex flex-col justify-between">
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900">Payment Methods</h3>
+                  <h3 className="text-sm font-bold text-white">Payment Methods</h3>
                   <p className="text-xs text-slate-400">Rs. 3,339,757.68 Net Sales</p>
 
                   <div className="flex flex-col items-center my-4">
-                    <div className="w-28 h-28 rounded-full border-8 border-blue-600 flex items-center justify-center">
+                    <div className="w-28 h-28 rounded-full border-8 border-cyan-400 flex items-center justify-center">
                       <div className="text-center">
                         <div className="text-[10px] text-slate-400 font-bold uppercase">Cash</div>
-                        <div className="text-xs font-black text-slate-900">99.8%</div>
+                        <div className="text-xs font-black text-white">99.8%</div>
                       </div>
                     </div>
                   </div>
@@ -454,11 +454,11 @@ export default function DashboardDemoPage({ onNavigate }) {
                   <div className="space-y-2 text-xs">
                     {REAL_DASHBOARD_DATA.paymentBreakdown.map((pm, i) => (
                       <div key={i} className="flex items-center justify-between">
-                        <span className="flex items-center gap-1.5 text-slate-600">
+                        <span className="flex items-center gap-1.5 text-slate-300">
                           <span className="w-2 h-2 rounded-full" style={{ backgroundColor: pm.color }} />
                           {pm.method}
                         </span>
-                        <span className="font-bold text-slate-900">{pm.amount}</span>
+                        <span className="font-bold text-white">{pm.amount}</span>
                       </div>
                     ))}
                   </div>
@@ -466,22 +466,22 @@ export default function DashboardDemoPage({ onNavigate }) {
               </div>
 
               {/* Sales by Category */}
-              <div className="lg:col-span-3 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between">
+              <div className="lg:col-span-3 bg-slate-900/90 p-5 rounded-2xl border border-slate-800 shadow-xs flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <h3 className="text-sm font-bold text-slate-900">Sales by Category</h3>
-                    <span className="text-xs text-blue-600 font-semibold cursor-pointer">View All</span>
+                    <h3 className="text-sm font-bold text-white">Sales by Category</h3>
+                    <span className="text-xs text-cyan-400 font-semibold cursor-pointer">View All</span>
                   </div>
                   <p className="text-xs text-slate-400 mb-4">Net revenue contribution</p>
 
                   <div className="space-y-3.5">
                     {REAL_DASHBOARD_DATA.categoryBreakdown.map((cat, i) => (
                       <div key={i} className="space-y-1">
-                        <div className="flex justify-between text-xs font-bold text-slate-800">
+                        <div className="flex justify-between text-xs font-bold text-slate-200">
                           <span>{cat.name}</span>
                           <span>{cat.share}</span>
                         </div>
-                        <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                        <div className="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
                           <div className={`h-full ${cat.color} rounded-full`} style={{ width: cat.share }} />
                         </div>
                         <div className="text-[11px] text-slate-400">{cat.amount}</div>
@@ -490,9 +490,9 @@ export default function DashboardDemoPage({ onNavigate }) {
                   </div>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                  <span className="text-slate-500">Stock Levels:</span>
-                  <span className="font-extrabold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">
+                <div className="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs">
+                  <span className="text-slate-400">Stock Levels:</span>
+                  <span className="font-extrabold text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 rounded">
                     480 In Stock (94.2%)
                   </span>
                 </div>
@@ -501,21 +501,21 @@ export default function DashboardDemoPage({ onNavigate }) {
             </div>
 
             {/* Recent Activities Feed */}
-            <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+            <div className="bg-slate-900/90 p-5 rounded-2xl border border-slate-800 shadow-xs">
               <div className="flex items-center justify-between mb-3">
-                <h3 className="text-sm font-bold text-slate-900">Recent Activities & Transactions</h3>
-                <span className="text-xs text-blue-600 font-semibold cursor-pointer">View All Transactions</span>
+                <h3 className="text-sm font-bold text-white">Recent Activities &amp; Transactions</h3>
+                <span className="text-xs text-cyan-400 font-semibold cursor-pointer">View All Transactions</span>
               </div>
 
-              <div className="divide-y divide-slate-100 text-xs">
+              <div className="divide-y divide-slate-800 text-xs">
                 {REAL_DASHBOARD_DATA.recentActivities.map((act, i) => (
                   <div key={i} className="py-2.5 flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-3">
-                      <span className="text-slate-400 font-mono">{act.time}</span>
-                      <span className="font-bold text-slate-900">{act.activity}</span>
-                      <span className="text-slate-600">{act.details}</span>
+                      <span className="text-slate-500 font-mono">{act.time}</span>
+                      <span className="font-bold text-white">{act.activity}</span>
+                      <span className="text-slate-300">{act.details}</span>
                     </div>
-                    <span className="px-2 py-0.5 bg-slate-100 text-slate-700 font-semibold rounded text-[11px]">
+                    <span className="px-2 py-0.5 bg-slate-800 text-slate-300 border border-slate-700 font-semibold rounded text-[11px]">
                       {act.branch}
                     </span>
                   </div>

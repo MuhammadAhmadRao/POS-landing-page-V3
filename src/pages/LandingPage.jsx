@@ -15,7 +15,7 @@ import FloatingChatWidget from '../components/FloatingChatWidget';
 
 export default function LandingPage({ onNavigate }) {
   return (
-    <div className="min-h-screen bg-white relative">
+    <div className="min-h-screen bg-[#070b14] text-slate-100 relative">
       <Navbar onNavigate={onNavigate} currentPage="landing" />
       <main>
         <Hero 

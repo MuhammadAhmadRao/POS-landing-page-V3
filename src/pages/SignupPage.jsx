@@ -37,11 +37,11 @@ const MODULE_OPTIONS = [
     badge: 'Ready to Ship',
     subtitle: 'Boutiques, Jewelry, Grocery Marts, Electronics',
     icon: ShoppingBag,
-    spotlight: '#2563eb',
-    selectedCard: 'border-blue-600 bg-blue-50/75 shadow-sm',
+    spotlight: '#38bdf8',
+    selectedCard: 'border-cyan-500 bg-blue-950/50 shadow-sm',
     selectedIcon: 'bg-blue-600 text-white',
-    badgeClass: 'bg-emerald-100 text-emerald-800',
-    checkClass: 'bg-blue-600 text-white'
+    badgeClass: 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30',
+    checkClass: 'bg-cyan-500 text-slate-950'
   },
   {
     id: 'beauty',
@@ -49,11 +49,11 @@ const MODULE_OPTIONS = [
     badge: 'Ready to Ship',
     subtitle: 'Parlors, Hair Salons, Spas & Barbershops',
     icon: Sparkles,
-    spotlight: '#9333ea',
-    selectedCard: 'border-purple-600 bg-purple-50/75 shadow-sm',
+    spotlight: '#c084fc',
+    selectedCard: 'border-purple-500 bg-purple-950/50 shadow-sm',
     selectedIcon: 'bg-purple-600 text-white',
-    badgeClass: 'bg-purple-100 text-purple-800',
-    checkClass: 'bg-purple-600 text-white'
+    badgeClass: 'bg-purple-500/15 text-purple-300 border border-purple-500/30',
+    checkClass: 'bg-purple-500 text-white'
   },
   {
     id: 'restaurant',
@@ -61,11 +61,11 @@ const MODULE_OPTIONS = [
     badge: 'In Dev (Beta)',
     subtitle: 'Dine-in, Cafes, Bakeries & Boutique Hotels',
     icon: UtensilsCrossed,
-    spotlight: '#d97706',
-    selectedCard: 'border-amber-600 bg-amber-50/75 shadow-sm',
-    selectedIcon: 'bg-amber-600 text-white',
-    badgeClass: 'bg-amber-100 text-amber-800',
-    checkClass: 'bg-amber-600 text-white'
+    spotlight: '#fbbf24',
+    selectedCard: 'border-amber-500 bg-amber-950/45 shadow-sm',
+    selectedIcon: 'bg-amber-500 text-slate-950',
+    badgeClass: 'bg-amber-500/15 text-amber-300 border border-amber-500/30',
+    checkClass: 'bg-amber-400 text-slate-950'
   }
 ];
 
@@ -150,7 +150,7 @@ export default function SignupPage({ onNavigate }) {
   const catDetails = getCategoryDetails();
 
   return (
-    <div className="relative isolate min-h-screen flex flex-col justify-between py-4 sm:py-6 px-4 overflow-x-hidden">
+    <div className="relative isolate min-h-screen bg-[#070b14] text-slate-100 flex flex-col justify-between py-4 sm:py-6 px-4 overflow-x-hidden">
       <PosAuthBackground />
 
       <AuthHeader
@@ -160,7 +160,7 @@ export default function SignupPage({ onNavigate }) {
         targetPage="login"
       />
 
-      {/* Main Content Area in Modern Tablet Frame */}
+      {/* Main Content Area in Modern Dark Tablet Frame */}
       <main className="relative z-10 flex-1 max-w-6xl w-full mx-auto flex items-center justify-center my-4 sm:my-8">
         {isApproved ? (
           <motion.div
@@ -169,51 +169,51 @@ export default function SignupPage({ onNavigate }) {
             transition={{ duration: 0.5, ease: 'easeOut' }}
             className="max-w-xl w-full mx-auto relative"
           >
-            <div className="absolute -inset-1.5 bg-gradient-to-r from-emerald-500/20 via-blue-500/20 to-cyan-500/20 rounded-[32px] blur-xl -z-10" />
+            <div className="absolute -inset-1.5 bg-gradient-to-r from-emerald-500/25 via-blue-500/25 to-cyan-400/25 rounded-[32px] blur-2xl -z-10" />
             <SpotlightCard
-              theme="light"
-              spotlightColor="#10b981"
-              intensity={0.2}
+              theme="dark"
+              spotlightColor="#34d399"
+              intensity={0.22}
               borderGlow={0.9}
               proximity={100}
-              className="w-full bg-white/95 backdrop-blur-xl rounded-3xl p-8 sm:p-12 shadow-2xl border border-slate-200 text-center"
+              className="w-full bg-slate-900/95 backdrop-blur-xl rounded-3xl p-8 sm:p-12 shadow-2xl border border-slate-800 text-center"
             >
               <motion.div
                 initial={reduceMotion ? false : { scale: 0.6, rotate: -10 }}
                 animate={{ scale: 1, rotate: 0 }}
                 transition={{ type: 'spring', stiffness: 320, damping: 18 }}
-                className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm"
+                className="w-16 h-16 bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm"
               >
                 <CheckCircle2 className="w-10 h-10" />
               </motion.div>
 
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-2">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                 Instant Authorization Confirmed
               </div>
 
-              <h2 className="text-2xl sm:text-3xl font-black text-slate-950 mb-3">
+              <h2 className="text-2xl sm:text-3xl font-black text-white mb-3">
                 Welcome to ManageO, {formData.ownerName || 'Asad'}!
               </h2>
 
-              <p className="text-slate-600 text-sm leading-relaxed mb-6">
-                Your business <strong>&ldquo;{formData.businessName || 'LINSOL Prime'}&rdquo;</strong> in{' '}
-                <strong>{formData.city}</strong> has been configured for the{' '}
-                <strong>{catDetails.title}</strong> module.
+              <p className="text-slate-300 text-sm leading-relaxed mb-6">
+                Your business <strong className="text-white">&ldquo;{formData.businessName || 'LINSOL Prime'}&rdquo;</strong> in{' '}
+                <strong className="text-white">{formData.city}</strong> has been configured for the{' '}
+                <strong className="text-cyan-400">{catDetails.title}</strong> module.
               </p>
 
-              <div className="bg-slate-50/90 p-4 rounded-2xl border border-slate-200 mb-8 text-left space-y-2 text-xs">
-                <div className="flex justify-between text-slate-500">
+              <div className="bg-slate-950/90 p-4 rounded-2xl border border-slate-800 mb-8 text-left space-y-2 text-xs">
+                <div className="flex justify-between text-slate-400">
                   <span>Assigned Store ID:</span>
-                  <span className="font-mono font-bold text-slate-900">MNG-PK-2026-9041</span>
+                  <span className="font-mono font-bold text-white">MNG-PK-2026-9041</span>
                 </div>
-                <div className="flex justify-between text-slate-500">
+                <div className="flex justify-between text-slate-400">
                   <span>Selected Module:</span>
-                  <span className="font-bold text-blue-600">{catDetails.title}</span>
+                  <span className="font-bold text-cyan-400">{catDetails.title}</span>
                 </div>
-                <div className="flex justify-between text-slate-500">
+                <div className="flex justify-between text-slate-400">
                   <span>Active Branches:</span>
-                  <span className="font-bold text-slate-900">
+                  <span className="font-bold text-white">
                     {formData.branchesCount === '1'
                       ? '1 Branch'
                       : formData.branchesCount === '2-5'
@@ -221,13 +221,13 @@ export default function SignupPage({ onNavigate }) {
                       : '6+ Branches'}
                   </span>
                 </div>
-                <div className="flex justify-between text-slate-500">
+                <div className="flex justify-between text-slate-400">
                   <span>Free Trial Access:</span>
-                  <span className="font-bold text-emerald-600">14 Days Full Access (₨ 0 Charged)</span>
+                  <span className="font-bold text-emerald-400">14 Days Full Access (₨ 0 Charged)</span>
                 </div>
-                <div className="flex justify-between text-slate-500">
+                <div className="flex justify-between text-slate-400">
                   <span>Offline Billing:</span>
-                  <span className="font-bold text-slate-800">Enabled on all your devices</span>
+                  <span className="font-bold text-slate-200">Enabled on all your devices</span>
                 </div>
               </div>
 
@@ -255,7 +255,7 @@ export default function SignupPage({ onNavigate }) {
                       playSuccessSound();
                       onNavigate('dashboard');
                     }}
-                    className="w-full py-4 text-sm sm:text-base font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-lg shadow-blue-500/25 flex items-center justify-center gap-2 transition-transform active:scale-[0.98]"
+                    className="w-full py-4 text-sm sm:text-base font-bold text-white bg-gradient-to-r from-blue-500 to-cyan-400 hover:from-blue-600 hover:to-cyan-500 rounded-xl shadow-lg shadow-cyan-500/25 flex items-center justify-center gap-2 transition-transform active:scale-[0.98]"
                   >
                     <span>Launch Your POS Dashboard</span>
                     <ArrowRight className="w-5 h-5" />
@@ -273,28 +273,28 @@ export default function SignupPage({ onNavigate }) {
             ease="power3.out"
             className="w-full relative"
           >
-            {/* Subtle Ambient Frame Glow matching Hero */}
-            <div className="absolute -inset-1.5 bg-gradient-to-r from-blue-600/20 via-cyan-500/15 to-indigo-600/20 rounded-[44px] blur-xl -z-10" />
+            {/* Indigo-to-Cyan Ambient Frame Glow matching Hero */}
+            <div className="absolute -inset-1.5 bg-gradient-to-r from-indigo-600/30 via-blue-500/20 to-cyan-400/30 rounded-[44px] blur-2xl -z-10" />
 
-            <div className="w-full bg-white/95 backdrop-blur-xl rounded-[32px] sm:rounded-[40px] shadow-2xl border border-slate-200/90 p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+            <div className="w-full bg-slate-900/90 backdrop-blur-xl rounded-[32px] sm:rounded-[40px] shadow-2xl border border-slate-800/90 p-6 sm:p-10 lg:p-12 relative overflow-hidden">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
                 {/* Left Column: Module Selection & Brand Graphics */}
                 <div className="lg:col-span-5 space-y-6">
                   <div>
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-bold uppercase tracking-wider">
-                      <span className="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse" />
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 rounded-full text-xs font-bold uppercase tracking-wider">
+                      <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
                       2-Minute Setup
                     </span>
                     <h1
                       ref={headingRef}
-                      className="text-2xl sm:text-4xl font-black text-slate-950 tracking-tight mt-3 leading-tight"
+                      className="text-2xl sm:text-4xl font-black text-white tracking-tight mt-3 leading-tight"
                     >
                       <VariableProximity
                         label="Start your ManageO trial"
                         fromFontVariationSettings="'wght' 750, 'opsz' 20"
                         toFontVariationSettings="'wght' 950, 'opsz' 48"
-                        fromColor="#020617"
-                        toColor="#1d4ed8"
+                        fromColor="#ffffff"
+                        toColor="#93c5fd"
                         containerRef={headingRef}
                         radius={160}
                         falloff="gaussian"
@@ -306,8 +306,8 @@ export default function SignupPage({ onNavigate }) {
                         label="in Pakistan."
                         fromFontVariationSettings="'wght' 750, 'opsz' 20"
                         toFontVariationSettings="'wght' 1000, 'opsz' 48"
-                        fromColor="#2563eb"
-                        toColor="#0891b2"
+                        fromColor="#22d3ee"
+                        toColor="#67e8f9"
                         containerRef={headingRef}
                         radius={160}
                         falloff="gaussian"
@@ -316,14 +316,14 @@ export default function SignupPage({ onNavigate }) {
                         lift={0.04}
                       />
                     </h1>
-                    <p className="text-slate-600 text-xs sm:text-sm mt-2 leading-relaxed">
+                    <p className="text-slate-400 text-xs sm:text-sm mt-2 leading-relaxed">
                       Select your primary business module. Our platform automatically configures your stock workflows, registers, and receipts.
                     </p>
                   </div>
 
-                  {/* 3 Interactive Spotlight Module Choice Cards */}
+                  {/* 3 Interactive Dark Spotlight Module Choice Cards */}
                   <div className="space-y-3">
-                    <div className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                    <div className="text-xs font-bold text-slate-400 uppercase tracking-wider">
                       1. Choose Primary POS Module:
                     </div>
 
@@ -333,10 +333,10 @@ export default function SignupPage({ onNavigate }) {
                       return (
                         <SpotlightCard
                           key={mod.id}
-                          theme="light"
+                          theme="dark"
                           spotlightColor={mod.spotlight}
-                          intensity={isSelected ? 0.22 : 0.14}
-                          borderGlow={isSelected ? 0.9 : 0.7}
+                          intensity={isSelected ? 0.24 : 0.15}
+                          borderGlow={isSelected ? 0.92 : 0.7}
                           proximity={80}
                           onMouseEnter={() => playHoverSound()}
                           onClick={() => {
@@ -348,20 +348,20 @@ export default function SignupPage({ onNavigate }) {
                           className={`p-3.5 rounded-2xl border-2 cursor-pointer transition-all duration-200 ${
                             isSelected
                               ? mod.selectedCard
-                              : 'border-slate-200 bg-white hover:border-slate-300'
+                              : 'border-slate-800 bg-slate-950/70 hover:border-slate-700'
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2">
                             <div className="flex items-center gap-3">
                               <div
                                 className={`p-2.5 rounded-xl transition-colors ${
-                                  isSelected ? mod.selectedIcon : 'bg-slate-100 text-slate-600'
+                                  isSelected ? mod.selectedIcon : 'bg-slate-900 text-slate-300 border border-slate-800'
                                 }`}
                               >
                                 <Icon className="w-5 h-5" />
                               </div>
                               <div>
-                                <div className="text-sm font-bold text-slate-900 flex flex-wrap items-center gap-2">
+                                <div className="text-sm font-bold text-white flex flex-wrap items-center gap-2">
                                   <span>{mod.title}</span>
                                   <span
                                     className={`text-[10px] font-extrabold px-1.5 py-0.5 rounded ${mod.badgeClass}`}
@@ -369,7 +369,7 @@ export default function SignupPage({ onNavigate }) {
                                     {mod.badge}
                                   </span>
                                 </div>
-                                <div className="text-xs text-slate-500">{mod.subtitle}</div>
+                                <div className="text-xs text-slate-400">{mod.subtitle}</div>
                               </div>
                             </div>
                             {isSelected && (
@@ -390,15 +390,15 @@ export default function SignupPage({ onNavigate }) {
 
                   {/* Animated Included Trial Features Box */}
                   <SpotlightCard
-                    theme="light"
-                    spotlightColor="#2563eb"
-                    intensity={0.14}
+                    theme="dark"
+                    spotlightColor="#38bdf8"
+                    intensity={0.18}
                     borderGlow={0.75}
                     proximity={80}
-                    className="p-4 bg-slate-50/90 rounded-2xl border border-slate-200 space-y-2.5"
+                    className="p-4 bg-slate-950/80 rounded-2xl border border-slate-800 space-y-2.5"
                   >
-                    <div className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                      <Receipt className="w-4 h-4 text-blue-600" />
+                    <div className="text-xs font-bold text-slate-200 flex items-center gap-1.5">
+                      <Receipt className="w-4 h-4 text-cyan-400" />
                       <span>Included in 14-Day Free Trial ({catDetails.title}):</span>
                     </div>
                     <AnimatePresence mode="wait">
@@ -408,76 +408,76 @@ export default function SignupPage({ onNavigate }) {
                         animate={{ opacity: 1, y: 0 }}
                         exit={reduceMotion ? {} : { opacity: 0, y: -6 }}
                         transition={{ duration: 0.22 }}
-                        className="text-xs text-slate-600 space-y-1.5 pl-1"
+                        className="text-xs text-slate-300 space-y-1.5 pl-1"
                       >
                         {catDetails.features.map((f, i) => (
                           <li key={i} className="flex items-center gap-1.5">
-                            <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                            <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                             <span>{f}</span>
                           </li>
                         ))}
                       </motion.ul>
                     </AnimatePresence>
-                    <div className="pt-2 border-t border-slate-200 flex items-center gap-3 text-[11px] text-slate-500 font-medium">
+                    <div className="pt-2 border-t border-slate-800 flex items-center gap-3 text-[11px] text-slate-400 font-medium">
                       <span className="flex items-center gap-1">
-                        <WifiOff className="w-3 h-3 text-emerald-600" />
+                        <WifiOff className="w-3 h-3 text-emerald-400" />
                         100% Offline
                       </span>
                       <span>•</span>
                       <span className="flex items-center gap-1">
-                        <MessageSquare className="w-3 h-3 text-emerald-600" />
+                        <MessageSquare className="w-3 h-3 text-emerald-400" />
                         WhatsApp Invoices
                       </span>
                     </div>
                   </SpotlightCard>
                 </div>
 
-                {/* Right Column: Spotlight Account Creation Form */}
+                {/* Right Column: Dark Spotlight Account Creation Form */}
                 <SpotlightCard
-                  theme="light"
-                  spotlightColor="#2563eb"
-                  intensity={0.16}
+                  theme="dark"
+                  spotlightColor="#38bdf8"
+                  intensity={0.2}
                   borderGlow={0.85}
                   proximity={95}
                   onMouseEnter={() => playHoverSound()}
-                  className="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-lg"
+                  className="lg:col-span-7 bg-slate-950/80 rounded-3xl p-6 sm:p-8 border border-slate-800 shadow-xl"
                 >
                   <form onSubmit={handleSubmit} className="space-y-4">
-                    <div className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
+                    <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
                       2. Business &amp; Owner Credentials:
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                        <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">
                           Business / Store Name
                         </label>
                         <div className="relative">
-                          <Store className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                          <Store className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                           <input
                             type="text"
                             required
                             value={formData.businessName}
                             onChange={(e) => setFormData({ ...formData, businessName: e.target.value })}
                             placeholder="e.g. LINSOL Fabrics"
-                            className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition-all"
+                            className="w-full pl-10 pr-4 py-2.5 bg-slate-900/90 border border-slate-700/80 rounded-xl text-xs sm:text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:bg-slate-900 transition-all"
                           />
                         </div>
                       </div>
 
                       <div>
-                        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                        <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">
                           Owner / Manager Full Name
                         </label>
                         <div className="relative">
-                          <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                          <User className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                           <input
                             type="text"
                             required
                             value={formData.ownerName}
                             onChange={(e) => setFormData({ ...formData, ownerName: e.target.value })}
                             placeholder="e.g. Asad Rao"
-                            className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition-all"
+                            className="w-full pl-10 pr-4 py-2.5 bg-slate-900/90 border border-slate-700/80 rounded-xl text-xs sm:text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:bg-slate-900 transition-all"
                           />
                         </div>
                       </div>
@@ -485,35 +485,35 @@ export default function SignupPage({ onNavigate }) {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                        <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">
                           Email Address
                         </label>
                         <div className="relative">
-                          <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                          <Mail className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                           <input
                             type="email"
                             required
                             value={formData.email}
                             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                             placeholder="owner@business.com"
-                            className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition-all"
+                            className="w-full pl-10 pr-4 py-2.5 bg-slate-900/90 border border-slate-700/80 rounded-xl text-xs sm:text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:bg-slate-900 transition-all"
                           />
                         </div>
                       </div>
 
                       <div>
-                        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                        <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">
                           WhatsApp / Mobile Number
                         </label>
                         <div className="relative">
-                          <Phone className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                          <Phone className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                           <input
                             type="tel"
                             required
                             value={formData.phone}
                             onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                             placeholder="0300 1234567"
-                            className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition-all"
+                            className="w-full pl-10 pr-4 py-2.5 bg-slate-900/90 border border-slate-700/80 rounded-xl text-xs sm:text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:bg-slate-900 transition-all"
                           />
                         </div>
                       </div>
@@ -521,13 +521,13 @@ export default function SignupPage({ onNavigate }) {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                        <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">
                           City in Pakistan
                         </label>
                         <select
                           value={formData.city}
                           onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                          className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white cursor-pointer transition-all"
+                          className="w-full px-3.5 py-2.5 bg-slate-900/90 border border-slate-700/80 rounded-xl text-xs sm:text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:bg-slate-900 cursor-pointer transition-all"
                         >
                           <option value="Lahore">Lahore</option>
                           <option value="Karachi">Karachi</option>
@@ -543,24 +543,24 @@ export default function SignupPage({ onNavigate }) {
                       </div>
 
                       <div>
-                        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                        <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">
                           Create Password
                         </label>
                         <div className="relative">
-                          <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                          <Lock className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                           <input
                             type={showPassword ? 'text' : 'password'}
                             required
                             value={formData.password}
                             onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                             placeholder="At least 8 characters"
-                            className="w-full pl-10 pr-10 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition-all"
+                            className="w-full pl-10 pr-10 py-2.5 bg-slate-900/90 border border-slate-700/80 rounded-xl text-xs sm:text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:bg-slate-900 transition-all"
                           />
                           <button
                             type="button"
                             onClick={() => setShowPassword(!showPassword)}
                             aria-label={showPassword ? 'Hide password' : 'Show password'}
-                            className="p-1 text-slate-400 hover:text-slate-600 absolute right-3 top-1/2 -translate-y-1/2"
+                            className="p-1 text-slate-400 hover:text-slate-200 absolute right-3 top-1/2 -translate-y-1/2"
                           >
                             {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                           </button>
@@ -570,7 +570,7 @@ export default function SignupPage({ onNavigate }) {
 
                     {/* Branch Count Selector using JellyRadio */}
                     <div className="pt-1" data-no-sound="true">
-                      <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                      <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">
                         Number of Branches / Counters
                       </label>
                       <div className="overflow-x-auto">
@@ -585,9 +585,9 @@ export default function SignupPage({ onNavigate }) {
                             { value: '2-5', label: '2–5 Branches' },
                             { value: '6+', label: '6+ Enterprise' }
                           ]}
-                          chipColor="#f1f5f9"
-                          activeColor="#2563eb"
-                          textColor="#475569"
+                          chipColor="#0f172a"
+                          activeColor="#0ea5e9"
+                          textColor="#cbd5e1"
                           activeTextColor="#ffffff"
                           size="sm"
                           gap={8}
@@ -600,8 +600,8 @@ export default function SignupPage({ onNavigate }) {
                     </div>
 
                     {/* Terms Agreement Toggle using SquishSwitch */}
-                    <div className="pt-2 flex items-center justify-between gap-3 bg-slate-50/80 p-3 rounded-2xl border border-slate-200/80">
-                      <span className="text-xs text-slate-600 font-medium">
+                    <div className="pt-2 flex items-center justify-between gap-3 bg-slate-900/80 p-3 rounded-2xl border border-slate-800">
+                      <span className="text-xs text-slate-300 font-medium">
                         I agree to the Terms of Service &amp; 14-day free trial conditions
                       </span>
                       <div data-no-sound="true" className="shrink-0">
@@ -612,8 +612,8 @@ export default function SignupPage({ onNavigate }) {
                             setFormData({ ...formData, agreed: next });
                           }}
                           ariaLabel="Agree to Terms of Service"
-                          trackColor="#cbd5e1"
-                          trackOnColor="#2563eb"
+                          trackColor="#334155"
+                          trackOnColor="#0ea5e9"
                           thumbColor="#ffffff"
                           thumbOnColor="#ffffff"
                           width={52}
@@ -646,7 +646,7 @@ export default function SignupPage({ onNavigate }) {
                             type="submit"
                             data-no-sound="true"
                             disabled={isSubmitting || !formData.agreed}
-                            className="w-full py-3.5 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-bold rounded-xl shadow-lg shadow-blue-500/25 transition-all active:scale-[0.98] flex items-center justify-center gap-2 text-sm"
+                            className="w-full py-3.5 bg-gradient-to-r from-blue-500 to-cyan-400 hover:from-blue-600 hover:to-cyan-500 disabled:opacity-50 text-white font-bold rounded-xl shadow-lg shadow-cyan-500/25 transition-all active:scale-[0.98] flex items-center justify-center gap-2 text-sm"
                           >
                             {isSubmitting ? (
                               <span className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -661,7 +661,7 @@ export default function SignupPage({ onNavigate }) {
                       </Magnet>
                     </div>
 
-                    <div className="text-center text-[11px] text-slate-400 mt-2 font-medium">
+                    <div className="text-center text-[11px] text-slate-500 mt-2 font-medium">
                       No hardware purchase needed • Instant branch setup
                     </div>
                   </form>

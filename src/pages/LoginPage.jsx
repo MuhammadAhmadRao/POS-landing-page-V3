@@ -66,7 +66,7 @@ export default function LoginPage({ onNavigate }) {
   };
 
   return (
-    <div className="relative isolate min-h-screen flex flex-col justify-between py-4 sm:py-6 px-4 overflow-x-hidden">
+    <div className="relative isolate min-h-screen bg-[#070b14] text-slate-100 flex flex-col justify-between py-4 sm:py-6 px-4 overflow-x-hidden">
       <PosAuthBackground />
 
       <AuthHeader
@@ -86,23 +86,23 @@ export default function LoginPage({ onNavigate }) {
           ease="power3.out"
           className="w-full relative"
         >
-          {/* Subtle Ambient Frame Glow matching Hero showcase */}
-          <div className="absolute -inset-1.5 bg-gradient-to-r from-blue-600/20 via-cyan-500/15 to-indigo-600/20 rounded-[44px] blur-xl -z-10" />
+          {/* Indigo-to-Cyan Ambient Frame Glow matching Hero showcase */}
+          <div className="absolute -inset-1.5 bg-gradient-to-r from-indigo-600/30 via-blue-500/20 to-cyan-400/30 rounded-[44px] blur-2xl -z-10" />
 
-          <div className="w-full bg-white/95 backdrop-blur-xl rounded-[32px] sm:rounded-[40px] shadow-2xl border border-slate-200/90 p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+          <div className="w-full bg-slate-900/90 backdrop-blur-xl rounded-[32px] sm:rounded-[40px] shadow-2xl border border-slate-800/90 p-6 sm:p-10 lg:p-12 relative overflow-hidden">
             {/* Top subtle brand header inside tablet frame */}
             <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
               <div>
                 <h2
                   ref={headingRef}
-                  className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight"
+                  className="text-2xl sm:text-3xl font-black text-white tracking-tight"
                 >
                   <VariableProximity
                     label="ManageO POS"
                     fromFontVariationSettings="'wght' 750, 'opsz' 18"
                     toFontVariationSettings="'wght' 950, 'opsz' 48"
-                    fromColor="#0f172a"
-                    toColor="#2563eb"
+                    fromColor="#ffffff"
+                    toColor="#38bdf8"
                     containerRef={headingRef}
                     radius={150}
                     falloff="gaussian"
@@ -111,39 +111,39 @@ export default function LoginPage({ onNavigate }) {
                     lift={0.03}
                   />
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
+                <p className="text-xs sm:text-sm text-slate-400 font-medium mt-0.5">
                   Cloud &amp; Offline Business Operating System • Pakistan
                 </p>
               </div>
-              <div className="inline-flex items-center gap-1.5 self-start sm:self-auto px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <div className="inline-flex items-center gap-1.5 self-start sm:self-auto px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-[11px] font-bold">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                 <span>256-Bit Encrypted Terminal</span>
               </div>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-              {/* Left Column: Spotlight Form Card */}
+              {/* Left Column: Dark Spotlight Form Card */}
               <SpotlightCard
-                theme="light"
-                spotlightColor="#2563eb"
-                intensity={0.18}
+                theme="dark"
+                spotlightColor="#38bdf8"
+                intensity={0.22}
                 borderGlow={0.85}
                 proximity={90}
                 onMouseEnter={() => playHoverSound()}
-                className="lg:col-span-6 bg-white/90 sm:bg-slate-50/75 rounded-3xl p-5 sm:p-7 border border-slate-200/80 shadow-sm"
+                className="lg:col-span-6 bg-slate-950/75 rounded-3xl p-5 sm:p-7 border border-slate-800 shadow-lg"
               >
                 <div className="mb-5">
-                  <h1 className="text-2xl font-black text-slate-950">Login</h1>
-                  <p className="text-xs text-slate-500 mt-1">
+                  <h1 className="text-2xl font-black text-white">Login</h1>
+                  <p className="text-xs text-slate-400 mt-1">
                     Access your counters, inventory, and Khata ledger
                   </p>
                 </div>
 
                 {/* Instant 1-Click Demo Logins with Magnet + GlareHover */}
-                <div className="mb-5 p-3 bg-blue-50/85 rounded-2xl border border-blue-100">
-                  <div className="text-[10px] font-bold text-blue-800 uppercase tracking-wider mb-2.5 flex items-center justify-between">
+                <div className="mb-5 p-3 bg-blue-950/45 rounded-2xl border border-blue-500/25">
+                  <div className="text-[10px] font-bold text-cyan-300 uppercase tracking-wider mb-2.5 flex items-center justify-between">
                     <span>⚡ Instant Demo Access:</span>
-                    <span className="text-[10px] text-blue-600 font-bold">1-Click</span>
+                    <span className="text-[10px] text-cyan-400 font-bold">1-Click</span>
                   </div>
 
                   <div className="grid grid-cols-2 gap-2">
@@ -159,16 +159,16 @@ export default function LoginPage({ onNavigate }) {
                         height="auto"
                         borderRadius="0.75rem"
                         borderColor="transparent"
-                        glareColor="#3b82f6"
-                        glareOpacity={0.25}
+                        glareColor="#38bdf8"
+                        glareOpacity={0.3}
                       >
                         <button
                           type="button"
                           data-no-sound="true"
                           onClick={() => handleQuickDemo('Retail', 'demo@manageo-pos.com')}
-                          className="w-full py-2 px-2.5 bg-white hover:bg-blue-600 hover:text-white rounded-xl text-[11px] font-bold text-slate-800 border border-slate-200 transition-colors flex items-center gap-1.5 group text-left shadow-2xs"
+                          className="w-full py-2 px-2.5 bg-slate-900 hover:bg-blue-600 text-slate-100 rounded-xl text-[11px] font-bold border border-slate-700 hover:border-blue-500 transition-colors flex items-center gap-1.5 group text-left shadow-sm"
                         >
-                          <ShoppingBag className="w-3.5 h-3.5 text-blue-600 group-hover:text-white shrink-0" />
+                          <ShoppingBag className="w-3.5 h-3.5 text-cyan-400 group-hover:text-white shrink-0" />
                           <span className="truncate">Retail (Demo User)</span>
                         </button>
                       </GlareHover>
@@ -186,16 +186,16 @@ export default function LoginPage({ onNavigate }) {
                         height="auto"
                         borderRadius="0.75rem"
                         borderColor="transparent"
-                        glareColor="#9333ea"
-                        glareOpacity={0.25}
+                        glareColor="#c084fc"
+                        glareOpacity={0.3}
                       >
                         <button
                           type="button"
                           data-no-sound="true"
                           onClick={() => handleQuickDemo('Salon', 'zainab@luxeglow.com')}
-                          className="w-full py-2 px-2.5 bg-white hover:bg-purple-600 hover:text-white rounded-xl text-[11px] font-bold text-slate-800 border border-slate-200 transition-colors flex items-center gap-1.5 group text-left shadow-2xs"
+                          className="w-full py-2 px-2.5 bg-slate-900 hover:bg-purple-600 text-slate-100 rounded-xl text-[11px] font-bold border border-slate-700 hover:border-purple-500 transition-colors flex items-center gap-1.5 group text-left shadow-sm"
                         >
-                          <Sparkles className="w-3.5 h-3.5 text-purple-600 group-hover:text-white shrink-0" />
+                          <Sparkles className="w-3.5 h-3.5 text-purple-400 group-hover:text-white shrink-0" />
                           <span className="truncate">Salon (Zainab)</span>
                         </button>
                       </GlareHover>
@@ -205,38 +205,36 @@ export default function LoginPage({ onNavigate }) {
 
                 {/* Form */}
                 <form onSubmit={handleLogin} className="space-y-3.5">
-                  {/* Email / Username */}
                   <div>
                     <div className="relative">
-                      <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                      <Mail className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                       <input
                         type="text"
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="Email Address / Cashier ID"
-                        className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
+                        className="w-full pl-10 pr-4 py-2.5 bg-slate-900/90 border border-slate-700/80 rounded-xl text-xs sm:text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all"
                       />
                     </div>
                   </div>
 
-                  {/* Password */}
                   <div>
                     <div className="relative">
-                      <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                      <Lock className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                       <input
                         type={showPassword ? 'text' : 'password'}
                         required
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         placeholder="Password"
-                        className="w-full pl-10 pr-10 py-2.5 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
+                        className="w-full pl-10 pr-10 py-2.5 bg-slate-900/90 border border-slate-700/80 rounded-xl text-xs sm:text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-all"
                       />
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
                         aria-label={showPassword ? 'Hide password' : 'Show password'}
-                        className="p-1 text-slate-400 hover:text-slate-600 absolute right-3 top-1/2 -translate-y-1/2"
+                        className="p-1 text-slate-400 hover:text-slate-200 absolute right-3 top-1/2 -translate-y-1/2"
                       >
                         {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                       </button>
@@ -245,7 +243,7 @@ export default function LoginPage({ onNavigate }) {
 
                   {/* Terminal Branch Selector using JellyRadio */}
                   <div className="pt-0.5" data-no-sound="true">
-                    <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">
+                    <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">
                       Terminal Access Scope
                     </div>
                     <div className="overflow-x-auto">
@@ -260,9 +258,9 @@ export default function LoginPage({ onNavigate }) {
                           { value: 'Counter 01 (Mall)', label: 'Counter 01' },
                           { value: 'Counter 02 (Main)', label: 'Counter 02' }
                         ]}
-                        chipColor="#ffffff"
-                        activeColor="#2563eb"
-                        textColor="#475569"
+                        chipColor="#0f172a"
+                        activeColor="#0ea5e9"
+                        textColor="#cbd5e1"
                         activeTextColor="#ffffff"
                         size="sm"
                         gap={6}
@@ -276,7 +274,7 @@ export default function LoginPage({ onNavigate }) {
 
                   {/* Keep me logged in toggle using SquishSwitch */}
                   <div className="flex items-center justify-between text-xs pt-1">
-                    <span className="text-slate-600 font-semibold">Keep me logged in</span>
+                    <span className="text-slate-300 font-semibold">Keep me logged in</span>
                     <div data-no-sound="true">
                       <SquishSwitch
                         checked={keepLoggedIn}
@@ -285,7 +283,7 @@ export default function LoginPage({ onNavigate }) {
                           setKeepLoggedIn(next);
                         }}
                         ariaLabel="Keep me logged in"
-                        trackColor="#cbd5e1"
+                        trackColor="#334155"
                         trackOnColor="#10b981"
                         thumbColor="#ffffff"
                         thumbOnColor="#ffffff"
@@ -320,7 +318,7 @@ export default function LoginPage({ onNavigate }) {
                           type="submit"
                           data-no-sound="true"
                           disabled={loading}
-                          className="w-full py-3.5 text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 active:scale-[0.98] rounded-xl shadow-lg shadow-blue-500/25 transition-all flex items-center justify-center gap-2"
+                          className="w-full py-3.5 text-sm font-bold text-white bg-gradient-to-r from-blue-500 to-cyan-400 hover:from-blue-600 hover:to-cyan-500 active:scale-[0.98] rounded-xl shadow-lg shadow-cyan-500/25 transition-all flex items-center justify-center gap-2"
                         >
                           {loading ? (
                             <span className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -347,7 +345,7 @@ export default function LoginPage({ onNavigate }) {
                         type="button"
                         data-no-sound="true"
                         onClick={handleTouchIdLogin}
-                        className="inline-flex flex-col items-center gap-1.5 text-slate-600 hover:text-blue-600 transition-colors p-2 rounded-xl group"
+                        className="inline-flex flex-col items-center gap-1.5 text-slate-400 hover:text-cyan-300 transition-colors p-2 rounded-xl group"
                       >
                         <motion.div
                           animate={
@@ -358,8 +356,8 @@ export default function LoginPage({ onNavigate }) {
                           transition={{ duration: 0.45 }}
                           className={`w-12 h-12 rounded-2xl border-2 flex items-center justify-center transition-all ${
                             touchIdActive
-                              ? 'border-emerald-500 bg-emerald-50 text-emerald-600 shadow-md shadow-emerald-500/20'
-                              : 'border-blue-200 group-hover:border-blue-600 text-blue-600 group-hover:bg-blue-50'
+                              ? 'border-emerald-400 bg-emerald-500/15 text-emerald-400 shadow-md shadow-emerald-500/20'
+                              : 'border-cyan-500/35 group-hover:border-cyan-400 text-cyan-400 bg-slate-900/70 group-hover:bg-cyan-500/10'
                           }`}
                         >
                           <Fingerprint className="w-6 h-6 animate-pulse-subtle" />
@@ -373,86 +371,84 @@ export default function LoginPage({ onNavigate }) {
                 </form>
               </SpotlightCard>
 
-              {/* Right Column: Interactive POS Counter Showcase + Animated Receipt & Terminal SVGs */}
+              {/* Right Column: Dark Interactive POS Counter Showcase + Animated Receipt & Terminal SVGs */}
               <div className="lg:col-span-6 relative flex flex-col items-center justify-center">
-                <div className="absolute w-72 h-72 sm:w-96 sm:h-96 bg-blue-200/45 rounded-full blur-3xl -z-10" />
+                <div className="absolute w-72 h-72 sm:w-96 sm:h-96 bg-cyan-500/15 rounded-full blur-3xl -z-10" />
 
                 <div className="w-full max-w-md relative">
-                  {/* Micro Animated Thermal Receipt Slip */}
+                  {/* Micro Animated Dark Thermal Receipt Slip */}
                   <motion.div
                     animate={reduceMotion ? {} : { y: [0, -8, 0] }}
                     transition={{ duration: 4.4, repeat: Infinity, ease: 'easeInOut' }}
                     whileHover={reduceMotion ? {} : { scale: 1.04, y: -10 }}
-                    className="absolute -top-5 -left-2 sm:-left-6 z-20 bg-white p-3.5 rounded-2xl shadow-xl border border-slate-200 text-[11px] font-mono max-w-[205px] cursor-default"
+                    className="absolute -top-5 -left-2 sm:-left-6 z-20 bg-slate-900/95 backdrop-blur-md p-3.5 rounded-2xl shadow-2xl border border-slate-700 text-[11px] font-mono max-w-[205px] cursor-default"
                   >
-                    <div className="flex items-center justify-between pb-1.5 border-b border-dashed border-slate-300 font-bold text-slate-800">
-                      <span className="font-sans font-black text-blue-600">ManageO POS</span>
-                      <span className="text-[9px] bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded font-sans font-bold">
+                    <div className="flex items-center justify-between pb-1.5 border-b border-dashed border-slate-700 font-bold text-slate-200">
+                      <span className="font-sans font-black text-cyan-400">ManageO POS</span>
+                      <span className="text-[9px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-1.5 py-0.5 rounded font-sans font-bold">
                         PAID
                       </span>
                     </div>
-                    <div className="py-1.5 text-slate-600 space-y-0.5 text-[10px]">
-                      <div>INV: #1084 • {branch === 'All Authorized Branches' ? 'Branch 01' : branch}</div>
+                    <div className="py-1.5 text-slate-300 space-y-0.5 text-[10px]">
+                      <div className="text-slate-400">INV: #1084 • {branch === 'All Authorized Branches' ? 'Branch 01' : branch}</div>
                       <div className="flex justify-between">
                         <span>Lawn Kurti</span>
-                        <span className="font-bold">₨ 4,500</span>
+                        <span className="font-bold text-white">₨ 4,500</span>
                       </div>
                       <div className="flex justify-between">
                         <span>Silk Scarf</span>
-                        <span className="font-bold">₨ 1,200</span>
+                        <span className="font-bold text-white">₨ 1,200</span>
                       </div>
                     </div>
-                    <div className="pt-1.5 border-t border-dashed border-slate-300 flex justify-between font-bold text-slate-900">
+                    <div className="pt-1.5 border-t border-dashed border-slate-700 flex justify-between font-bold text-white">
                       <span>Total (Cash):</span>
-                      <span className="text-blue-600">₨ 5,700</span>
+                      <span className="text-cyan-400">₨ 5,700</span>
                     </div>
                   </motion.div>
 
-                  {/* Spotlight Showcase Card */}
+                  {/* Dark Spotlight Showcase Card */}
                   <SpotlightCard
-                    theme="light"
-                    spotlightColor="#06b6d4"
-                    intensity={0.2}
+                    theme="dark"
+                    spotlightColor="#22d3ee"
+                    intensity={0.22}
                     borderGlow={0.85}
                     proximity={95}
                     onMouseEnter={() => playHoverSound()}
-                    className="bg-gradient-to-b from-blue-50/75 to-slate-100/90 rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-md flex flex-col items-center text-center"
+                    className="bg-gradient-to-b from-slate-900/95 to-slate-950 rounded-3xl p-6 sm:p-8 border border-slate-800 shadow-xl flex flex-col items-center text-center"
                   >
                     {/* Crisp Animated POS Terminal & Cashier Vector SVG */}
                     <div className="relative mb-4">
                       <motion.div
                         whileHover={reduceMotion ? {} : { scale: 1.06, rotate: -2 }}
                         transition={{ type: 'spring', stiffness: 320, damping: 20 }}
-                        className="w-28 h-28 rounded-3xl bg-gradient-to-tr from-blue-600 via-blue-500 to-cyan-500 p-3 shadow-xl shadow-blue-500/25 flex items-center justify-center"
+                        className="w-28 h-28 rounded-3xl bg-gradient-to-tr from-blue-600 via-blue-500 to-cyan-400 p-3 shadow-xl shadow-cyan-500/25 flex items-center justify-center"
                       >
                         <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
-                          {/* Terminal Screen */}
                           <rect x="12" y="10" width="56" height="36" rx="6" fill="#0f172a" stroke="#bae6fd" strokeWidth="2" />
                           <rect x="18" y="16" width="28" height="10" rx="2.5" fill="#1e293b" />
                           <path d="M22 21h18" stroke="#38bdf8" strokeWidth="2.5" strokeLinecap="round" />
-                          <circle cx="57" cy="21" r="4" fill="#10b981" />
+                          <circle cx="57" cy="21" r="4" fill="#34d399" />
                           <path d="M18 33h44" stroke="#334155" strokeWidth="2" strokeLinecap="round" />
                           <path d="M18 39h26" stroke="#60a5fa" strokeWidth="2" strokeLinecap="round" />
-                          {/* Stand & Base Cash Drawer */}
                           <path d="M34 46v8h12v-8" fill="#e0f2fe" />
-                          <rect x="16" y="54" width="48" height="14" rx="4" fill="#ffffff" stroke="#bae6fd" strokeWidth="2" />
-                          <rect x="33" y="59" width="14" height="3.5" rx="1.75" fill="#2563eb" />
+                          <rect x="16" y="54" width="48" height="14" rx="4" fill="#0f172a" stroke="#bae6fd" strokeWidth="2" />
+                          <rect x="33" y="59" width="14" height="3.5" rx="1.75" fill="#38bdf8" />
                         </svg>
                       </motion.div>
-                      <span className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-emerald-500 border-2 border-white flex items-center justify-center text-xs text-white font-bold shadow-md">
+                      <span className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-emerald-500 border-2 border-slate-900 flex items-center justify-center text-xs text-white font-bold shadow-md">
                         <ShieldCheck className="w-4 h-4" />
                       </span>
                     </div>
 
-                    <div className="font-extrabold text-slate-900 text-base">
+                    <div className="font-extrabold text-white text-base">
                       Counter Ready • Live Terminal
                     </div>
-                    <div className="text-xs text-slate-500 mt-0.5">
+                    <div className="text-xs text-slate-400 mt-0.5">
                       100% Offline Capability • Multi-Branch Sync
                     </div>
 
                     {/* Counter Screen Mockup */}
-                    <div className="w-full bg-slate-900 text-white rounded-2xl p-4 mt-5 shadow-lg border border-slate-800 text-left font-mono text-xs">
+                    <div className="w-full bg-slate-950 text-white rounded-2xl p-4 mt-5 shadow-inner border border-slate-800 text-left font-mono text-xs">
                       <div className="flex items-center justify-between text-[10px] text-slate-400 pb-2 border-b border-slate-800">
                         <span className="flex items-center gap-1.5 font-sans font-bold text-slate-200">
                           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
@@ -467,13 +463,13 @@ export default function LoginPage({ onNavigate }) {
                     </div>
 
                     {/* Trust Pill Tags */}
-                    <div className="flex flex-wrap items-center justify-center gap-2 mt-4 text-[10px] font-bold text-slate-600">
-                      <span className="px-2.5 py-1 bg-white rounded-full border border-slate-200 flex items-center gap-1 shadow-2xs">
-                        <WifiOff className="w-3 h-3 text-emerald-600" />
+                    <div className="flex flex-wrap items-center justify-center gap-2 mt-4 text-[10px] font-bold text-slate-300">
+                      <span className="px-2.5 py-1 bg-slate-900 rounded-full border border-slate-700 flex items-center gap-1">
+                        <WifiOff className="w-3 h-3 text-emerald-400" />
                         <span>Works Without Internet</span>
                       </span>
-                      <span className="px-2.5 py-1 bg-white rounded-full border border-slate-200 flex items-center gap-1 shadow-2xs">
-                        <MessageSquare className="w-3 h-3 text-emerald-600" />
+                      <span className="px-2.5 py-1 bg-slate-900 rounded-full border border-slate-700 flex items-center gap-1">
+                        <MessageSquare className="w-3 h-3 text-emerald-400" />
                         <span>WhatsApp Receipts</span>
                       </span>
                     </div>
