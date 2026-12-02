@@ -276,10 +276,10 @@ export default function SignupPage({ onNavigate }) {
             {/* Indigo-to-Cyan Ambient Frame Glow matching Hero */}
             <div className="absolute -inset-1.5 bg-gradient-to-r from-indigo-600/30 via-blue-500/20 to-cyan-400/30 rounded-[44px] blur-2xl -z-10" />
 
-            <div className="w-full bg-slate-900/90 backdrop-blur-xl rounded-[32px] sm:rounded-[40px] shadow-2xl border border-slate-800/90 p-6 sm:p-10 lg:p-12 relative overflow-hidden">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div className="w-full bg-slate-900/90 backdrop-blur-xl rounded-2xl sm:rounded-[40px] shadow-2xl border border-slate-800/90 p-4 sm:p-10 lg:p-12 relative overflow-hidden">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
                 {/* Left Column: Module Selection & Brand Graphics */}
-                <div className="lg:col-span-5 space-y-6">
+                <div className="lg:col-span-5 space-y-4 sm:space-y-6">
                   <div>
                     <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 rounded-full text-xs font-bold uppercase tracking-wider">
                       <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
@@ -345,23 +345,23 @@ export default function SignupPage({ onNavigate }) {
                               setCategory(mod.id);
                             }
                           }}
-                          className={`p-3.5 rounded-2xl border-2 cursor-pointer transition-all duration-200 ${
+                          className={`p-3 sm:p-3.5 rounded-xl sm:rounded-2xl border-2 cursor-pointer transition-all duration-200 ${
                             isSelected
                               ? mod.selectedCard
                               : 'border-slate-800 bg-slate-950/70 hover:border-slate-700'
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <div className="flex items-center gap-3">
+                            <div className="flex items-center gap-2.5 sm:gap-3">
                               <div
-                                className={`p-2.5 rounded-xl transition-colors ${
+                                className={`p-2 sm:p-2.5 rounded-xl transition-colors ${
                                   isSelected ? mod.selectedIcon : 'bg-slate-900 text-slate-300 border border-slate-800'
                                 }`}
                               >
-                                <Icon className="w-5 h-5" />
+                                <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                               </div>
                               <div>
-                                <div className="text-sm font-bold text-white flex flex-wrap items-center gap-2">
+                                <div className="text-xs sm:text-sm font-bold text-white flex flex-wrap items-center gap-1.5 sm:gap-2">
                                   <span>{mod.title}</span>
                                   <span
                                     className={`text-[10px] font-extrabold px-1.5 py-0.5 rounded ${mod.badgeClass}`}
@@ -369,7 +369,7 @@ export default function SignupPage({ onNavigate }) {
                                     {mod.badge}
                                   </span>
                                 </div>
-                                <div className="text-xs text-slate-400">{mod.subtitle}</div>
+                                <div className="text-[11px] sm:text-xs text-slate-400">{mod.subtitle}</div>
                               </div>
                             </div>
                             {isSelected && (
@@ -388,14 +388,14 @@ export default function SignupPage({ onNavigate }) {
                     })}
                   </div>
 
-                  {/* Animated Included Trial Features Box */}
+                  {/* Animated Included Trial Features Box (hidden on narrow mobile to keep signup tight) */}
                   <SpotlightCard
                     theme="dark"
                     spotlightColor="#38bdf8"
                     intensity={0.18}
                     borderGlow={0.75}
                     proximity={80}
-                    className="p-4 bg-slate-950/80 rounded-2xl border border-slate-800 space-y-2.5"
+                    className="hidden lg:block p-4 bg-slate-950/80 rounded-2xl border border-slate-800 space-y-2.5"
                   >
                     <div className="text-xs font-bold text-slate-200 flex items-center gap-1.5">
                       <Receipt className="w-4 h-4 text-cyan-400" />
@@ -440,7 +440,7 @@ export default function SignupPage({ onNavigate }) {
                   borderGlow={0.85}
                   proximity={95}
                   onMouseEnter={() => playHoverSound()}
-                  className="lg:col-span-7 bg-slate-950/80 rounded-3xl p-6 sm:p-8 border border-slate-800 shadow-xl"
+                  className="lg:col-span-7 bg-slate-950/80 rounded-2xl sm:rounded-3xl p-4 sm:p-8 border border-slate-800 shadow-xl"
                 >
                   <form onSubmit={handleSubmit} className="space-y-4">
                     <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
@@ -582,15 +582,15 @@ export default function SignupPage({ onNavigate }) {
                           }}
                           items={[
                             { value: '1', label: '1 Branch' },
-                            { value: '2-5', label: '2–5 Branches' },
-                            { value: '6+', label: '6+ Enterprise' }
+                            { value: '2-5', label: '2–5' },
+                            { value: '6+', label: '6+' }
                           ]}
                           chipColor="#0f172a"
                           activeColor="#0ea5e9"
                           textColor="#cbd5e1"
                           activeTextColor="#ffffff"
                           size="sm"
-                          gap={8}
+                          gap={6}
                           radius={10}
                           swell={0.1}
                           barge={4}
@@ -646,7 +646,7 @@ export default function SignupPage({ onNavigate }) {
                             type="submit"
                             data-no-sound="true"
                             disabled={isSubmitting || !formData.agreed}
-                            className="w-full py-3.5 bg-gradient-to-r from-blue-500 to-cyan-400 hover:from-blue-600 hover:to-cyan-500 disabled:opacity-50 text-white font-bold rounded-xl shadow-lg shadow-cyan-500/25 transition-all active:scale-[0.98] flex items-center justify-center gap-2 text-sm"
+                            className="w-full py-3 sm:py-3.5 bg-gradient-to-r from-blue-500 to-cyan-400 hover:from-blue-600 hover:to-cyan-500 disabled:opacity-50 text-white font-bold rounded-xl shadow-lg shadow-cyan-500/25 transition-all active:scale-[0.98] flex items-center justify-center gap-2 text-xs sm:text-sm"
                           >
                             {isSubmitting ? (
                               <span className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />

@@ -37,18 +37,18 @@ export default function CTASection({ onNavigate }) {
           Join thousands of retailers, salons, and restaurants. Select your business service, verify your branches, and begin ringing up sales in under 5 minutes.
         </p>
 
-        {/* Dual Actions */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+        {/* Dual Actions — compact centered pills on mobile, large on desktop */}
+        <div className="flex flex-row flex-wrap items-center justify-center gap-2.5 sm:gap-4">
           <Magnet
             padding={60}
             magnetStrength={2.8}
             scale={1.04}
             tilt={3}
             onActiveChange={(active) => active && playHoverSound()}
-            wrapperClassName="w-full sm:w-auto"
+            wrapperClassName="w-auto"
           >
             <GlareHover
-              width="100%"
+              width="auto"
               height="auto"
               borderRadius="0.75rem"
               borderColor="transparent"
@@ -61,20 +61,21 @@ export default function CTASection({ onNavigate }) {
                   playSuccessSound();
                   onNavigate('signup');
                 }}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-9 py-4 text-base font-bold text-slate-950 bg-white hover:bg-slate-100 active:scale-[0.98] rounded-xl shadow-xl shadow-white/10 transition-all duration-200"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 sm:px-9 sm:py-4 text-xs sm:text-base font-bold text-slate-950 bg-white hover:bg-slate-100 active:scale-[0.98] rounded-xl shadow-xl shadow-white/10 transition-all duration-200"
               >
-                <span>Start 14-Day Free Trial</span>
-                <ArrowRight className="w-5 h-5 text-blue-600" />
+                <span>Start Free Trial</span>
+                <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600" />
               </button>
             </GlareHover>
           </Magnet>
 
-          <Magnet padding={45} magnetStrength={3.5} scale={1.03} wrapperClassName="w-full sm:w-auto">
+          <Magnet padding={45} magnetStrength={3.5} scale={1.03} wrapperClassName="w-auto">
             <button
               onClick={() => onNavigate('login')}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-bold text-white bg-slate-800/80 hover:bg-slate-800 border border-slate-700 active:scale-[0.98] rounded-xl transition-all duration-200"
+              className="inline-flex items-center justify-center gap-2 px-4 py-3 sm:px-8 sm:py-4 text-xs sm:text-base font-bold text-white bg-slate-800/80 hover:bg-slate-800 border border-slate-700 active:scale-[0.98] rounded-xl transition-all duration-200"
             >
-              <span>Log In to Existing Account</span>
+              <span>Log In</span>
+              <span className="hidden sm:inline">to Existing Account</span>
             </button>
           </Magnet>
         </div>

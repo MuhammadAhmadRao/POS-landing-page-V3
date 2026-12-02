@@ -216,10 +216,19 @@ export default function Navbar({ onNavigate, currentPage = 'landing' }) {
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="flex sm:hidden items-center gap-2">
+          <div className="flex sm:hidden items-center gap-1.5">
+            <button
+              type="button"
+              data-no-sound="true"
+              onClick={() => setSoundOn(toggleSound())}
+              aria-label={soundOn ? 'Mute UI sound effects' : 'Enable UI sound effects'}
+              className="p-2 rounded-lg border border-slate-800 bg-slate-900/70 text-slate-300"
+            >
+              {soundOn ? <Volume2 className="w-4 h-4 text-cyan-400" /> : <VolumeX className="w-4 h-4 text-slate-500" />}
+            </button>
             <button 
               onClick={() => onNavigate('login')}
-              className="px-3 py-1.5 text-xs font-bold text-slate-200 hover:text-cyan-300"
+              className="px-2.5 py-1.5 text-xs font-bold text-slate-200 hover:text-cyan-300"
             >
               Log in
             </button>
@@ -228,7 +237,7 @@ export default function Navbar({ onNavigate, currentPage = 'landing' }) {
               className="p-2 text-slate-300 hover:text-white rounded-lg hover:bg-slate-800"
               aria-label="Toggle menu"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
 

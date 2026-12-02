@@ -46,27 +46,56 @@ export default function IndustryModes({ onNavigate }) {
   };
 
   return (
-    <section id="industries" className="py-20 md:py-28 bg-[#0b1120] border-y border-slate-800/80 scroll-mt-20 relative">
+    <section id="industries" className="py-12 sm:py-20 md:py-28 bg-[#0b1120] border-y border-slate-800/80 scroll-mt-20 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-slate-900 border border-slate-700/80 text-slate-200 text-xs font-bold uppercase tracking-wider mb-3">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-14">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-700/80 text-slate-200 text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-3">
             <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
             3 Specialized Core Modules
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
+          <h2 className="text-2xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
             Tailored for Pakistan’s Markets. <br />
             <span className="bg-gradient-to-r from-blue-400 via-cyan-400 to-teal-300 bg-clip-text text-transparent">
               Built for how you do business.
             </span>
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-slate-400">
-            One powerful, unified platform with dedicated interface workflows designed specifically for retail shops, salons &amp; parlors, and restaurants.
+          <p className="mt-3 sm:mt-4 text-sm sm:text-lg text-slate-400">
+            One unified platform with dedicated workflows for retail shops, salons &amp; parlors, and restaurants.
           </p>
         </div>
 
-        {/* 3 Main Module Tabs with JellyRadio */}
-        <div className="flex justify-center mb-10 overflow-x-auto" data-no-sound="true">
+        {/* Mobile Compact Segmented Switcher (Zero Clipping) */}
+        <div className="sm:hidden grid grid-cols-3 gap-1.5 mb-6 bg-slate-900/90 p-1.5 rounded-2xl border border-slate-800" data-no-sound="true">
+          {[
+            { id: 'retail', label: 'Retail', Icon: ShoppingBag },
+            { id: 'beauty', label: 'Salon', Icon: Sparkles },
+            { id: 'restaurant', label: 'Dining', Icon: UtensilsCrossed }
+          ].map(({ id, label, Icon }) => {
+            const active = activeTab === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                onClick={() => {
+                  playToggleSound(true);
+                  setActiveTab(id);
+                }}
+                className={`py-2.5 px-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
+                  active
+                    ? 'bg-gradient-to-r from-blue-500 to-cyan-400 text-white shadow-md shadow-cyan-500/20'
+                    : 'text-slate-300 hover:bg-slate-800'
+                }`}
+              >
+                <Icon className="w-3.5 h-3.5 shrink-0" />
+                <span>{label}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Desktop 3 Main Module Tabs with JellyRadio */}
+        <div className="hidden sm:flex justify-center mb-10 overflow-x-auto" data-no-sound="true">
           <div className="inline-flex bg-slate-900/90 rounded-2xl border border-slate-800 p-1">
             <JellyRadio
               value={activeTab}
@@ -103,15 +132,15 @@ export default function IndustryModes({ onNavigate }) {
           duration={0.75}
           ease="power3.out"
           threshold={0.08}
-          className="bg-slate-900/75 rounded-3xl p-6 sm:p-10 lg:p-12 border border-slate-800 shadow-2xl relative overflow-hidden"
+          className="bg-slate-900/75 rounded-2xl sm:rounded-3xl p-4 sm:p-10 lg:p-12 border border-slate-800 shadow-2xl relative overflow-hidden"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
             {/* Left Column: Details, Target Pakistan Shops & Features */}
-            <div className="lg:col-span-6 space-y-6">
+            <div className="lg:col-span-6 space-y-4 sm:space-y-6">
               {/* Status Header Badge */}
               <div className="flex flex-wrap items-center gap-2">
                 <span
-                  className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border ${
+                  className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-wider border ${
                     currentCategory.status === 'ready'
                       ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
                       : 'bg-amber-500/15 text-amber-300 border-amber-500/30'
@@ -124,31 +153,31 @@ export default function IndustryModes({ onNavigate }) {
                   />
                   {currentCategory.statusLabel}
                 </span>
-                <span className="text-xs font-semibold text-slate-400">
+                <span className="hidden sm:inline text-xs font-semibold text-slate-400">
                   {currentCategory.tagline}
                 </span>
               </div>
 
-              <h3 className="text-2xl sm:text-4xl font-extrabold text-white leading-tight">
+              <h3 className="text-xl sm:text-4xl font-extrabold text-white leading-tight">
                 {currentCategory.title} Module
               </h3>
 
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+              <p className="text-xs sm:text-base text-slate-300 leading-relaxed">
                 {currentCategory.description}
               </p>
 
-              {/* Where It Works in Pakistan (Pill tags) */}
+              {/* Where It Works in Pakistan (Trimmed to 4 concise pills on mobile) */}
               <div>
-                <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2.5">
-                  Designed Specifically For These Pakistan Businesses:
+                <div className="text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
+                  Built For Pakistan Businesses:
                 </div>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-1.5 sm:gap-2">
                   {currentCategory.shopTypes.map((type, i) => (
                     <span
                       key={i}
-                      className="px-3 py-1.5 bg-slate-950/80 text-slate-200 text-xs font-semibold rounded-lg border border-slate-800 shadow-xs flex items-center gap-1.5"
+                      className={`${i >= 4 ? 'hidden sm:flex' : 'flex'} px-2.5 sm:px-3 py-1 sm:py-1.5 bg-slate-950/80 text-slate-200 text-[11px] sm:text-xs font-semibold rounded-lg border border-slate-800 shadow-xs items-center gap-1.5`}
                     >
-                      <Check className="w-3.5 h-3.5 text-cyan-400" />
+                      <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-cyan-400 shrink-0" />
                       <span>{type}</span>
                     </span>
                   ))}
@@ -156,7 +185,7 @@ export default function IndustryModes({ onNavigate }) {
               </div>
 
               {/* Feature Highlights Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 pt-1 sm:pt-2">
                 {currentCategory.features.map((feature, idx) => (
                   <SpotlightCard
                     key={idx}
@@ -166,13 +195,13 @@ export default function IndustryModes({ onNavigate }) {
                     borderGlow={0.8}
                     proximity={60}
                     onMouseEnter={() => playHoverSound()}
-                    className="bg-slate-950/70 p-3.5 rounded-xl border border-slate-800 shadow-xs"
+                    className={`${idx >= 2 ? 'hidden sm:block' : ''} bg-slate-950/70 p-3 sm:p-3.5 rounded-xl border border-slate-800 shadow-xs`}
                   >
-                    <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-white mb-1">
+                    <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-white mb-0.5 sm:mb-1">
                       <Check className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
                       <span>{feature.title}</span>
                     </div>
-                    <p className="text-xs text-slate-400 leading-relaxed pl-5">
+                    <p className="text-[11px] sm:text-xs text-slate-400 leading-relaxed pl-5 line-clamp-2 sm:line-clamp-none">
                       {feature.desc}
                     </p>
                   </SpotlightCard>
@@ -180,11 +209,11 @@ export default function IndustryModes({ onNavigate }) {
               </div>
 
               {/* Stats Bar */}
-              <div className="grid grid-cols-3 gap-3 pt-4 border-t border-slate-800">
+              <div className="grid grid-cols-3 gap-2 sm:gap-3 pt-3 sm:pt-4 border-t border-slate-800">
                 {currentCategory.stats.map((st, idx) => (
                   <div key={idx}>
-                    <div className="text-xl sm:text-2xl font-black text-white">{st.value}</div>
-                    <div className="text-[11px] sm:text-xs text-slate-400 font-medium leading-tight mt-0.5">
+                    <div className="text-base sm:text-2xl font-black text-white">{st.value}</div>
+                    <div className="text-[10px] sm:text-xs text-slate-400 font-medium leading-tight mt-0.5">
                       {st.label}
                     </div>
                   </div>
@@ -192,18 +221,18 @@ export default function IndustryModes({ onNavigate }) {
               </div>
 
               {/* CTA Button */}
-              <div className="pt-2">
+              <div className="pt-1 sm:pt-2 flex justify-start">
                 <Magnet padding={45} magnetStrength={3.5} scale={1.03}>
                   <button
                     onClick={() => onNavigate('signup')}
-                    className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-bold text-white bg-gradient-to-r from-blue-500 to-cyan-400 hover:from-blue-600 hover:to-cyan-500 rounded-xl shadow-lg shadow-cyan-500/20 transition-all active:scale-[0.98]"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3.5 text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-blue-500 to-cyan-400 hover:from-blue-600 hover:to-cyan-500 rounded-xl shadow-lg shadow-cyan-500/20 transition-all active:scale-[0.98]"
                   >
                     <span>
                       {currentCategory.status === 'ready'
-                        ? `Start 14-Day Free ${currentCategory.title} Trial`
-                        : 'Join Restaurant & Hotel Waitlist'}
+                        ? `Start Free ${currentCategory.title} Trial`
+                        : 'Join Restaurant Waitlist'}
                     </span>
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   </button>
                 </Magnet>
               </div>
@@ -211,9 +240,9 @@ export default function IndustryModes({ onNavigate }) {
 
             {/* Right Column: Dynamic Interactive Micro-Terminal Simulator */}
             <div className="lg:col-span-6">
-              <div className="bg-slate-950 rounded-2xl p-5 sm:p-6 shadow-2xl border border-slate-800 relative">
-                {/* Floating Micro-Badge */}
-                <div className="absolute -top-3.5 right-6 px-3 py-1 bg-gradient-to-r from-blue-600 to-cyan-500 text-white text-[11px] font-bold uppercase tracking-wider rounded-full shadow-md flex items-center gap-1.5 animate-float">
+              <div className="bg-slate-950 rounded-2xl p-4 sm:p-6 shadow-2xl border border-slate-800 relative">
+                {/* Floating Micro-Badge (hidden on narrow mobile to save space) */}
+                <div className="hidden sm:flex absolute -top-3.5 right-6 px-3 py-1 bg-gradient-to-r from-blue-600 to-cyan-500 text-white text-[11px] font-bold uppercase tracking-wider rounded-full shadow-md items-center gap-1.5 animate-float">
                   <Receipt className="w-3.5 h-3.5" />
                   <span>Interactive Live Preview</span>
                 </div>

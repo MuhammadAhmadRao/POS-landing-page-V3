@@ -21,9 +21,9 @@ export default function Hero({ onNavigate, onOpenDemo }) {
   const heroHeadingRef = useRef(null);
 
   return (
-    <section className="relative isolate pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden bg-[#070b14]">
+    <section className="relative isolate pt-24 pb-12 sm:pt-32 sm:pb-20 md:pt-40 md:pb-28 overflow-hidden bg-[#070b14]">
       {/* Dark-Theme GradientASCII Horizon Background */}
-      <div className="absolute inset-x-0 top-0 h-[660px] sm:h-[760px] z-0 pointer-events-none">
+      <div className="absolute inset-x-0 top-0 h-[520px] sm:h-[660px] md:h-[760px] z-0 pointer-events-none">
         <GradientASCII
           colors={['#070b14', '#1e1b4b', '#1d4ed8', '#38bdf8', '#22d3ee']}
           shape="horizon"
@@ -56,24 +56,27 @@ export default function Hero({ onNavigate, onOpenDemo }) {
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top Announcement Badge */}
-        <div className="flex justify-center mb-6">
+        <div className="flex justify-center mb-4 sm:mb-6">
           <div
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/80 backdrop-blur-md border border-slate-700/80 shadow-lg hover:border-cyan-500/50 transition-colors cursor-pointer group"
+            className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full bg-slate-900/80 backdrop-blur-md border border-slate-700/80 shadow-lg hover:border-cyan-500/50 transition-colors cursor-pointer group"
             onClick={() => onNavigate('signup')}
           >
-            <span className="flex h-2 w-2 rounded-full bg-cyan-400 animate-pulse" />
-            <span className="text-xs font-semibold text-slate-200">
+            <span className="flex h-2 w-2 rounded-full bg-cyan-400 animate-pulse shrink-0" />
+            <span className="text-[11px] sm:text-xs font-semibold text-slate-200 sm:hidden">
+              ManageO 3.0 Live — Pakistan POS
+            </span>
+            <span className="hidden sm:inline text-xs font-semibold text-slate-200">
               ManageO 3.0 is live — Built for Pakistan Retail, Beauty &amp; Dining
             </span>
-            <ChevronRight className="w-3.5 h-3.5 text-cyan-400 transition-transform group-hover:translate-x-0.5" />
+            <ChevronRight className="w-3.5 h-3.5 text-cyan-400 transition-transform group-hover:translate-x-0.5 shrink-0" />
           </div>
         </div>
 
         {/* Main Hero Typography */}
-        <div className="text-center max-w-4xl mx-auto mb-10 md:mb-14">
+        <div className="text-center max-w-4xl mx-auto mb-8 sm:mb-10 md:mb-14">
           <h1
             ref={heroHeadingRef}
-            className="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-[1.08] mb-6"
+            className="text-[32px] sm:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-[1.1] sm:leading-[1.08] mb-4 sm:mb-6"
           >
             <VariableProximity
               label="A POS ready for"
@@ -104,23 +107,23 @@ export default function Hero({ onNavigate, onOpenDemo }) {
               lift={0.05}
             />
           </h1>
-          <p className="text-lg sm:text-xl lg:text-2xl text-slate-300 font-normal leading-relaxed max-w-3xl mx-auto">
+          <p className="text-sm sm:text-xl lg:text-2xl text-slate-300 font-normal leading-relaxed max-w-3xl mx-auto px-1 sm:px-0">
             The next-generation cloud point of sale that adapts to your industry.
             Ring up sales at lightning speed, audit multi-branch inventory in real time, and maximize profit margins.
           </p>
 
-          {/* Action CTAs */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 mt-8 sm:mt-10">
+          {/* Action CTAs — compact proportional buttons on mobile, full-size on desktop */}
+          <div className="flex flex-row flex-wrap items-center justify-center gap-2.5 sm:gap-4 mt-6 sm:mt-10">
             <Magnet
               padding={60}
               magnetStrength={3}
               scale={1.04}
               tilt={3}
               onActiveChange={(active) => active && playHoverSound()}
-              wrapperClassName="w-full sm:w-auto"
+              wrapperClassName="w-auto"
             >
               <GlareHover
-                width="100%"
+                width="auto"
                 height="auto"
                 borderRadius="0.75rem"
                 borderColor="transparent"
@@ -134,10 +137,10 @@ export default function Hero({ onNavigate, onOpenDemo }) {
                     playSuccessSound();
                     onNavigate('signup');
                   }}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-bold text-white bg-gradient-to-r from-blue-500 to-cyan-400 hover:from-blue-600 hover:to-cyan-500 active:scale-[0.98] rounded-xl shadow-lg shadow-cyan-500/25 transition-all duration-200"
+                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-5 py-3 sm:px-8 sm:py-4 text-xs sm:text-base font-bold text-white bg-gradient-to-r from-blue-500 to-cyan-400 hover:from-blue-600 hover:to-cyan-500 active:scale-[0.98] rounded-xl shadow-lg shadow-cyan-500/25 transition-all duration-200"
                 >
                   <span>Get Started Free</span>
-                  <ArrowRight className="w-5 h-5" />
+                  <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
                 </button>
               </GlareHover>
             </Magnet>
@@ -148,29 +151,30 @@ export default function Hero({ onNavigate, onOpenDemo }) {
               scale={1.03}
               tilt={3}
               onActiveChange={(active) => active && playHoverSound()}
-              wrapperClassName="w-full sm:w-auto"
+              wrapperClassName="w-auto"
             >
               <button
                 onClick={onOpenDemo}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 text-base font-bold text-slate-100 bg-slate-900/85 hover:bg-slate-800 border border-slate-700/80 active:scale-[0.98] rounded-xl shadow-lg shadow-black/25 transition-all duration-200"
+                className="inline-flex items-center justify-center gap-2 px-4 py-3 sm:px-7 sm:py-4 text-xs sm:text-base font-bold text-slate-100 bg-slate-900/85 hover:bg-slate-800 border border-slate-700/80 active:scale-[0.98] rounded-xl shadow-lg shadow-black/25 transition-all duration-200"
               >
-                <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
-                <span>Interactive Live Demo</span>
+                <span className="flex h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full bg-emerald-400" />
+                <span>Live Demo</span>
+                <span className="hidden sm:inline">Interactive</span>
               </button>
             </Magnet>
           </div>
 
           {/* Trust Guarantees */}
-          <div className="flex flex-wrap items-center justify-center gap-y-2 gap-x-6 mt-8 text-xs sm:text-sm text-slate-400 font-medium">
+          <div className="flex flex-wrap items-center justify-center gap-y-1.5 gap-x-4 sm:gap-x-6 mt-5 sm:mt-8 text-[11px] sm:text-sm text-slate-400 font-medium">
             <div className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-cyan-400" />
+              <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-cyan-400" />
               <span>14-day free trial</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-cyan-400" />
-              <span>No credit card required</span>
+              <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-cyan-400" />
+              <span>No credit card</span>
             </div>
-            <div className="flex items-center gap-1.5">
+            <div className="hidden sm:flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 text-cyan-400" />
               <span>Instant approval &amp; setup</span>
             </div>
@@ -223,8 +227,8 @@ export default function Hero({ onNavigate, onOpenDemo }) {
               {/* Subtle Gradient Overlay */}
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/50 via-transparent to-transparent pointer-events-none" />
 
-              {/* Floating Pill Highlights */}
-              <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-slate-900/90 backdrop-blur-md p-3 sm:p-4 rounded-xl border border-slate-700/80 text-white shadow-xl">
+              {/* Floating Pill Highlights (Desktop/Tablet only so mobile screenshot stays clean) */}
+              <div className="hidden sm:flex absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-slate-900/90 backdrop-blur-md p-3 sm:p-4 rounded-xl border border-slate-700/80 text-white shadow-xl">
                 <div className="flex items-center gap-3">
                   <div className="p-2.5 bg-gradient-to-br from-blue-500 to-cyan-400 text-white rounded-xl shadow-md">
                     <TrendingUp className="w-5 h-5" />
@@ -254,14 +258,14 @@ export default function Hero({ onNavigate, onOpenDemo }) {
           </div>
         </AnimatedContent>
 
-        {/* Industry Switcher Strip */}
+        {/* Industry Switcher Strip — horizontal snap row on mobile, 3-col grid on desktop */}
         <AnimatedContent
           distance={30}
           duration={0.65}
           stagger={0.09}
           threshold={0.05}
           ease="power3.out"
-          className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-5xl mx-auto mt-12 sm:mt-16"
+          className="flex sm:grid sm:grid-cols-3 gap-3 sm:gap-4 max-w-5xl mx-auto mt-8 sm:mt-16 overflow-x-auto sm:overflow-visible snap-x pb-2 sm:pb-0 -mx-4 px-4 sm:mx-auto sm:px-0"
         >
           <SpotlightCard
             theme="dark"
@@ -274,19 +278,19 @@ export default function Hero({ onNavigate, onOpenDemo }) {
               const el = document.getElementById('industries');
               if (el) el.scrollIntoView({ behavior: 'smooth' });
             }}
-            className="flex items-center gap-4 p-4 rounded-2xl bg-slate-900/85 border border-slate-800 hover:border-slate-700 shadow-lg transition-all cursor-pointer group"
+            className="min-w-[235px] max-w-[260px] sm:max-w-none sm:min-w-0 shrink-0 snap-start flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-2xl bg-slate-900/85 border border-slate-800 hover:border-slate-700 shadow-lg transition-all cursor-pointer group"
           >
-            <div className="p-3 bg-blue-500/15 text-blue-400 rounded-xl group-hover:bg-blue-600 group-hover:text-white transition-colors">
-              <ShoppingBag className="w-6 h-6" />
+            <div className="p-2.5 sm:p-3 bg-blue-500/15 text-blue-400 rounded-xl group-hover:bg-blue-600 group-hover:text-white transition-colors shrink-0">
+              <ShoppingBag className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
-            <div>
-              <div className="text-sm font-bold text-white group-hover:text-cyan-300 flex items-center gap-2">
+            <div className="min-w-0">
+              <div className="text-xs sm:text-sm font-bold text-white group-hover:text-cyan-300 flex items-center gap-1.5 sm:gap-2">
                 <span>Shop &amp; Retail</span>
                 <span className="text-[10px] bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold px-1.5 py-0.2 rounded">
                   Ready
                 </span>
               </div>
-              <div className="text-xs text-slate-400">Clothing, jewelry, grocery marts, Khata</div>
+              <div className="text-[11px] sm:text-xs text-slate-400 truncate">Clothing, jewelry, grocery marts</div>
             </div>
           </SpotlightCard>
 
@@ -301,19 +305,19 @@ export default function Hero({ onNavigate, onOpenDemo }) {
               const el = document.getElementById('industries');
               if (el) el.scrollIntoView({ behavior: 'smooth' });
             }}
-            className="flex items-center gap-4 p-4 rounded-2xl bg-slate-900/85 border border-slate-800 hover:border-slate-700 shadow-lg transition-all cursor-pointer group"
+            className="min-w-[235px] max-w-[260px] sm:max-w-none sm:min-w-0 shrink-0 snap-start flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-2xl bg-slate-900/85 border border-slate-800 hover:border-slate-700 shadow-lg transition-all cursor-pointer group"
           >
-            <div className="p-3 bg-purple-500/15 text-purple-400 rounded-xl group-hover:bg-purple-600 group-hover:text-white transition-colors">
-              <Sparkles className="w-6 h-6" />
+            <div className="p-2.5 sm:p-3 bg-purple-500/15 text-purple-400 rounded-xl group-hover:bg-purple-600 group-hover:text-white transition-colors shrink-0">
+              <Sparkles className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
-            <div>
-              <div className="text-sm font-bold text-white group-hover:text-purple-300 flex items-center gap-2">
+            <div className="min-w-0">
+              <div className="text-xs sm:text-sm font-bold text-white group-hover:text-purple-300 flex items-center gap-1.5 sm:gap-2">
                 <span>Beauty &amp; Salon</span>
                 <span className="text-[10px] bg-purple-500/15 text-purple-300 border border-purple-500/30 font-bold px-1.5 py-0.2 rounded">
                   Ready
                 </span>
               </div>
-              <div className="text-xs text-slate-400">Appointments, stylist commissions &amp; bridal</div>
+              <div className="text-[11px] sm:text-xs text-slate-400 truncate">Appointments, commissions &amp; bridal</div>
             </div>
           </SpotlightCard>
 
@@ -328,19 +332,19 @@ export default function Hero({ onNavigate, onOpenDemo }) {
               const el = document.getElementById('industries');
               if (el) el.scrollIntoView({ behavior: 'smooth' });
             }}
-            className="flex items-center gap-4 p-4 rounded-2xl bg-slate-900/85 border border-slate-800 hover:border-slate-700 shadow-lg transition-all cursor-pointer group"
+            className="min-w-[235px] max-w-[260px] sm:max-w-none sm:min-w-0 shrink-0 snap-start flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-2xl bg-slate-900/85 border border-slate-800 hover:border-slate-700 shadow-lg transition-all cursor-pointer group"
           >
-            <div className="p-3 bg-amber-500/15 text-amber-400 rounded-xl group-hover:bg-amber-600 group-hover:text-white transition-colors">
-              <UtensilsCrossed className="w-6 h-6" />
+            <div className="p-2.5 sm:p-3 bg-amber-500/15 text-amber-400 rounded-xl group-hover:bg-amber-600 group-hover:text-white transition-colors shrink-0">
+              <UtensilsCrossed className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
-            <div>
-              <div className="text-sm font-bold text-white group-hover:text-amber-300 flex items-center gap-2">
+            <div className="min-w-0">
+              <div className="text-xs sm:text-sm font-bold text-white group-hover:text-amber-300 flex items-center gap-1.5 sm:gap-2">
                 <span>Restaurant &amp; Hotel</span>
                 <span className="text-[10px] bg-amber-500/15 text-amber-300 border border-amber-500/30 font-bold px-1.5 py-0.2 rounded">
                   Beta
                 </span>
               </div>
-              <div className="text-xs text-slate-400">Table map, KOT tickets &amp; hotel rooms</div>
+              <div className="text-[11px] sm:text-xs text-slate-400 truncate">Table map, KOT tickets &amp; rooms</div>
             </div>
           </SpotlightCard>
         </AnimatedContent>

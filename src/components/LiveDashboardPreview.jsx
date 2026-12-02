@@ -58,38 +58,38 @@ export default function LiveDashboardPreview({ onOpenFullDashboard }) {
   });
 
   return (
-    <section id="dashboard-preview" className="py-20 md:py-28 bg-[#070b14] text-white relative overflow-hidden scroll-mt-16">
+    <section id="dashboard-preview" className="py-12 sm:py-20 md:py-28 bg-[#070b14] text-white relative overflow-hidden scroll-mt-16">
       {/* Background Radial Glows */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] bg-blue-600/12 rounded-full blur-[160px] pointer-events-none" />
       <div className="absolute bottom-10 right-10 w-[400px] h-[400px] bg-cyan-500/12 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-12">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 text-xs font-bold uppercase tracking-wider mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-3">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
               Live Interactive Interface Preview
             </div>
-            <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+            <h2 className="text-2xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
               Real-time control. <br />
               <span className="bg-gradient-to-r from-blue-400 via-cyan-400 to-teal-300 bg-clip-text text-transparent">
                 Every rupee &amp; unit accounted for.
               </span>
             </h2>
-            <p className="mt-4 text-base sm:text-lg text-slate-300 max-w-2xl">
-              Experience the actual ManageO dashboard. Switch branches, monitor gross &amp; net profit, track Rs. 6.4M in stock value, and review active sales streams.
+            <p className="mt-3 sm:mt-4 text-sm sm:text-lg text-slate-300 max-w-2xl">
+              Experience the actual ManageO dashboard. Switch branches, monitor gross &amp; net profit, and track Rs. 6.4M in stock value.
             </p>
           </div>
 
           <div className="flex items-center gap-3">
             <button
               onClick={onOpenFullDashboard}
-              className="inline-flex items-center gap-2 px-5 py-3 text-sm font-bold text-slate-950 bg-white hover:bg-cyan-50 rounded-xl shadow-lg transition-all transform hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 text-xs sm:text-sm font-bold text-slate-950 bg-white hover:bg-cyan-50 rounded-xl shadow-lg transition-all transform hover:-translate-y-0.5"
             >
-              <Maximize2 className="w-4 h-4 text-blue-600" />
-              <span>Full Dashboard Demo App</span>
-              <ArrowUpRight className="w-4 h-4 text-slate-500" />
+              <Maximize2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-blue-600" />
+              <span>Full Dashboard Demo</span>
+              <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-500" />
             </button>
           </div>
         </div>
@@ -206,9 +206,9 @@ export default function LiveDashboardPreview({ onOpenFullDashboard }) {
             ))}
           </div>
 
-          {/* 17 Metric Cards Grid */}
-          <div className="p-4 sm:p-6 bg-[#0a101d] grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5">
-            {filteredMetrics.map((metric) => {
+          {/* Metric Cards Grid — 2 compact cols on mobile (top 6), full 17 on desktop */}
+          <div className="p-3 sm:p-6 bg-[#0a101d] grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
+            {filteredMetrics.map((metric, idx) => {
               const Icon = iconMap[metric.icon] || Wallet;
 
               const colorStyles = {
@@ -231,24 +231,24 @@ export default function LiveDashboardPreview({ onOpenFullDashboard }) {
               return (
                 <div
                   key={metric.id}
-                  className="bg-slate-900/90 p-4 rounded-xl border border-slate-800 hover:border-slate-700 transition-colors flex items-start gap-3.5"
+                  className={`${idx >= 6 ? 'hidden sm:flex' : 'flex'} bg-slate-900/90 p-3 sm:p-4 rounded-xl border border-slate-800 hover:border-slate-700 transition-colors items-start gap-2.5 sm:gap-3.5`}
                 >
-                  <div className={`p-3 rounded-xl shrink-0 border ${colorStyles}`}>
-                    <Icon className="w-5 h-5" />
+                  <div className={`p-2 sm:p-3 rounded-lg sm:rounded-xl shrink-0 border ${colorStyles}`}>
+                    <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-semibold text-slate-400 truncate">{metric.title}</span>
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="text-[11px] sm:text-xs font-semibold text-slate-400 truncate">{metric.title}</span>
                       {metric.alert && (
-                        <span className="px-1.5 py-0.2 text-[9px] font-extrabold uppercase bg-amber-500/20 text-amber-300 border border-amber-500/30 rounded">
+                        <span className="hidden sm:inline-block px-1.5 py-0.2 text-[9px] font-extrabold uppercase bg-amber-500/20 text-amber-300 border border-amber-500/30 rounded">
                           Alert
                         </span>
                       )}
                     </div>
-                    <div className="text-lg sm:text-xl font-black text-white tracking-tight mt-0.5 truncate">
+                    <div className="text-sm sm:text-xl font-black text-white tracking-tight mt-0.5 truncate">
                       {metric.value}
                     </div>
-                    <p className="text-[11px] text-slate-500 mt-1 leading-tight line-clamp-1">
+                    <p className="hidden sm:block text-[11px] text-slate-500 mt-1 leading-tight line-clamp-1">
                       {metric.description}
                     </p>
                   </div>

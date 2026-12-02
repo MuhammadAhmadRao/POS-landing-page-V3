@@ -37,7 +37,8 @@ import {
   ExternalLink,
   Sliders,
   DollarSign,
-  Menu
+  Menu,
+  X
 } from 'lucide-react';
 
 const iconMap = {
@@ -62,20 +63,27 @@ const iconMap = {
 export default function DashboardDemoPage({ onNavigate }) {
   const [selectedBranch, setSelectedBranch] = useState("All Authorized Branches");
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [activeModule, setActiveModule] = useState('Dashboard');
+
+  const selectModule = (name) => {
+    setActiveModule(name);
+    setMobileSidebarOpen(false);
+  };
 
   return (
     <div className="min-h-screen bg-[#070b14] text-slate-100 flex flex-col font-sans">
       
       {/* Top Utility Nav to Return to Landing */}
-      <div className="bg-[#050810] text-white px-4 py-2 flex items-center justify-between text-xs border-b border-slate-800">
+      <div className="bg-[#050810] text-white px-3 sm:px-4 py-2 flex items-center justify-between text-xs border-b border-slate-800 gap-2">
         <div className="flex items-center gap-3">
           <button
             onClick={() => onNavigate('landing')}
-            className="flex items-center gap-1.5 px-3 py-1 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 rounded-lg font-bold transition-colors"
+            className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 rounded-lg font-bold transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Return to Landing Page</span>
+            <span className="sm:hidden">Back</span>
+            <span className="hidden sm:inline">Return to Landing Page</span>
           </button>
           <span className="text-slate-600 hidden sm:inline">|</span>
           <span className="text-emerald-400 font-medium hidden sm:inline flex items-center gap-1">
@@ -84,31 +92,51 @@ export default function DashboardDemoPage({ onNavigate }) {
           </span>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           <button
             onClick={() => onNavigate('signup')}
-            className="px-3 py-1 bg-gradient-to-r from-blue-500 to-cyan-400 hover:from-blue-600 hover:to-cyan-500 text-white rounded-lg font-bold transition-colors"
+            className="px-2.5 sm:px-3 py-1 bg-gradient-to-r from-blue-500 to-cyan-400 hover:from-blue-600 hover:to-cyan-500 text-white rounded-lg font-bold transition-colors"
           >
-            Create My Store Account Free
+            <span className="sm:hidden">Start Free</span>
+            <span className="hidden sm:inline">Create My Store Account Free</span>
           </button>
         </div>
       </div>
 
-      <div className="flex-1 flex overflow-hidden">
+      <div className="flex-1 flex overflow-hidden relative">
         
-        {/* Left Dark Sidebar */}
-        <aside className={`${sidebarCollapsed ? 'w-16' : 'w-64'} bg-[#0b1120] border-r border-slate-800/80 text-slate-300 flex flex-col transition-all duration-300 shrink-0 select-none`}>
+        {/* Mobile Sidebar Backdrop */}
+        {mobileSidebarOpen && (
+          <div
+            onClick={() => setMobileSidebarOpen(false)}
+            className="fixed inset-0 bg-black/60 backdrop-blur-xs z-30 lg:hidden"
+          />
+        )}
+
+        {/* Left Dark Sidebar (slide-over drawer on mobile, persistent on lg+) */}
+        <aside
+          className={`fixed inset-y-0 left-0 z-40 transform transition-all duration-300 lg:static lg:translate-x-0 ${
+            mobileSidebarOpen ? 'translate-x-0' : '-translate-x-full'
+          } ${sidebarCollapsed ? 'lg:w-16 w-64' : 'w-64'} bg-[#0b1120] border-r border-slate-800/80 text-slate-300 flex flex-col shrink-0 select-none`}
+        >
           
           {/* Logo & Toggle Header */}
-          <div className="h-16 px-4 flex items-center justify-between border-b border-slate-800/80">
+          <div className="h-14 sm:h-16 px-4 flex items-center justify-between border-b border-slate-800/80">
             {!sidebarCollapsed && (
               <div onClick={() => onNavigate('landing')} className="cursor-pointer">
                 <Logo theme="light" size="sm" showBadge={true} />
               </div>
             )}
+            <button
+              onClick={() => setMobileSidebarOpen(false)}
+              className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors lg:hidden"
+              title="Close Sidebar"
+            >
+              <X className="w-5 h-5" />
+            </button>
             <button 
               onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
-              className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors mx-auto"
+              className="hidden lg:block p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors mx-auto"
               title="Toggle Sidebar"
             >
               <Menu className="w-5 h-5" />
@@ -121,7 +149,7 @@ export default function DashboardDemoPage({ onNavigate }) {
             {/* Top Primary */}
             <div className="space-y-1">
               <button 
-                onClick={() => setActiveModule('Dashboard')}
+                onClick={() => selectModule('Dashboard')}
                 className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl font-bold transition-colors ${
                   activeModule === 'Dashboard' 
                     ? 'bg-blue-600 text-white shadow-md' 
@@ -148,7 +176,7 @@ export default function DashboardDemoPage({ onNavigate }) {
                 ].map((item, idx) => (
                   <button
                     key={idx}
-                    onClick={() => setActiveModule(item.name)}
+                    onClick={() => selectModule(item.name)}
                     className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg font-medium transition-colors ${
                       activeModule === item.name 
                         ? 'bg-slate-800 text-white' 
@@ -182,7 +210,7 @@ export default function DashboardDemoPage({ onNavigate }) {
                 ].map((item, idx) => (
                   <div key={idx} className="space-y-0.5">
                     <button
-                      onClick={() => setActiveModule(item.name)}
+                      onClick={() => selectModule(item.name)}
                       className={`w-full flex items-center justify-between px-3 py-2 rounded-lg font-medium transition-colors ${
                         activeModule === item.name 
                           ? 'bg-slate-800 text-white' 
@@ -226,7 +254,7 @@ export default function DashboardDemoPage({ onNavigate }) {
                 ].map((item, idx) => (
                   <button
                     key={idx}
-                    onClick={() => setActiveModule(item.name)}
+                    onClick={() => selectModule(item.name)}
                     className={`w-full flex items-center gap-3 px-3 py-2 rounded-lg font-medium transition-colors ${
                       activeModule === item.name 
                         ? 'bg-slate-800 text-white' 
@@ -256,21 +284,29 @@ export default function DashboardDemoPage({ onNavigate }) {
         <div className="flex-1 flex flex-col overflow-y-auto bg-[#070b14]">
           
           {/* Main Top Header */}
-          <header className="bg-[#0b1120] border-b border-slate-800 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+          <header className="bg-[#0b1120] border-b border-slate-800 px-3 sm:px-6 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
             
             {/* Left Header Controls */}
-            <div className="flex items-center gap-3">
-              <div className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-900 rounded-lg text-xs font-bold text-slate-100 border border-slate-800">
+            <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+              <button
+                onClick={() => setMobileSidebarOpen(true)}
+                className="lg:hidden p-1.5 text-slate-300 hover:text-white bg-slate-900 border border-slate-800 rounded-lg shrink-0"
+                title="Open Menu"
+              >
+                <Menu className="w-4 h-4" />
+              </button>
+
+              <div className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 bg-slate-900 rounded-lg text-xs font-bold text-slate-100 border border-slate-800">
                 <Building className="w-3.5 h-3.5 text-cyan-400" />
                 <span>{REAL_DASHBOARD_DATA.storeName}</span>
                 <ChevronDown className="w-3 h-3 text-slate-400" />
               </div>
 
-              <div className="relative">
+              <div className="relative min-w-0">
                 <select 
                   value={selectedBranch}
                   onChange={(e) => setSelectedBranch(e.target.value)}
-                  className="appearance-none bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-100 text-xs font-semibold rounded-lg px-3 py-1.5 pr-7 cursor-pointer focus:outline-none focus:ring-2 focus:ring-cyan-500"
+                  className="appearance-none bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-100 text-[11px] sm:text-xs font-semibold rounded-lg px-2.5 sm:px-3 py-1.5 pr-6 sm:pr-7 cursor-pointer focus:outline-none focus:ring-2 focus:ring-cyan-500 max-w-[165px] sm:max-w-none truncate"
                 >
                   {REAL_DASHBOARD_DATA.branches.map((b, i) => (
                     <option key={i} value={b}>{b}</option>
@@ -313,37 +349,39 @@ export default function DashboardDemoPage({ onNavigate }) {
           </header>
 
           {/* Subheader & Date Controls */}
-          <div className="bg-[#0b1120]/60 px-4 sm:px-6 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-4">
+          <div className="bg-[#0b1120]/60 px-3 sm:px-6 py-3 sm:py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3 sm:gap-4">
             <div>
-              <h1 className="text-2xl font-black text-white">Dashboard</h1>
-              <p className="text-xs text-slate-400 mt-0.5">
-                Welcome back, {REAL_DASHBOARD_DATA.ownerName}! Here&apos;s what&apos;s happening with your business today.
+              <h1 className="text-lg sm:text-2xl font-black text-white">Dashboard</h1>
+              <p className="text-[11px] sm:text-xs text-slate-400 mt-0.5 line-clamp-1">
+                Welcome back, {REAL_DASHBOARD_DATA.ownerName}!
+                <span className="hidden sm:inline"> Here&apos;s what&apos;s happening with your business today.</span>
               </p>
             </div>
 
-            <div className="flex items-center gap-2 text-xs flex-wrap">
-              <div className="flex items-center gap-1.5 bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-lg text-slate-300 font-medium">
+            <div className="flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs flex-wrap">
+              <div className="flex items-center gap-1.5 bg-slate-900 border border-slate-800 px-2.5 sm:px-3 py-1.5 rounded-lg text-slate-300 font-medium">
                 <Calendar className="w-3.5 h-3.5 text-slate-400" />
-                <span>Dashboard period: 01/11/2026 to 22/11/2026</span>
+                <span className="sm:hidden">01–22 Nov 2026</span>
+                <span className="hidden sm:inline">Dashboard period: 01/11/2026 to 22/11/2026</span>
               </div>
 
-              <div className="bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-lg text-slate-300 font-medium">
+              <div className="hidden sm:block bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-lg text-slate-300 font-medium">
                 {selectedBranch}
               </div>
 
-              <button className="px-4 py-1.5 bg-gradient-to-r from-blue-500 to-cyan-400 hover:from-blue-600 hover:to-cyan-500 text-white font-bold rounded-lg shadow-xs transition-colors">
+              <button className="px-3 sm:px-4 py-1.5 bg-gradient-to-r from-blue-500 to-cyan-400 hover:from-blue-600 hover:to-cyan-500 text-white font-bold rounded-lg shadow-xs transition-colors">
                 Apply
               </button>
-              <button className="px-3 py-1.5 bg-slate-900 border border-slate-700 hover:bg-slate-800 text-slate-200 font-semibold rounded-lg flex items-center gap-1">
+              <button className="px-2.5 sm:px-3 py-1.5 bg-slate-900 border border-slate-700 hover:bg-slate-800 text-slate-200 font-semibold rounded-lg flex items-center gap-1">
                 <RefreshCw className="w-3.5 h-3.5" />
-                <span>Refresh</span>
+                <span className="hidden sm:inline">Refresh</span>
               </button>
             </div>
           </div>
 
           {/* Metric Cards Grid */}
-          <main className="p-4 sm:p-6 space-y-6">
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5">
+          <main className="p-3 sm:p-6 space-y-4 sm:space-y-6">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
               {REAL_DASHBOARD_DATA.metrics.map((metric) => {
                 const Icon = iconMap[metric.icon] || Wallet;
 
@@ -367,24 +405,24 @@ export default function DashboardDemoPage({ onNavigate }) {
                 return (
                   <div 
                     key={metric.id}
-                    className="bg-slate-900/90 p-4 rounded-xl border border-slate-800 shadow-xs hover:border-slate-700 transition-colors flex items-start gap-3.5"
+                    className="bg-slate-900/90 p-3 sm:p-4 rounded-xl border border-slate-800 shadow-xs hover:border-slate-700 transition-colors flex items-start gap-2.5 sm:gap-3.5"
                   >
-                    <div className={`p-3 rounded-xl shrink-0 border ${colorStyles}`}>
-                      <Icon className="w-5 h-5" />
+                    <div className={`p-2 sm:p-3 rounded-lg sm:rounded-xl shrink-0 border ${colorStyles}`}>
+                      <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-semibold text-slate-400 truncate">{metric.title}</span>
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="text-[11px] sm:text-xs font-semibold text-slate-400 truncate">{metric.title}</span>
                         {metric.alert && (
-                          <span className="px-1.5 py-0.2 text-[9px] font-extrabold uppercase bg-amber-500/20 text-amber-300 border border-amber-500/30 rounded">
+                          <span className="px-1.5 py-0.2 text-[8px] sm:text-[9px] font-extrabold uppercase bg-amber-500/20 text-amber-300 border border-amber-500/30 rounded shrink-0">
                             Alert
                           </span>
                         )}
                       </div>
-                      <div className="text-lg sm:text-xl font-black text-white tracking-tight mt-0.5 truncate">
+                      <div className="text-sm sm:text-xl font-black text-white tracking-tight mt-0.5 truncate">
                         {metric.value}
                       </div>
-                      <p className="text-[11px] text-slate-500 mt-1 leading-tight line-clamp-1">
+                      <p className="hidden sm:block text-[11px] text-slate-500 mt-1 leading-tight line-clamp-1">
                         {metric.description}
                       </p>
                     </div>

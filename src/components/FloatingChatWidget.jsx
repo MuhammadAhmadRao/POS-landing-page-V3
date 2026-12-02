@@ -229,28 +229,28 @@ export default function FloatingChatWidget() {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 select-none">
+    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 select-none">
       
-      {/* Floating Trigger Button */}
+      {/* Floating Trigger Button — compact circular FAB on mobile, full pill on desktop */}
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="group relative flex items-center gap-2.5 px-4 py-3 bg-gradient-to-r from-blue-500 via-blue-600 to-cyan-500 hover:from-blue-600 hover:to-cyan-400 text-white rounded-full shadow-2xl shadow-cyan-500/20 transition-all duration-300 transform hover:scale-105"
+          className="group relative flex items-center justify-center gap-2.5 p-3.5 sm:px-4 sm:py-3 bg-gradient-to-r from-blue-500 via-blue-600 to-cyan-500 hover:from-blue-600 hover:to-cyan-400 text-white rounded-full shadow-2xl shadow-cyan-500/25 transition-all duration-300 transform hover:scale-105"
           aria-label="Open Live Chat"
         >
-          <span className="relative flex h-3 w-3">
+          <span className="relative flex h-2.5 w-2.5 sm:h-3 sm:w-3">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500" />
+            <span className="relative inline-flex rounded-full h-2.5 w-2.5 sm:h-3 sm:w-3 bg-emerald-500" />
           </span>
 
           <MessageSquare className="w-5 h-5 transition-transform group-hover:rotate-6" />
 
-          <span className="text-xs sm:text-sm font-bold tracking-wide">
+          <span className="hidden sm:inline text-xs sm:text-sm font-bold tracking-wide">
             Chat with AI / Agent
           </span>
 
           {/* Floating Tooltip Bubble */}
-          <div className="absolute -top-10 right-0 bg-slate-900 border border-slate-700 text-white text-[11px] font-semibold py-1 px-3 rounded-xl whitespace-nowrap shadow-lg hidden group-hover:block animate-fade-in">
+          <div className="absolute -top-10 right-0 bg-slate-900 border border-slate-700 text-white text-[11px] font-semibold py-1 px-3 rounded-xl whitespace-nowrap shadow-lg hidden sm:group-hover:block animate-fade-in">
             Gemini AI + WhatsApp Agent Online
           </div>
         </button>
@@ -258,7 +258,7 @@ export default function FloatingChatWidget() {
 
       {/* Expanded Dark Chat Window */}
       {isOpen && (
-        <div className="w-[360px] sm:w-[410px] h-[570px] bg-[#0b1120] rounded-3xl shadow-2xl border border-slate-800 flex flex-col overflow-hidden animate-fade-in relative">
+        <div className="w-[calc(100vw-2rem)] sm:w-[410px] h-[72vh] max-h-[570px] bg-[#0b1120] rounded-3xl shadow-2xl border border-slate-800 flex flex-col overflow-hidden animate-fade-in relative">
           
           {/* Header */}
           <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white p-4 flex items-center justify-between border-b border-slate-800">

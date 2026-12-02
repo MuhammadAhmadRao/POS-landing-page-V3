@@ -14,36 +14,36 @@ import {
 
 export default function DeviceFreedomSection({ onNavigate }) {
   return (
-    <section id="devices" className="py-20 md:py-28 bg-[#0b1120] border-b border-slate-800/80 scroll-mt-16 relative overflow-hidden">
+    <section id="devices" className="py-12 sm:py-20 md:py-28 bg-[#0b1120] border-b border-slate-800/80 scroll-mt-16 relative overflow-hidden">
       {/* Subtle background glow */}
       <div className="absolute top-1/2 right-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none -z-10" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-3">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-3">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             Zero Proprietary Hardware Required
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
+          <h2 className="text-2xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
             Run on any device you already own. <br />
             <span className="bg-gradient-to-r from-blue-400 via-cyan-400 to-teal-300 bg-clip-text text-transparent">
               No expensive hardware traps.
             </span>
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-slate-400">
-            Unlike legacy POS vendors who lock you into ₨ 150,000+ proprietary terminals, ManageO runs directly in modern web browsers and as an installable app on PC, Mac, iPad, Android tablets, or phones.
+          <p className="mt-3 sm:mt-4 text-sm sm:text-lg text-slate-400">
+            ManageO runs directly in modern web browsers and as an installable app on PC, Mac, iPad, Android tablets, or phones.
           </p>
         </div>
 
-        {/* 4 Feature Highlights Grid */}
+        {/* 4 Feature Highlights Grid — 2x2 compact bento on mobile, 4-col on desktop */}
         <AnimatedContent
           distance={36}
           duration={0.65}
           stagger={0.08}
           threshold={0.08}
           ease="power3.out"
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16"
+          className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 mb-10 sm:mb-16"
         >
           <SpotlightCard
             theme="dark"
@@ -52,16 +52,16 @@ export default function DeviceFreedomSection({ onNavigate }) {
             borderGlow={0.85}
             proximity={75}
             onMouseEnter={() => playHoverSound()}
-            className="bg-slate-900/80 hover:bg-slate-900 rounded-3xl p-6 border border-slate-800 hover:border-slate-700 shadow-lg transition-all duration-300 group"
+            className="bg-slate-900/80 hover:bg-slate-900 rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-slate-800 hover:border-slate-700 shadow-lg transition-all duration-300 group"
           >
-            <div className="w-12 h-12 rounded-2xl bg-blue-500/15 text-blue-400 flex items-center justify-center mb-5 group-hover:bg-blue-600 group-hover:text-white transition-colors">
-              <Laptop className="w-6 h-6" />
+            <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-blue-500/15 text-blue-400 flex items-center justify-center mb-3 sm:mb-5 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+              <Laptop className="w-4 h-4 sm:w-6 sm:h-6" />
             </div>
-            <h3 className="text-lg font-bold text-white mb-2">Windows &amp; Mac PC</h3>
-            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-              Run on any desktop computer, laptop, or all-in-one touch monitor. Use keyboard shortcuts or touch gestures for high-speed counter checkout.
+            <h3 className="text-sm sm:text-lg font-bold text-white mb-1 sm:mb-2">Windows &amp; Mac</h3>
+            <p className="text-[11px] sm:text-sm text-slate-400 leading-relaxed line-clamp-3 sm:line-clamp-none">
+              Run on any desktop computer, laptop, or all-in-one touch monitor with keyboard shortcuts or touch gestures.
             </p>
-            <div className="mt-4 pt-4 border-t border-slate-800 flex items-center gap-2 text-xs font-semibold text-cyan-400">
+            <div className="hidden sm:flex mt-4 pt-4 border-t border-slate-800 items-center gap-2 text-xs font-semibold text-cyan-400">
               <CheckCircle2 className="w-4 h-4 text-emerald-400" />
               <span>Chrome, Edge, Safari ready</span>
             </div>
@@ -74,16 +74,16 @@ export default function DeviceFreedomSection({ onNavigate }) {
             borderGlow={0.85}
             proximity={75}
             onMouseEnter={() => playHoverSound()}
-            className="bg-slate-900/80 hover:bg-slate-900 rounded-3xl p-6 border border-slate-800 hover:border-slate-700 shadow-lg transition-all duration-300 group"
+            className="bg-slate-900/80 hover:bg-slate-900 rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-slate-800 hover:border-slate-700 shadow-lg transition-all duration-300 group"
           >
-            <div className="w-12 h-12 rounded-2xl bg-purple-500/15 text-purple-400 flex items-center justify-center mb-5 group-hover:bg-purple-600 group-hover:text-white transition-colors">
-              <Tablet className="w-6 h-6" />
+            <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-purple-500/15 text-purple-400 flex items-center justify-center mb-3 sm:mb-5 group-hover:bg-purple-600 group-hover:text-white transition-colors">
+              <Tablet className="w-4 h-4 sm:w-6 sm:h-6" />
             </div>
-            <h3 className="text-lg font-bold text-white mb-2">iPads &amp; Android Tablets</h3>
-            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-              Sleek, wireless counter setup for luxury boutiques, hair salons, and cafes. Swivel the tablet to let clients review services and tip.
+            <h3 className="text-sm sm:text-lg font-bold text-white mb-1 sm:mb-2">iPads &amp; Tablets</h3>
+            <p className="text-[11px] sm:text-sm text-slate-400 leading-relaxed line-clamp-3 sm:line-clamp-none">
+              Sleek, wireless counter setup for boutiques, hair salons, and cafes on any standard tablet stand.
             </p>
-            <div className="mt-4 pt-4 border-t border-slate-800 flex items-center gap-2 text-xs font-semibold text-purple-400">
+            <div className="hidden sm:flex mt-4 pt-4 border-t border-slate-800 items-center gap-2 text-xs font-semibold text-purple-400">
               <CheckCircle2 className="w-4 h-4 text-emerald-400" />
               <span>Any standard tablet stand</span>
             </div>
@@ -96,16 +96,16 @@ export default function DeviceFreedomSection({ onNavigate }) {
             borderGlow={0.85}
             proximity={75}
             onMouseEnter={() => playHoverSound()}
-            className="bg-slate-900/80 hover:bg-slate-900 rounded-3xl p-6 border border-slate-800 hover:border-slate-700 shadow-lg transition-all duration-300 group"
+            className="bg-slate-900/80 hover:bg-slate-900 rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-slate-800 hover:border-slate-700 shadow-lg transition-all duration-300 group"
           >
-            <div className="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-5 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-              <WifiOff className="w-6 h-6" />
+            <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-3 sm:mb-5 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+              <WifiOff className="w-4 h-4 sm:w-6 sm:h-6" />
             </div>
-            <h3 className="text-lg font-bold text-white mb-2">100% Offline Resilient</h3>
-            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-              Built specifically for Pakistani internet drops and load shedding. Keep scanning, printing, and billing without Wi-Fi. Syncs automatically when back online.
+            <h3 className="text-sm sm:text-lg font-bold text-white mb-1 sm:mb-2">Offline Resilient</h3>
+            <p className="text-[11px] sm:text-sm text-slate-400 leading-relaxed line-clamp-3 sm:line-clamp-none">
+              Built for Pakistani internet drops and load shedding. Keep scanning and billing without Wi-Fi.
             </p>
-            <div className="mt-4 pt-4 border-t border-slate-800 flex items-center gap-2 text-xs font-semibold text-emerald-400">
+            <div className="hidden sm:flex mt-4 pt-4 border-t border-slate-800 items-center gap-2 text-xs font-semibold text-emerald-400">
               <CheckCircle2 className="w-4 h-4 text-emerald-400" />
               <span>Zero downtime guarantee</span>
             </div>
@@ -118,16 +118,16 @@ export default function DeviceFreedomSection({ onNavigate }) {
             borderGlow={0.85}
             proximity={75}
             onMouseEnter={() => playHoverSound()}
-            className="bg-slate-900/80 hover:bg-slate-900 rounded-3xl p-6 border border-slate-800 hover:border-slate-700 shadow-lg transition-all duration-300 group"
+            className="bg-slate-900/80 hover:bg-slate-900 rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-slate-800 hover:border-slate-700 shadow-lg transition-all duration-300 group"
           >
-            <div className="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-5 group-hover:bg-amber-600 group-hover:text-white transition-colors">
-              <Printer className="w-6 h-6" />
+            <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-3 sm:mb-5 group-hover:bg-amber-600 group-hover:text-white transition-colors">
+              <Printer className="w-4 h-4 sm:w-6 sm:h-6" />
             </div>
-            <h3 className="text-lg font-bold text-white mb-2">Universal Peripherals</h3>
-            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-              Plug in any standard 58mm or 80mm ESC/POS thermal printer, USB/Bluetooth barcode scanner, and RJ11 cash drawer. No proprietary cable kits.
+            <h3 className="text-sm sm:text-lg font-bold text-white mb-1 sm:mb-2">Any Peripherals</h3>
+            <p className="text-[11px] sm:text-sm text-slate-400 leading-relaxed line-clamp-3 sm:line-clamp-none">
+              Plug in any 58mm/80mm thermal printer, USB/Bluetooth barcode scanner, and cash drawer.
             </p>
-            <div className="mt-4 pt-4 border-t border-slate-800 flex items-center gap-2 text-xs font-semibold text-amber-400">
+            <div className="hidden sm:flex mt-4 pt-4 border-t border-slate-800 items-center gap-2 text-xs font-semibold text-amber-400">
               <CheckCircle2 className="w-4 h-4 text-emerald-400" />
               <span>Plug-and-play setup</span>
             </div>

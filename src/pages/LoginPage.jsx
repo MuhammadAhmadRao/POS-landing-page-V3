@@ -89,13 +89,13 @@ export default function LoginPage({ onNavigate }) {
           {/* Indigo-to-Cyan Ambient Frame Glow matching Hero showcase */}
           <div className="absolute -inset-1.5 bg-gradient-to-r from-indigo-600/30 via-blue-500/20 to-cyan-400/30 rounded-[44px] blur-2xl -z-10" />
 
-          <div className="w-full bg-slate-900/90 backdrop-blur-xl rounded-[32px] sm:rounded-[40px] shadow-2xl border border-slate-800/90 p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+          <div className="w-full bg-slate-900/90 backdrop-blur-xl rounded-2xl sm:rounded-[40px] shadow-2xl border border-slate-800/90 p-4 sm:p-10 lg:p-12 relative overflow-hidden">
             {/* Top subtle brand header inside tablet frame */}
-            <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div className="mb-4 sm:mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
               <div>
                 <h2
                   ref={headingRef}
-                  className="text-2xl sm:text-3xl font-black text-white tracking-tight"
+                  className="text-xl sm:text-3xl font-black text-white tracking-tight"
                 >
                   <VariableProximity
                     label="ManageO POS"
@@ -111,17 +111,17 @@ export default function LoginPage({ onNavigate }) {
                     lift={0.03}
                   />
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-400 font-medium mt-0.5">
+                <p className="text-[11px] sm:text-sm text-slate-400 font-medium mt-0.5">
                   Cloud &amp; Offline Business Operating System • Pakistan
                 </p>
               </div>
-              <div className="inline-flex items-center gap-1.5 self-start sm:self-auto px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-[11px] font-bold">
+              <div className="hidden sm:inline-flex items-center gap-1.5 self-start sm:self-auto px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-[11px] font-bold">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                 <span>256-Bit Encrypted Terminal</span>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
               {/* Left Column: Dark Spotlight Form Card */}
               <SpotlightCard
                 theme="dark"
@@ -130,7 +130,7 @@ export default function LoginPage({ onNavigate }) {
                 borderGlow={0.85}
                 proximity={90}
                 onMouseEnter={() => playHoverSound()}
-                className="lg:col-span-6 bg-slate-950/75 rounded-3xl p-5 sm:p-7 border border-slate-800 shadow-lg"
+                className="lg:col-span-6 bg-slate-950/75 rounded-2xl sm:rounded-3xl p-4 sm:p-7 border border-slate-800 shadow-lg"
               >
                 <div className="mb-5">
                   <h1 className="text-2xl font-black text-white">Login</h1>
@@ -254,7 +254,7 @@ export default function LoginPage({ onNavigate }) {
                           setBranch(val);
                         }}
                         items={[
-                          { value: 'All Authorized Branches', label: 'All Branches' },
+                          { value: 'All Authorized Branches', label: 'All' },
                           { value: 'Counter 01 (Mall)', label: 'Counter 01' },
                           { value: 'Counter 02 (Main)', label: 'Counter 02' }
                         ]}
@@ -263,7 +263,7 @@ export default function LoginPage({ onNavigate }) {
                         textColor="#cbd5e1"
                         activeTextColor="#ffffff"
                         size="sm"
-                        gap={6}
+                        gap={4}
                         radius={10}
                         swell={0.09}
                         barge={4}
@@ -318,7 +318,7 @@ export default function LoginPage({ onNavigate }) {
                           type="submit"
                           data-no-sound="true"
                           disabled={loading}
-                          className="w-full py-3.5 text-sm font-bold text-white bg-gradient-to-r from-blue-500 to-cyan-400 hover:from-blue-600 hover:to-cyan-500 active:scale-[0.98] rounded-xl shadow-lg shadow-cyan-500/25 transition-all flex items-center justify-center gap-2"
+                          className="w-full py-3 sm:py-3.5 text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-blue-500 to-cyan-400 hover:from-blue-600 hover:to-cyan-500 active:scale-[0.98] rounded-xl shadow-lg shadow-cyan-500/25 transition-all flex items-center justify-center gap-2"
                         >
                           {loading ? (
                             <span className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -372,7 +372,7 @@ export default function LoginPage({ onNavigate }) {
               </SpotlightCard>
 
               {/* Right Column: Dark Interactive POS Counter Showcase + Animated Receipt & Terminal SVGs */}
-              <div className="lg:col-span-6 relative flex flex-col items-center justify-center">
+              <div className="hidden lg:flex lg:col-span-6 relative flex-col items-center justify-center">
                 <div className="absolute w-72 h-72 sm:w-96 sm:h-96 bg-cyan-500/15 rounded-full blur-3xl -z-10" />
 
                 <div className="w-full max-w-md relative">
@@ -381,7 +381,7 @@ export default function LoginPage({ onNavigate }) {
                     animate={reduceMotion ? {} : { y: [0, -8, 0] }}
                     transition={{ duration: 4.4, repeat: Infinity, ease: 'easeInOut' }}
                     whileHover={reduceMotion ? {} : { scale: 1.04, y: -10 }}
-                    className="absolute -top-5 -left-2 sm:-left-6 z-20 bg-slate-900/95 backdrop-blur-md p-3.5 rounded-2xl shadow-2xl border border-slate-700 text-[11px] font-mono max-w-[205px] cursor-default"
+                    className="hidden sm:block absolute -top-5 -left-2 sm:-left-6 z-20 bg-slate-900/95 backdrop-blur-md p-3.5 rounded-2xl shadow-2xl border border-slate-700 text-[11px] font-mono max-w-[205px] cursor-default"
                   >
                     <div className="flex items-center justify-between pb-1.5 border-b border-dashed border-slate-700 font-bold text-slate-200">
                       <span className="font-sans font-black text-cyan-400">ManageO POS</span>

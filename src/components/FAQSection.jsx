@@ -13,18 +13,18 @@ export default function FAQSection({ onNavigate }) {
   };
 
   return (
-    <section id="faq" className="py-20 md:py-28 bg-[#0b1120] border-b border-slate-800/80 scroll-mt-16">
+    <section id="faq" className="py-12 sm:py-20 md:py-28 bg-[#0b1120] border-b border-slate-800/80 scroll-mt-16">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 text-xs font-bold uppercase tracking-wider mb-3">
+        <div className="text-center mb-8 sm:mb-14">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-3">
             Questions &amp; Answers
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
+          <h2 className="text-2xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
             Frequently Asked Questions
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-slate-400">
-            Have questions about migrating from Square or setting up your retail or salon branches? We have answers.
+          <p className="mt-3 sm:mt-4 text-sm sm:text-lg text-slate-400">
+            Have questions about migrating from Square or setting up your branches? We have answers.
           </p>
         </div>
 
