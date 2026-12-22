@@ -1,353 +1,214 @@
-import React, { useRef } from 'react';
-import heroDashboardImg from '../assets/PHOTO-2026-11-23-15-37-29.jpg';
-import VariableProximity from './VariableProximity';
-import GradientASCII from './GradientASCII';
-import AnimatedContent from './AnimatedContent';
-import SpotlightCard from './SpotlightCard';
-import Magnet from './Magnet';
-import GlareHover from './GlareHover';
-import { playHoverSound, playSuccessSound } from '../utils/soundEffects';
-import {
-  ArrowRight,
-  CheckCircle2,
-  TrendingUp,
-  Sparkles,
-  ShoppingBag,
-  ChevronRight,
-  UtensilsCrossed
-} from 'lucide-react';
+import React, { useState } from 'react';
+import { PUBLIC_LINKS } from '../config/publicLinks';
+import { BRAND_IDENTITY, AVAILABLE_PANELS } from '../data/handoffContent';
+import { ArrowRight, CheckCircle2, ChevronRight, Layers } from 'lucide-react';
 
-export default function Hero({ onNavigate, onOpenDemo }) {
-  const heroHeadingRef = useRef(null);
+export default function Hero() {
+  const [heroSlug, setHeroSlug] = useState('retail');
+  const activePanel = AVAILABLE_PANELS.find((p) => p.slug === heroSlug) || AVAILABLE_PANELS[0];
+  const heroCapture = activePanel.captures.dashboard;
+
+  const jumpToWorkspace = (slug) => {
+    window.dispatchEvent(new CustomEvent('manageo:select-panel', { detail: slug }));
+    const el = document.getElementById('solutions');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
 
   return (
-    <section className="relative isolate pt-24 pb-12 sm:pt-32 sm:pb-20 md:pt-40 md:pb-28 overflow-hidden bg-[#070b14]">
-      {/* Dark-Theme GradientASCII Horizon Background */}
-      <div className="absolute inset-x-0 top-0 h-[520px] sm:h-[660px] md:h-[760px] z-0 pointer-events-none">
-        <GradientASCII
-          colors={['#070b14', '#1e1b4b', '#1d4ed8', '#38bdf8', '#22d3ee']}
-          shape="horizon"
-          characters=" =+xX0S8#@"
-          cellSize={17}
-          density={0.58}
-          glyphOpacity={0.36}
-          gradientOpacity={0.54}
-          glow={0.14}
-          softness={0.78}
-          scale={1.25}
-          flow={0.4}
-          speed={0.75}
-          grain={0.03}
-          mouseInteraction={true}
-          scrambleRadius={0.11}
-          clickEffect="wave"
-          lightMode={false}
-        />
-        {/* Soft dark center vignette behind copy + smooth fade into #070b14 below */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(ellipse 62% 48% at 50% 44%, rgba(7, 11, 20, 0.62) 0%, rgba(7, 11, 20, 0.25) 55%, rgba(7, 11, 20, 0) 100%)'
-          }}
-        />
-        <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#070b14] via-[#070b14]/85 to-transparent" />
+    <section
+      id="top"
+      className="relative pt-24 pb-14 sm:pt-32 sm:pb-20 md:pt-36 md:pb-24 overflow-hidden bg-gradient-to-b from-[#F7F9FF] via-white to-[#F7F9FF]"
+    >
+      {/* Subtle Ambient Brand Radial Highlights */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[560px] pointer-events-none overflow-hidden -z-10">
+        <div className="absolute -top-36 left-1/4 w-[520px] h-[520px] bg-[#0072F5]/10 rounded-full blur-[120px]" />
+        <div className="absolute top-8 right-1/4 w-[460px] h-[460px] bg-[#00D5FF]/12 rounded-full blur-[110px]" />
+        <div className="absolute top-36 right-1/3 w-[360px] h-[360px] bg-[#8024E8]/8 rounded-full blur-[110px]" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Top Announcement Badge */}
-        <div className="flex justify-center mb-4 sm:mb-6">
-          <div
-            className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full bg-slate-900/80 backdrop-blur-md border border-slate-700/80 shadow-lg hover:border-cyan-500/50 transition-colors cursor-pointer group"
-            onClick={() => onNavigate('signup')}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Top Availability Pill */}
+        <div className="flex justify-center mb-5 sm:mb-6">
+          <a
+            href="#solutions"
+            className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-blue-50/90 border border-blue-200/80 shadow-xs hover:border-[#0072F5]/40 transition-colors group"
           >
-            <span className="flex h-2 w-2 rounded-full bg-cyan-400 animate-pulse shrink-0" />
-            <span className="text-[11px] sm:text-xs font-semibold text-slate-200 sm:hidden">
-              ManageO 3.0 Live — Pakistan POS
+            <span className="flex h-2 w-2 rounded-full bg-[#0072F5] animate-pulse shrink-0" />
+            <span className="text-[11px] sm:text-xs font-semibold text-slate-800">
+              3 Dedicated Workspaces Live: Retail · Salon &amp; Beauty · Aesthetic Clinic
             </span>
-            <span className="hidden sm:inline text-xs font-semibold text-slate-200">
-              ManageO 3.0 is live — Built for Pakistan Retail, Beauty &amp; Dining
-            </span>
-            <ChevronRight className="w-3.5 h-3.5 text-cyan-400 transition-transform group-hover:translate-x-0.5 shrink-0" />
-          </div>
+            <ChevronRight className="w-3.5 h-3.5 text-[#0072F5] transition-transform group-hover:translate-x-0.5 shrink-0" />
+          </a>
         </div>
 
-        {/* Main Hero Typography */}
-        <div className="text-center max-w-4xl mx-auto mb-8 sm:mb-10 md:mb-14">
-          <h1
-            ref={heroHeadingRef}
-            className="text-[32px] sm:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-[1.1] sm:leading-[1.08] mb-4 sm:mb-6"
-          >
-            <VariableProximity
-              label="A POS ready for"
-              fromFontVariationSettings="'wght' 700, 'opsz' 18"
-              toFontVariationSettings="'wght' 950, 'opsz' 48"
-              fromColor="#ffffff"
-              toColor="#93c5fd"
-              containerRef={heroHeadingRef}
-              radius={170}
-              falloff="gaussian"
-              smoothing={0.35}
-              scale={1.1}
-              lift={0.04}
-            />
-            <span className="sm:hidden"> </span>
+        {/* Hero Typography & External App CTAs */}
+        <div className="text-center max-w-4xl mx-auto mb-8 sm:mb-12">
+          <h1 className="text-3xl sm:text-5xl lg:text-[64px] font-extrabold text-[#0F172A] tracking-tight leading-[1.09] mb-5">
+            {BRAND_IDENTITY.heroHeadlinePrefix}{' '}
             <br className="hidden sm:inline" />
-            <VariableProximity
-              label="what you've got."
-              fromFontVariationSettings="'wght' 700, 'opsz' 20"
-              toFontVariationSettings="'wght' 1000, 'opsz' 48"
-              fromColor="#22d3ee"
-              toColor="#67e8f9"
-              containerRef={heroHeadingRef}
-              radius={170}
-              falloff="gaussian"
-              smoothing={0.35}
-              scale={1.12}
-              lift={0.05}
-            />
+            <span className="bg-gradient-to-r from-[#0062FF] via-[#008CFF] to-[#00B8F5] bg-clip-text text-transparent">
+              {BRAND_IDENTITY.heroHeadlineAccent}
+            </span>
           </h1>
-          <p className="text-sm sm:text-xl lg:text-2xl text-slate-300 font-normal leading-relaxed max-w-3xl mx-auto px-1 sm:px-0">
-            The next-generation cloud point of sale that adapts to your industry.
-            Ring up sales at lightning speed, audit multi-branch inventory in real time, and maximize profit margins.
+
+          <p className="text-sm sm:text-lg lg:text-xl text-slate-600 font-normal leading-relaxed max-w-3xl mx-auto">
+            {BRAND_IDENTITY.heroSubheading}
           </p>
 
-          {/* Action CTAs — compact proportional buttons on mobile, full-size on desktop */}
-          <div className="flex flex-row flex-wrap items-center justify-center gap-2.5 sm:gap-4 mt-6 sm:mt-10">
-            <Magnet
-              padding={60}
-              magnetStrength={3}
-              scale={1.04}
-              tilt={3}
-              onActiveChange={(active) => active && playHoverSound()}
-              wrapperClassName="w-auto"
+          {/* Primary / Secondary External CTAs */}
+          <div className="flex flex-row flex-wrap items-center justify-center gap-3 sm:gap-4 mt-7 sm:mt-9">
+            <a
+              href={PUBLIC_LINKS.signupUrl}
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:px-8 sm:py-4 text-sm sm:text-base font-bold text-white bg-gradient-to-r from-[#0062FF] via-[#0072F5] to-[#00A8FF] hover:brightness-105 active:scale-[0.98] rounded-xl shadow-lg shadow-blue-500/20 transition-all duration-200"
             >
-              <GlareHover
-                width="auto"
-                height="auto"
-                borderRadius="0.75rem"
-                borderColor="transparent"
-                glareColor="#ffffff"
-                glareOpacity={0.42}
-                variant="streak"
-              >
-                <button
-                  data-no-sound="true"
-                  onClick={() => {
-                    playSuccessSound();
-                    onNavigate('signup');
-                  }}
-                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-5 py-3 sm:px-8 sm:py-4 text-xs sm:text-base font-bold text-white bg-gradient-to-r from-blue-500 to-cyan-400 hover:from-blue-600 hover:to-cyan-500 active:scale-[0.98] rounded-xl shadow-lg shadow-cyan-500/25 transition-all duration-200"
-                >
-                  <span>Get Started Free</span>
-                  <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
-                </button>
-              </GlareHover>
-            </Magnet>
+              <span>Create Account</span>
+              <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
+            </a>
 
-            <Magnet
-              padding={55}
-              magnetStrength={3.2}
-              scale={1.03}
-              tilt={3}
-              onActiveChange={(active) => active && playHoverSound()}
-              wrapperClassName="w-auto"
+            <a
+              href={PUBLIC_LINKS.loginUrl}
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:px-7 sm:py-4 text-sm sm:text-base font-bold text-slate-800 bg-white hover:bg-slate-50 border border-slate-200 active:scale-[0.98] rounded-xl shadow-sm hover:shadow transition-all duration-200"
             >
-              <button
-                onClick={onOpenDemo}
-                className="inline-flex items-center justify-center gap-2 px-4 py-3 sm:px-7 sm:py-4 text-xs sm:text-base font-bold text-slate-100 bg-slate-900/85 hover:bg-slate-800 border border-slate-700/80 active:scale-[0.98] rounded-xl shadow-lg shadow-black/25 transition-all duration-200"
-              >
-                <span className="flex h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full bg-emerald-400" />
-                <span>Live Demo</span>
-                <span className="hidden sm:inline">Interactive</span>
-              </button>
-            </Magnet>
+              <span>Sign In</span>
+            </a>
+
+            <a
+              href="#solutions"
+              className="hidden md:inline-flex items-center justify-center gap-1.5 px-5 py-4 text-sm font-bold text-slate-600 hover:text-[#0072F5] transition-colors"
+            >
+              <Layers className="w-4 h-4" />
+              <span>Explore Workspaces</span>
+            </a>
           </div>
 
-          {/* Trust Guarantees */}
-          <div className="flex flex-wrap items-center justify-center gap-y-1.5 gap-x-4 sm:gap-x-6 mt-5 sm:mt-8 text-[11px] sm:text-sm text-slate-400 font-medium">
+          {/* Truthful Scope Checkpoints */}
+          <div className="flex flex-wrap items-center justify-center gap-y-2 gap-x-5 sm:gap-x-7 mt-6 sm:mt-8 text-xs sm:text-sm text-slate-600 font-medium">
             <div className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-cyan-400" />
-              <span>14-day free trial</span>
+              <CheckCircle2 className="w-4 h-4 text-[#0072F5] shrink-0" />
+              <span>Shared branch &amp; stock core</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-cyan-400" />
-              <span>No credit card</span>
+              <CheckCircle2 className="w-4 h-4 text-[#8024E8] shrink-0" />
+              <span>Service bookings &amp; session plans</span>
             </div>
-            <div className="hidden sm:flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-cyan-400" />
-              <span>Instant approval &amp; setup</span>
+            <div className="flex items-center gap-1.5">
+              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+              <span>Role-based team access</span>
             </div>
           </div>
         </div>
 
-        {/* Hero Interactive Showcase Mockup */}
-        <AnimatedContent
-          trigger="mount"
-          distance={36}
-          duration={0.85}
-          delay={0.12}
-          scale={0.98}
-          ease="power3.out"
-          className="relative max-w-5xl mx-auto mt-6"
-        >
-          {/* Indigo-to-Cyan Frame Glow matching reference */}
-          <div className="absolute -inset-2 bg-gradient-to-r from-indigo-600/35 via-blue-600/25 to-cyan-400/35 rounded-3xl blur-2xl -z-10" />
+        {/* Real ManageO App Screenshot Showcase Frame */}
+        <div className="relative max-w-5xl mx-auto">
+          <div
+            className={`absolute -inset-2 rounded-3xl opacity-20 blur-2xl -z-10 transition-colors duration-300 ${
+              activePanel.accent === 'purple'
+                ? 'bg-gradient-to-r from-[#8024E8] to-[#0072F5]'
+                : 'bg-gradient-to-r from-[#0062FF] to-[#00D5FF]'
+            }`}
+          />
 
-          {/* Device Showcase Container */}
-          <div className="relative bg-slate-900/95 rounded-2xl sm:rounded-3xl p-2 sm:p-4 shadow-2xl border border-slate-800 overflow-hidden">
-            {/* Top Device Bar */}
-            <div className="flex items-center justify-between px-3 py-2 border-b border-slate-800 text-xs text-slate-400 mb-2">
-              <div className="flex items-center gap-2">
+          <div className="bg-slate-900 rounded-2xl sm:rounded-3xl p-2 sm:p-3.5 shadow-2xl border border-slate-800 overflow-hidden">
+            {/* Browser Top Chrome + Panel Preview Switcher */}
+            <div className="flex flex-wrap items-center justify-between gap-2 px-2.5 sm:px-3.5 py-2 border-b border-slate-800 mb-2">
+              <div className="flex items-center gap-2.5">
                 <div className="flex gap-1.5">
                   <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
                   <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
                   <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
                 </div>
-                <span className="font-mono text-[11px] text-slate-400 hidden sm:inline ml-2">
-                  app.manageo-pos.com/retail/dashboard
+                <span className="font-mono text-[11px] text-slate-400 hidden sm:inline">
+                  manageo-pos{heroCapture.route} · {activePanel.name}
                 </span>
               </div>
-              <div className="flex items-center gap-3">
-                <span className="flex items-center gap-1 text-[11px] text-emerald-400 bg-emerald-950/60 border border-emerald-800 px-2 py-0.5 rounded-full font-mono">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  4 Branches Synced
-                </span>
+
+              {/* Switch which real workspace dashboard appears in Hero */}
+              <div className="inline-flex items-center gap-1 bg-slate-950/90 p-1 rounded-xl border border-slate-800">
+                {AVAILABLE_PANELS.map((panel) => {
+                  const selected = heroSlug === panel.slug;
+                  return (
+                    <button
+                      key={panel.slug}
+                      type="button"
+                      onClick={() => setHeroSlug(panel.slug)}
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors ${
+                        selected
+                          ? panel.accent === 'purple'
+                            ? 'bg-[#8024E8] text-white'
+                            : 'bg-[#0072F5] text-white'
+                          : 'text-slate-400 hover:text-white'
+                      }`}
+                    >
+                      {panel.shortName}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            {/* Dashboard Screenshot Preview with Interactive Overlay */}
-            <div className="relative rounded-xl sm:rounded-2xl overflow-hidden bg-slate-950 group">
+            {/* Proportional 16:10 Real Capture Image */}
+            <div className="rounded-xl sm:rounded-2xl overflow-hidden bg-slate-950 aspect-[16/10]">
               <img
-                src={heroDashboardImg}
-                alt="ManageO Point of Sale Dashboard"
-                className="w-full h-auto object-cover rounded-xl sm:rounded-2xl transition-transform duration-500 group-hover:scale-[1.01]"
+                src={heroCapture.src}
+                alt={heroCapture.alt}
+                width={1600}
+                height={1000}
+                className="w-full h-full object-cover object-top"
               />
+            </div>
 
-              {/* Subtle Gradient Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/50 via-transparent to-transparent pointer-events-none" />
-
-              {/* Floating Pill Highlights (Desktop/Tablet only so mobile screenshot stays clean) */}
-              <div className="hidden sm:flex absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-slate-900/90 backdrop-blur-md p-3 sm:p-4 rounded-xl border border-slate-700/80 text-white shadow-xl">
-                <div className="flex items-center gap-3">
-                  <div className="p-2.5 bg-gradient-to-br from-blue-500 to-cyan-400 text-white rounded-xl shadow-md">
-                    <TrendingUp className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <div className="text-xs text-slate-400 font-medium">Real-Time Store Performance</div>
-                    <div className="text-sm sm:text-base font-bold text-white flex flex-wrap items-center gap-2">
-                      <span>Multi-Branch Cloud &amp; Offline POS</span>
-                      <span className="text-xs text-emerald-400 font-semibold bg-emerald-900/50 border border-emerald-700/40 px-2 py-0.5 rounded-md">
-                        +25.27% Gross Margin
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                <Magnet padding={40} magnetStrength={3.5} scale={1.03} wrapperClassName="w-full sm:w-auto">
-                  <button
-                    onClick={onOpenDemo}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-bold text-slate-950 bg-white hover:bg-cyan-50 rounded-lg transition-colors shadow-sm"
-                  >
-                    <span>Launch Live Fullscreen Demo</span>
-                    <ArrowRight className="w-4 h-4 text-blue-600" />
-                  </button>
-                </Magnet>
-              </div>
+            {/* Honest Truthful Capture Caption Footer */}
+            <div className="px-3 py-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-slate-400">
+              <span>{heroCapture.caption}</span>
+              <button
+                type="button"
+                onClick={() => jumpToWorkspace(activePanel.slug)}
+                className="text-cyan-400 hover:text-cyan-300 font-bold inline-flex items-center gap-1 shrink-0"
+              >
+                <span>Inspect {activePanel.name} workflows</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
             </div>
           </div>
-        </AnimatedContent>
+        </div>
 
-        {/* Industry Switcher Strip — horizontal snap row on mobile, 3-col grid on desktop */}
-        <AnimatedContent
-          distance={30}
-          duration={0.65}
-          stagger={0.09}
-          threshold={0.05}
-          ease="power3.out"
-          className="flex sm:grid sm:grid-cols-3 gap-3 sm:gap-4 max-w-5xl mx-auto mt-8 sm:mt-16 overflow-x-auto sm:overflow-visible snap-x pb-2 sm:pb-0 -mx-4 px-4 sm:mx-auto sm:px-0"
-        >
-          <SpotlightCard
-            theme="dark"
-            spotlightColor="#38bdf8"
-            intensity={0.22}
-            borderGlow={0.85}
-            proximity={70}
-            onMouseEnter={() => playHoverSound()}
-            onClick={() => {
-              const el = document.getElementById('industries');
-              if (el) el.scrollIntoView({ behavior: 'smooth' });
-            }}
-            className="min-w-[235px] max-w-[260px] sm:max-w-none sm:min-w-0 shrink-0 snap-start flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-2xl bg-slate-900/85 border border-slate-800 hover:border-slate-700 shadow-lg transition-all cursor-pointer group"
-          >
-            <div className="p-2.5 sm:p-3 bg-blue-500/15 text-blue-400 rounded-xl group-hover:bg-blue-600 group-hover:text-white transition-colors shrink-0">
-              <ShoppingBag className="w-5 h-5 sm:w-6 sm:h-6" />
-            </div>
-            <div className="min-w-0">
-              <div className="text-xs sm:text-sm font-bold text-white group-hover:text-cyan-300 flex items-center gap-1.5 sm:gap-2">
-                <span>Shop &amp; Retail</span>
-                <span className="text-[10px] bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-bold px-1.5 py-0.2 rounded">
-                  Ready
-                </span>
-              </div>
-              <div className="text-[11px] sm:text-xs text-slate-400 truncate">Clothing, jewelry, grocery marts</div>
-            </div>
-          </SpotlightCard>
-
-          <SpotlightCard
-            theme="dark"
-            spotlightColor="#c084fc"
-            intensity={0.22}
-            borderGlow={0.85}
-            proximity={70}
-            onMouseEnter={() => playHoverSound()}
-            onClick={() => {
-              const el = document.getElementById('industries');
-              if (el) el.scrollIntoView({ behavior: 'smooth' });
-            }}
-            className="min-w-[235px] max-w-[260px] sm:max-w-none sm:min-w-0 shrink-0 snap-start flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-2xl bg-slate-900/85 border border-slate-800 hover:border-slate-700 shadow-lg transition-all cursor-pointer group"
-          >
-            <div className="p-2.5 sm:p-3 bg-purple-500/15 text-purple-400 rounded-xl group-hover:bg-purple-600 group-hover:text-white transition-colors shrink-0">
-              <Sparkles className="w-5 h-5 sm:w-6 sm:h-6" />
-            </div>
-            <div className="min-w-0">
-              <div className="text-xs sm:text-sm font-bold text-white group-hover:text-purple-300 flex items-center gap-1.5 sm:gap-2">
-                <span>Beauty &amp; Salon</span>
-                <span className="text-[10px] bg-purple-500/15 text-purple-300 border border-purple-500/30 font-bold px-1.5 py-0.2 rounded">
-                  Ready
-                </span>
-              </div>
-              <div className="text-[11px] sm:text-xs text-slate-400 truncate">Appointments, commissions &amp; bridal</div>
-            </div>
-          </SpotlightCard>
-
-          <SpotlightCard
-            theme="dark"
-            spotlightColor="#fbbf24"
-            intensity={0.22}
-            borderGlow={0.85}
-            proximity={70}
-            onMouseEnter={() => playHoverSound()}
-            onClick={() => {
-              const el = document.getElementById('industries');
-              if (el) el.scrollIntoView({ behavior: 'smooth' });
-            }}
-            className="min-w-[235px] max-w-[260px] sm:max-w-none sm:min-w-0 shrink-0 snap-start flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-2xl bg-slate-900/85 border border-slate-800 hover:border-slate-700 shadow-lg transition-all cursor-pointer group"
-          >
-            <div className="p-2.5 sm:p-3 bg-amber-500/15 text-amber-400 rounded-xl group-hover:bg-amber-600 group-hover:text-white transition-colors shrink-0">
-              <UtensilsCrossed className="w-5 h-5 sm:w-6 sm:h-6" />
-            </div>
-            <div className="min-w-0">
-              <div className="text-xs sm:text-sm font-bold text-white group-hover:text-amber-300 flex items-center gap-1.5 sm:gap-2">
-                <span>Restaurant &amp; Hotel</span>
-                <span className="text-[10px] bg-amber-500/15 text-amber-300 border border-amber-500/30 font-bold px-1.5 py-0.2 rounded">
-                  Beta
-                </span>
-              </div>
-              <div className="text-[11px] sm:text-xs text-slate-400 truncate">Table map, KOT tickets &amp; rooms</div>
-            </div>
-          </SpotlightCard>
-        </AnimatedContent>
+        {/* 3 Available Solution Anchor Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4 max-w-5xl mx-auto mt-8 sm:mt-12">
+          {AVAILABLE_PANELS.map((panel) => {
+            const isPurple = panel.accent === 'purple';
+            return (
+              <button
+                key={panel.slug}
+                type="button"
+                onClick={() => jumpToWorkspace(panel.slug)}
+                className={`text-left flex items-center gap-3.5 p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs hover:shadow-md transition-all cursor-pointer group ${
+                  isPurple ? 'hover:border-[#8024E8]/60' : 'hover:border-[#0072F5]/60'
+                }`}
+              >
+                <div
+                  className={`p-3 rounded-xl shrink-0 transition-colors ${
+                    isPurple ? 'bg-purple-50 group-hover:bg-purple-100' : 'bg-blue-50 group-hover:bg-blue-100'
+                  }`}
+                >
+                  <img src={panel.icon} alt="" className="w-6 h-6" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="text-sm font-bold text-slate-900 flex items-center gap-2">
+                    <span className="truncate">{panel.name}</span>
+                    <span
+                      className={`text-[10px] font-bold px-1.5 py-0.5 rounded shrink-0 ${
+                        isPurple ? 'bg-purple-100 text-purple-800' : 'bg-blue-100 text-blue-800'
+                      }`}
+                    >
+                      Available
+                    </span>
+                  </div>
+                  <div className="text-xs text-slate-500 truncate mt-0.5">{panel.audience}</div>
+                </div>
+              </button>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

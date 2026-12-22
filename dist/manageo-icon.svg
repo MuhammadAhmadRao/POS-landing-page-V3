@@ -1,24 +1,29 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="favGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="manageoBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#1E293B" />
+    </linearGradient>
+    <linearGradient id="manageoCart" x1="12" y1="48" x2="52" y2="16" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#0062FF" />
+      <stop offset="55%" stop-color="#008CFF" />
       <stop offset="100%" stop-color="#00D5FF" />
     </linearGradient>
   </defs>
-  <g transform="translate(-4, 0) scale(0.92)">
-    <path d="M 8 22 L 20 22" stroke="url(#favGrad)" stroke-width="4.8" stroke-linecap="round" />
-    <path d="M 4 31 L 24 31" stroke="url(#favGrad)" stroke-width="4.8" stroke-linecap="round" />
-    <path d="M 12 40 L 20 40" stroke="url(#favGrad)" stroke-width="4.8" stroke-linecap="round" />
+  <rect width="64" height="64" rx="16" fill="url(#manageoBg)" />
+  <g transform="translate(8, 12) scale(0.62)">
+    <path d="M 6 22 L 20 22" stroke="url(#manageoCart)" stroke-width="4.8" stroke-linecap="round" />
+    <path d="M 2 31 L 24 31" stroke="url(#manageoCart)" stroke-width="4.8" stroke-linecap="round" />
+    <path d="M 10 40 L 20 40" stroke="url(#manageoCart)" stroke-width="4.8" stroke-linecap="round" />
     <path
-      d="M 18 15 C 22 15 25 17 26.5 20 L 32 37 C 33.5 41 36.5 43 40 43 L 60 43 C 63.5 43 66 40.5 67.5 37 L 74 20"
-      stroke="url(#favGrad)"
-      stroke-width="5.8"
+      d="M 18 15 C 22 15 25 17 26.5 20 L 32 37 C 33.5 41 36.5 43 40 43 L 60 43 C 63.5 43 66 40.5 67.5 37 L 75 20"
+      stroke="url(#manageoCart)"
+      stroke-width="6"
       stroke-linecap="round"
       stroke-linejoin="round"
       fill="none"
     />
-    <circle cx="42" cy="53" r="4.8" fill="url(#favGrad)" />
-    <circle cx="60" cy="53" r="4.8" fill="url(#favGrad)" />
+    <circle cx="42" cy="53" r="4.8" fill="url(#manageoCart)" />
+    <circle cx="61" cy="53" r="4.8" fill="url(#manageoCart)" />
   </g>
 </svg>
