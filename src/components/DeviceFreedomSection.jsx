@@ -1,178 +1,183 @@
-import React from 'react';
-import { 
-  Laptop, 
-  Smartphone, 
-  Tablet, 
-  Monitor, 
-  WifiOff, 
-  Printer, 
-  CheckCircle2, 
-  ShieldCheck, 
-  Zap, 
+import React, { useState } from 'react';
+import { AVAILABLE_PANELS } from '../data/handoffContent';
+import { PUBLIC_LINKS } from '../config/publicLinks';
+import {
+  Laptop,
+  Smartphone,
+  Printer,
+  WifiOff,
+  CheckCircle2,
+  ShieldCheck,
   ArrowRight,
-  Sparkles,
-  RefreshCw,
-  Clock
+  AlertCircle,
 } from 'lucide-react';
 
-export default function DeviceFreedomSection({ onNavigate }) {
-  return (
-    <section id="devices" className="py-20 md:py-28 bg-white border-b border-slate-100 scroll-mt-16 relative overflow-hidden">
-      
-      {/* Subtle background glow */}
-      <div className="absolute top-1/2 right-0 w-96 h-96 bg-blue-50 rounded-full blur-3xl pointer-events-none -z-10" />
+export default function DeviceFreedomSection() {
+  const [mobileSlug, setMobileSlug] = useState('retail');
+  const activePanel = AVAILABLE_PANELS.find((p) => p.slug === mobileSlug) || AVAILABLE_PANELS[0];
 
+  return (
+    <section
+      id="devices"
+      className="py-16 sm:py-20 md:py-28 bg-[#F7F9FF] border-b border-slate-200/80 scroll-mt-16 relative overflow-hidden"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-3">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            Zero Proprietary Hardware Required
+        {/* Header */}
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-blue-900 text-xs font-bold uppercase tracking-wider mb-3">
+            Responsive Web, Hardware &amp; Scoped Offline
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-950 tracking-tight leading-tight">
-            Run on any device you already own. <br />
-            <span className="text-blue-600">No expensive hardware traps.</span>
+          <h2 className="text-2xl sm:text-5xl font-extrabold text-[#0F172A] tracking-tight leading-tight">
+            Built for desktop counters{' '}
+            <span className="text-[#0072F5]">and mobile oversight.</span>
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-slate-600">
-            Unlike legacy POS vendors who lock you into ₨ 150,000+ proprietary terminals, ManageO runs directly in modern web browsers and as an installable app on PC, Mac, iPad, Android tablets, or phones.
+          <p className="mt-3 sm:mt-4 text-sm sm:text-lg text-slate-600">
+            Access ManageO POS in modern browsers, pair compatible local printing setups via Settings, and use scoped offline retail checkout where prepared.
           </p>
         </div>
 
-        {/* 4 Feature Highlights Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-          
-          <div className="bg-slate-50 hover:bg-white rounded-3xl p-6 border border-slate-200/80 hover:border-blue-400 hover:shadow-lg transition-all duration-300 group">
-            <div className="w-12 h-12 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center mb-5 group-hover:bg-blue-600 group-hover:text-white transition-colors">
-              <Laptop className="w-6 h-6" />
+        {/* 4 Qualified Infrastructure Pillars */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12 sm:mb-16">
+          <div className="bg-white rounded-2xl sm:rounded-3xl p-6 border border-slate-200/90 shadow-xs">
+            <div className="w-11 h-11 rounded-2xl bg-blue-50 text-[#0072F5] flex items-center justify-center mb-4">
+              <Laptop className="w-5 h-5" />
             </div>
-            <h3 className="text-lg font-bold text-slate-900 mb-2">Windows & Mac PC</h3>
+            <h3 className="text-base sm:text-lg font-bold text-[#0F172A] mb-2">
+              Desktop Web Operations
+            </h3>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Run on any desktop computer, laptop, or all-in-one touch monitor. Use keyboard shortcuts or touch gestures for high-speed counter checkout.
+              Full multi-panel desktop views engineered for daily point-of-sale billing, inventory control, scheduling, and accounting oversight.
             </p>
-            <div className="mt-4 pt-4 border-t border-slate-200/60 flex items-center gap-2 text-xs font-semibold text-blue-600">
-              <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-              <span>Chrome, Edge, Safari ready</span>
-            </div>
           </div>
 
-          <div className="bg-slate-50 hover:bg-white rounded-3xl p-6 border border-slate-200/80 hover:border-purple-400 hover:shadow-lg transition-all duration-300 group">
-            <div className="w-12 h-12 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center mb-5 group-hover:bg-purple-600 group-hover:text-white transition-colors">
-              <Tablet className="w-6 h-6" />
+          <div className="bg-white rounded-2xl sm:rounded-3xl p-6 border border-slate-200/90 shadow-xs">
+            <div className="w-11 h-11 rounded-2xl bg-purple-50 text-[#8024E8] flex items-center justify-center mb-4">
+              <Smartphone className="w-5 h-5" />
             </div>
-            <h3 className="text-lg font-bold text-slate-900 mb-2">iPads & Android Tablets</h3>
+            <h3 className="text-base sm:text-lg font-bold text-[#0F172A] mb-2">
+              Responsive Mobile Layouts
+            </h3>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Sleek, wireless counter setup for luxury boutiques, hair salons, and cafes. Swivel the tablet to let clients review services and tip.
+              Adaptive 390px web layouts let owners and practitioners inspect KPIs, appointments, and performance directly from phone browsers.
             </p>
-            <div className="mt-4 pt-4 border-t border-slate-200/60 flex items-center gap-2 text-xs font-semibold text-purple-600">
-              <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-              <span>Any standard tablet stand</span>
-            </div>
           </div>
 
-          <div className="bg-slate-50 hover:bg-white rounded-3xl p-6 border border-slate-200/80 hover:border-emerald-400 hover:shadow-lg transition-all duration-300 group">
-            <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-5 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
-              <WifiOff className="w-6 h-6" />
+          <div className="bg-white rounded-2xl sm:rounded-3xl p-6 border border-slate-200/90 shadow-xs">
+            <div className="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4">
+              <WifiOff className="w-5 h-5" />
             </div>
-            <h3 className="text-lg font-bold text-slate-900 mb-2">100% Offline Resilient</h3>
+            <h3 className="text-base sm:text-lg font-bold text-[#0F172A] mb-2">
+              Scoped Retail Offline Billing
+            </h3>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Built specifically for Pakistani internet drops and load shedding. Keep scanning, printing, and billing without Wi-Fi. Syncs automatically when back online.
+              Prepared and authorized Retail Store stations support local cached cash billing during drops, followed by reconnection reconciliation.
             </p>
-            <div className="mt-4 pt-4 border-t border-slate-200/60 flex items-center gap-2 text-xs font-semibold text-emerald-600">
-              <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-              <span>Zero downtime guarantee</span>
-            </div>
           </div>
 
-          <div className="bg-slate-50 hover:bg-white rounded-3xl p-6 border border-slate-200/80 hover:border-amber-400 hover:shadow-lg transition-all duration-300 group">
-            <div className="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mb-5 group-hover:bg-amber-600 group-hover:text-white transition-colors">
-              <Printer className="w-6 h-6" />
+          <div className="bg-white rounded-2xl sm:rounded-3xl p-6 border border-slate-200/90 shadow-xs">
+            <div className="w-11 h-11 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center mb-4">
+              <Printer className="w-5 h-5" />
             </div>
-            <h3 className="text-lg font-bold text-slate-900 mb-2">Universal Peripherals</h3>
+            <h3 className="text-base sm:text-lg font-bold text-[#0F172A] mb-2">
+              Receipt &amp; Local Agent Setup
+            </h3>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Plug in any standard 58mm or 80mm ESC/POS thermal printer, USB/Bluetooth barcode scanner, and RJ11 cash drawer. No proprietary cable kits.
+              Configure receipt templates and pair compatible local printers/scanners through the ManageO local Agent inside Settings.
             </p>
-            <div className="mt-4 pt-4 border-t border-slate-200/60 flex items-center gap-2 text-xs font-semibold text-amber-600">
-              <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-              <span>Plug-and-play setup</span>
-            </div>
           </div>
-
         </div>
 
-        {/* Offline vs Online Live Comparison Banner */}
-        <div className="bg-gradient-to-br from-slate-900 to-slate-950 rounded-3xl p-6 sm:p-10 text-white relative overflow-hidden shadow-2xl border border-slate-800">
-          
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
-            <div className="lg:col-span-7 space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-blue-900/60 border border-blue-700/60 rounded-full text-xs font-bold text-blue-300 uppercase tracking-wider">
-                <Zap className="w-3.5 h-3.5 text-blue-400" />
-                <span>Engineered for Pakistani Infrastructure</span>
+        {/* Interactive Mobile Proof + Honest Qualifications Card */}
+        <div className="bg-slate-900 rounded-3xl p-6 sm:p-10 text-white shadow-2xl border border-slate-800">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 space-y-5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 bg-blue-500/15 border border-blue-400/30 rounded-full text-xs font-bold text-cyan-300 uppercase tracking-wider">
+                <ShieldCheck className="w-3.5 h-3.5" />
+                <span>Real Operational Scope</span>
               </div>
+
               <h3 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
-                No Internet? No Electricity? <br />
-                <span className="text-blue-400">Your Checkout Counter Keeps Ringing.</span>
+                Transparent capabilities across{' '}
+                <span className="text-cyan-400">browsers, printing, and access.</span>
               </h3>
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                When internet connections fail or generator switchovers happen, ManageO seamlessly stores invoices in encrypted local browser memory. Receipts print normally, barcodes continue scanning, and Khata balances stay accurate.
-              </p>
-              
-              <div className="pt-2 flex flex-wrap gap-4 text-xs text-slate-300">
-                <div className="flex items-center gap-1.5 bg-slate-800/80 px-3 py-1.5 rounded-xl border border-slate-700">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                  <span>Local IndexedDB Encrypted Storage</span>
-                </div>
-                <div className="flex items-center gap-1.5 bg-slate-800/80 px-3 py-1.5 rounded-xl border border-slate-700">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                  <span>Instant Multi-Branch Background Sync</span>
-                </div>
+
+              <ul className="space-y-3 text-xs sm:text-sm text-slate-300">
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>
+                    <strong className="text-white">Role-governed 10-area Settings:</strong> Separate grants for business branding, business hours, tax/pricing, receipts, discount limits, cart/payments, hardware/printing, notifications, and security.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>
+                    <strong className="text-white">Qualified retail offline workflow:</strong> Offline cash checkout applies to Retail workspaces with online preparation, device authorization, and local storage—requiring sync reconciliation when online.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <AlertCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                  <span>
+                    <strong className="text-white">Honest hardware &amp; reminders scope:</strong> Printing uses compatible configured stations/Agent pairing, and reminders depend on enabled channels and consent.
+                  </span>
+                </li>
+              </ul>
+
+              <div className="pt-2 flex flex-wrap gap-3">
+                <a
+                  href={PUBLIC_LINKS.signupUrl}
+                  className="inline-flex items-center gap-2 px-5 py-3 bg-[#0072F5] hover:bg-blue-600 text-white font-bold text-xs sm:text-sm rounded-xl transition-colors"
+                >
+                  <span>Create Account</span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+                <a
+                  href={PUBLIC_LINKS.loginUrl}
+                  className="inline-flex items-center gap-2 px-5 py-3 bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs sm:text-sm rounded-xl border border-slate-700 transition-colors"
+                >
+                  <span>Sign In</span>
+                </a>
               </div>
             </div>
 
-            <div className="lg:col-span-5 bg-slate-800/90 rounded-2xl p-5 border border-slate-700/80 space-y-3 font-mono text-xs shadow-inner">
-              <div className="flex items-center justify-between text-slate-400 pb-2 border-b border-slate-700">
-                <span className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-                  <span className="text-slate-200 font-bold font-sans">Live Counter Status</span>
-                </span>
-                <span className="text-[11px] text-emerald-400 font-sans font-semibold">Offline Ready</span>
+            {/* Right: Mobile Web Capture Previewer */}
+            <div className="lg:col-span-5 flex flex-col items-center">
+              <div className="inline-flex p-1 bg-slate-950 rounded-xl border border-slate-800 mb-4">
+                {AVAILABLE_PANELS.map((panel) => {
+                  const selected = mobileSlug === panel.slug;
+                  return (
+                    <button
+                      key={panel.slug}
+                      type="button"
+                      onClick={() => setMobileSlug(panel.slug)}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
+                        selected
+                          ? panel.accent === 'purple'
+                            ? 'bg-[#8024E8] text-white'
+                            : 'bg-[#0072F5] text-white'
+                          : 'text-slate-400 hover:text-white'
+                      }`}
+                    >
+                      {panel.shortName}
+                    </button>
+                  );
+                })}
               </div>
 
-              <div className="space-y-2 text-slate-300">
-                <div className="flex justify-between p-2 bg-slate-900/60 rounded-lg">
-                  <span className="text-slate-400 font-sans">Active Connection:</span>
-                  <span className="text-white font-bold font-sans">Simulated Wi-Fi / Local Cache</span>
-                </div>
-                <div className="flex justify-between p-2 bg-slate-900/60 rounded-lg">
-                  <span className="text-slate-400 font-sans">Offline Sales Queued:</span>
-                  <span className="text-emerald-400 font-bold font-sans">0 (All Synced to Cloud)</span>
-                </div>
-                <div className="flex justify-between p-2 bg-slate-900/60 rounded-lg">
-                  <span className="text-slate-400 font-sans">Thermal Receipt Printer:</span>
-                  <span className="text-cyan-400 font-bold font-sans">Connected (58mm/80mm ESC/POS)</span>
-                </div>
-                <div className="flex justify-between p-2 bg-slate-900/60 rounded-lg">
-                  <span className="text-slate-400 font-sans">FBR Digital Invoice Mode:</span>
-                  <span className="text-amber-400 font-bold font-sans">Active (FBR POS Ready)</span>
-                </div>
+              <div className="w-56 sm:w-64 rounded-[28px] border-4 border-slate-700 bg-white overflow-hidden shadow-2xl max-h-[380px] overflow-y-auto">
+                <img
+                  src={activePanel.captures.mobile.src}
+                  alt={activePanel.captures.mobile.alt}
+                  loading="lazy"
+                  className="w-full h-auto block"
+                />
               </div>
-
-              <div className="pt-2">
-                <button
-                  onClick={() => onNavigate('signup')}
-                  className="w-full py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-sans font-bold text-xs rounded-xl transition-colors flex items-center justify-center gap-1.5"
-                >
-                  <span>Test ManageO On Your Device Free</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
+              <div className="text-[11px] text-slate-400 text-center mt-2.5 max-w-xs">
+                {activePanel.captures.mobile.caption}
               </div>
             </div>
           </div>
-
         </div>
-
       </div>
     </section>
   );
 }
-

@@ -2,40 +2,33 @@ import React from 'react';
 import Navbar from '../components/Navbar';
 import Hero from '../components/Hero';
 import IndustryModes from '../components/IndustryModes';
-import LiveDashboardPreview from '../components/LiveDashboardPreview';
 import FeaturesBento from '../components/FeaturesBento';
+import HowItWorksSection from '../components/HowItWorksSection';
 import DeviceFreedomSection from '../components/DeviceFreedomSection';
-import PricingSection from '../components/PricingSection';
-import Testimonials from '../components/Testimonials';
-import ContactSection from '../components/ContactSection';
+import RoadmapSection from '../components/RoadmapSection';
 import FAQSection from '../components/FAQSection';
+import ContactSection from '../components/ContactSection';
 import CTASection from '../components/CTASection';
 import Footer from '../components/Footer';
-import FloatingChatWidget from '../components/FloatingChatWidget';
+import WhatsAppButton from '../components/WhatsAppButton';
 
-export default function LandingPage({ onNavigate }) {
+export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-white relative">
-      <Navbar onNavigate={onNavigate} currentPage="landing" />
+    <div className="min-h-screen bg-[#F7F9FF] relative overflow-x-clip">
+      <Navbar />
       <main>
-        <Hero 
-          onNavigate={onNavigate} 
-          onOpenDemo={() => onNavigate('dashboard')} 
-        />
-        <IndustryModes onNavigate={onNavigate} />
-        <LiveDashboardPreview onOpenFullDashboard={() => onNavigate('dashboard')} />
-        <DeviceFreedomSection onNavigate={onNavigate} />
-        <FeaturesBento onNavigate={onNavigate} />
-        <PricingSection onNavigate={onNavigate} />
-        <Testimonials />
+        <Hero />
+        <IndustryModes />
+        <FeaturesBento />
+        <HowItWorksSection />
+        <DeviceFreedomSection />
+        <RoadmapSection />
+        <FAQSection />
         <ContactSection />
-        <FAQSection onNavigate={onNavigate} />
-        <CTASection onNavigate={onNavigate} />
+        <CTASection />
       </main>
-      <Footer onNavigate={onNavigate} />
-      
-      {/* Floating Interactive AI + Real Person WhatsApp Chat Widget */}
-      <FloatingChatWidget />
+      <Footer />
+      <WhatsAppButton />
     </div>
   );
 }

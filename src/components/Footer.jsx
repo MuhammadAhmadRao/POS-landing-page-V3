@@ -1,261 +1,188 @@
 import React from 'react';
 import Logo from './Logo';
-import { COMPANY_CONTACT } from '../data/mockData';
-import { 
-  ShoppingBag, 
-  Sparkles, 
-  UtensilsCrossed, 
-  ArrowUp, 
-  Mail, 
-  Phone, 
-  MapPin, 
-  ShieldCheck,
-  MessageSquare,
-  Laptop,
-  WifiOff
-} from 'lucide-react';
+import { AVAILABLE_PANELS, BRAND_IDENTITY } from '../data/handoffContent';
+import { PUBLIC_LINKS, CONTACT_DETAILS } from '../config/publicLinks';
+import { ArrowUp, MessageSquare, Phone, Mail, Globe, ExternalLink } from 'lucide-react';
 
-export default function Footer({ onNavigate }) {
+export default function Footer() {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const scrollToPanel = (slug) => {
+    window.dispatchEvent(new CustomEvent('manageo:select-panel', { detail: slug }));
+    const el = document.getElementById('solutions');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
-    <footer className="bg-slate-900 text-slate-300 pt-16 pb-12 border-t border-slate-800">
+    <footer className="bg-slate-950 text-slate-300 pt-14 pb-10 border-t border-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Main Footer Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-slate-800">
-          
-          {/* Brand Col */}
-          <div className="lg:col-span-2 space-y-4">
-            <div 
-              onClick={() => onNavigate('landing')} 
-              className="cursor-pointer inline-block"
-            >
-              <Logo theme="light" size="md" withTagline={true} />
-            </div>
-            
-            <p className="text-xs sm:text-sm text-slate-400 max-w-sm leading-relaxed">
-              ManageO is Pakistan's premier cloud and offline point of sale operating system. Built for retail clothing boutiques, beauty parlors, salons, and dining establishments.
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
+          {/* Official Brand & Partner Summary */}
+          <div className="lg:col-span-1 space-y-4">
+            <a href="#top" className="inline-block" aria-label="ManageO POS Top">
+              <Logo theme="light" size="md" />
+            </a>
+            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-xs">
+              {BRAND_IDENTITY.positioning} Shared branch and stock core with dedicated workflows for Retail Stores, Salons &amp; Beauty, and Aesthetic Clinics.
             </p>
-
-            <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-slate-400">
-              <span className="flex items-center gap-1.5 bg-slate-800/80 px-2.5 py-1 rounded-md border border-slate-700">
-                <WifiOff className="w-3.5 h-3.5 text-emerald-400" />
-                100% Offline Capable
-              </span>
-              <span className="flex items-center gap-1.5 bg-slate-800/80 px-2.5 py-1 rounded-md border border-slate-700">
-                <ShieldCheck className="w-3.5 h-3.5 text-blue-400" />
-                FBR POS Ready
-              </span>
+            <div className="pt-1">
+              <a
+                href={CONTACT_DETAILS.partnerUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-cyan-500/40 text-xs font-semibold text-slate-200 hover:text-cyan-300 transition-colors"
+              >
+                <Globe className="w-3.5 h-3.5 text-cyan-400" />
+                <span>Partner: {CONTACT_DETAILS.partnerName} ({CONTACT_DETAILS.partnerLabel})</span>
+                <ExternalLink className="w-3 h-3 opacity-70" />
+              </a>
             </div>
+          </div>
 
-            {/* Social Links Bar */}
-            <div className="pt-2">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
-                Connect on Social Media:
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {COMPANY_CONTACT.socials.map((s, i) => (
-                  <a
-                    key={i}
-                    href={s.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-2.5 py-1 bg-slate-800 hover:bg-blue-600 hover:text-white text-slate-300 rounded-lg text-xs font-semibold transition-colors"
+          {/* Available Workspaces */}
+          <div>
+            <div className="text-xs font-bold uppercase tracking-wider text-white mb-4">
+              Available Workspaces
+            </div>
+            <ul className="space-y-2.5 text-xs text-slate-400">
+              {AVAILABLE_PANELS.map((panel) => (
+                <li key={panel.slug}>
+                  <button
+                    type="button"
+                    onClick={() => scrollToPanel(panel.slug)}
+                    className="hover:text-white transition-colors flex items-center justify-between w-full max-w-[220px]"
                   >
-                    {s.name}
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Modules Col */}
-          <div>
-            <div className="text-xs font-bold uppercase tracking-wider text-white mb-4">
-              Core Modules
-            </div>
-            <ul className="space-y-2.5 text-xs text-slate-400">
+                    <span>{panel.name}</span>
+                    <span
+                      className={`text-[10px] px-1.5 py-0.5 rounded font-semibold ${
+                        panel.accent === 'purple'
+                          ? 'bg-purple-950 text-purple-300'
+                          : 'bg-blue-950 text-cyan-300'
+                      }`}
+                    >
+                      Available
+                    </span>
+                  </button>
+                </li>
+              ))}
               <li>
-                <button 
-                  onClick={() => {
-                    onNavigate('landing');
-                    setTimeout(() => {
-                      const el = document.getElementById('industries');
-                      if (el) el.scrollIntoView({ behavior: 'smooth' });
-                    }, 50);
-                  }}
-                  className="hover:text-white transition-colors flex items-center justify-between w-full"
-                >
-                  <span>Shop & Retail</span>
-                  <span className="text-[10px] text-emerald-400 bg-emerald-950/60 px-1.5 py-0.2 rounded">Ready</span>
-                </button>
-              </li>
-              <li>
-                <button 
-                  onClick={() => {
-                    onNavigate('landing');
-                    setTimeout(() => {
-                      const el = document.getElementById('industries');
-                      if (el) el.scrollIntoView({ behavior: 'smooth' });
-                    }, 50);
-                  }}
-                  className="hover:text-white transition-colors flex items-center justify-between w-full"
-                >
-                  <span>Beauty & Salon</span>
-                  <span className="text-[10px] text-purple-400 bg-purple-950/60 px-1.5 py-0.2 rounded">Ready</span>
-                </button>
-              </li>
-              <li>
-                <button 
-                  onClick={() => {
-                    onNavigate('landing');
-                    setTimeout(() => {
-                      const el = document.getElementById('industries');
-                      if (el) el.scrollIntoView({ behavior: 'smooth' });
-                    }, 50);
-                  }}
-                  className="hover:text-white transition-colors flex items-center justify-between w-full"
-                >
-                  <span>Restaurant & Hotel</span>
-                  <span className="text-[10px] text-amber-400 bg-amber-950/60 px-1.5 py-0.2 rounded">In Beta</span>
-                </button>
-              </li>
-              <li className="pt-2">
-                <button 
-                  onClick={() => onNavigate('dashboard')}
-                  className="text-cyan-400 hover:text-cyan-300 font-medium transition-colors"
-                >
-                  Interactive Dashboard Demo →
-                </button>
+                <a href="#roadmap" className="text-cyan-400 hover:text-cyan-300 font-semibold">
+                  Planned Sectors Roadmap →
+                </a>
               </li>
             </ul>
           </div>
 
-          {/* Capabilities & Pricing Col */}
+          {/* Explore Platform */}
           <div>
             <div className="text-xs font-bold uppercase tracking-wider text-white mb-4">
-              Features & Platform
+              Explore Platform
             </div>
             <ul className="space-y-2.5 text-xs text-slate-400">
               <li>
-                <button 
-                  onClick={() => {
-                    onNavigate('landing');
-                    setTimeout(() => {
-                      const el = document.getElementById('devices');
-                      if (el) el.scrollIntoView({ behavior: 'smooth' });
-                    }, 50);
-                  }}
-                  className="hover:text-white transition-colors"
-                >
-                  Zero Hardware Lock-In (BYOD)
-                </button>
+                <a href="#features" className="hover:text-white transition-colors">
+                  Shared Capabilities
+                </a>
               </li>
               <li>
-                <button 
-                  onClick={() => {
-                    onNavigate('landing');
-                    setTimeout(() => {
-                      const el = document.getElementById('devices');
-                      if (el) el.scrollIntoView({ behavior: 'smooth' });
-                    }, 50);
-                  }}
-                  className="hover:text-white transition-colors"
-                >
-                  Offline-First Architecture
-                </button>
+                <a href="#how-it-works" className="hover:text-white transition-colors">
+                  Account &amp; Workflow Journey
+                </a>
               </li>
               <li>
-                <button 
-                  onClick={() => {
-                    onNavigate('landing');
-                    setTimeout(() => {
-                      const el = document.getElementById('pricing');
-                      if (el) el.scrollIntoView({ behavior: 'smooth' });
-                    }, 50);
-                  }}
-                  className="hover:text-white transition-colors"
-                >
-                  Pricing in PKR (₨ 4,500/mo)
-                </button>
+                <a href="#devices" className="hover:text-white transition-colors">
+                  Responsive &amp; Hardware Scope
+                </a>
               </li>
               <li>
-                <button 
-                  onClick={() => {
-                    onNavigate('landing');
-                    setTimeout(() => {
-                      const el = document.getElementById('faq');
-                      if (el) el.scrollIntoView({ behavior: 'smooth' });
-                    }, 50);
-                  }}
-                  className="hover:text-white transition-colors"
-                >
+                <a href="#faq" className="hover:text-white transition-colors">
                   Frequently Asked Questions
-                </button>
+                </a>
+              </li>
+              <li>
+                <a href="#contact" className="hover:text-white transition-colors">
+                  Book a Demo
+                </a>
               </li>
             </ul>
           </div>
 
-          {/* Pakistan Contact & WhatsApp Col */}
+          {/* Direct Contact & Application Links */}
           <div>
             <div className="text-xs font-bold uppercase tracking-wider text-white mb-4">
-              Pakistan Contacts
+              Contact &amp; App Access
             </div>
             <ul className="space-y-2.5 text-xs text-slate-400">
               <li>
                 <a
-                  href={COMPANY_CONTACT.whatsappUrl}
+                  href={CONTACT_DETAILS.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-emerald-400 hover:text-emerald-300 font-bold flex items-center gap-1.5"
+                  className="text-emerald-400 hover:text-emerald-300 font-bold inline-flex items-center gap-1.5"
                 >
                   <MessageSquare className="w-3.5 h-3.5" />
-                  <span>WhatsApp: {COMPANY_CONTACT.whatsapp}</span>
+                  <span>WhatsApp: {CONTACT_DETAILS.phoneDisplay}</span>
                 </a>
               </li>
               <li>
-                <a href={`tel:${COMPANY_CONTACT.phone}`} className="hover:text-white transition-colors flex items-center gap-1.5">
+                <a
+                  href={CONTACT_DETAILS.phoneHref}
+                  className="hover:text-white transition-colors inline-flex items-center gap-1.5"
+                >
                   <Phone className="w-3.5 h-3.5 text-blue-400" />
-                  <span>Helpline: {COMPANY_CONTACT.phone}</span>
+                  <span>{CONTACT_DETAILS.phoneDisplay}</span>
                 </a>
               </li>
               <li>
-                <a href={`mailto:${COMPANY_CONTACT.email}`} className="hover:text-white transition-colors flex items-center gap-1.5">
-                  <Mail className="w-3.5 h-3.5 text-purple-400" />
-                  <span>{COMPANY_CONTACT.email}</span>
+                <a
+                  href={CONTACT_DETAILS.emailHref}
+                  className="hover:text-white transition-colors inline-flex items-center gap-1.5 break-all"
+                >
+                  <Mail className="w-3.5 h-3.5 text-purple-400 shrink-0" />
+                  <span>{CONTACT_DETAILS.email}</span>
                 </a>
               </li>
-              <li className="pt-2 text-[11px] text-slate-500">
-                Offices: Islamabad (Blue Area) • Lahore (Gulberg) • Karachi (Clifton)
+              <li className="pt-2 border-t border-slate-800/80 flex items-center gap-3">
+                <a
+                  href={PUBLIC_LINKS.signupUrl}
+                  className="text-cyan-400 hover:text-cyan-300 font-bold"
+                >
+                  Create Account →
+                </a>
+                <a href={PUBLIC_LINKS.loginUrl} className="hover:text-white transition-colors">
+                  Sign In
+                </a>
               </li>
             </ul>
           </div>
-
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <div>
-            © 2026 ManageO POS Technologies (SMC-Pvt) Ltd. All rights reserved.
-          </div>
-
-          <div className="flex items-center gap-6">
-            <a href="#privacy" onClick={(e) => e.preventDefault()} className="hover:text-slate-400">Privacy Policy</a>
-            <a href="#terms" onClick={(e) => e.preventDefault()} className="hover:text-slate-400">Terms of Service</a>
-            
-            <button
-              onClick={scrollToTop}
-              className="p-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg transition-colors ml-2"
-              title="Back to Top"
+            © 2026 ManageO POS · In partnership with{' '}
+            <a
+              href={CONTACT_DETAILS.partnerUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-slate-300 hover:text-cyan-300 underline-offset-2 hover:underline"
             >
-              <ArrowUp className="w-4 h-4" />
-            </button>
+              {CONTACT_DETAILS.partnerName} ({CONTACT_DETAILS.partnerLabel})
+            </a>
           </div>
-        </div>
 
+          <button
+            type="button"
+            onClick={scrollToTop}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-slate-300 rounded-lg border border-slate-800 transition-colors"
+            title="Back to Top"
+          >
+            <span>Top</span>
+            <ArrowUp className="w-3.5 h-3.5" />
+          </button>
+        </div>
       </div>
     </footer>
   );
